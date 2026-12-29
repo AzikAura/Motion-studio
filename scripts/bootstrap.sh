@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# Motion Studio bootstrap — Antigravity Remote Agents (bulut) icin.
+# Her yeni bulut sohbetinde .agents/environment.json bunu calistirir.
+# 21 motion skillini proje icine (.agents/skills) upstream repolardan kurar.
+# (bang-motion, 6 iArt, 6 Remotion, 5 GSAP, motion-design,
+#  video-shotcraft, hyperframes. video-talkcraft lisans nedeniyle yok.)
+set -u
+cd "$(dirname "$0")/.." || exit 1
+
+# Buyuk repolar (ozellikle hyperframes) klonlanirken kucuk /tmp'i doldurur;
+# gecici klasoru proje diskine al.
+mkdir -p .tmp
+export TMPDIR="$PWD/.tmp"
+
+echo "== Motion Studio bootstrap =="
+echo "node: $(node --version 2>/dev/null || echo YOK)"
+echo "npm:  $(npm --version 2>/dev/null || echo YOK)"
+
+if ! command -v ffmpeg >/dev/null 2>&1; then
+  echo "ffmpeg yok, kurmayi deniyorum..."
+  if command -v apt-get >/dev/null 2>&1; then
+    (sudo -n apt-get update -qq && sudo -n apt-get install -y -qq ffmpeg) 2>/dev/null \
+      || (apt-get update -qq && apt-get install -y -qq ffmpeg) 2>/dev/null \
+      || echo "UYARI: ffmpeg kurulamadi; ajan render oncesi tekrar denesin."
+  else
+    echo "UYARI: apt-get yok; ffmpeg render oncesi elle kurulmali."
+  fi
+fi
+echo "ffmpeg: $(ffmpeg -version 2>/dev/null | head -1 || echo YOK)"
+
+if [ -f .agents/skills/bang-motion/SKILL.md ] && [ -f .agents/skills/hyperframes/SKILL.md ] && [ -f .agents/skills/video-shotcraft/SKILL.md ]; then
+  echo "Skilller zaten kurulu, atliyorum."
+  exit 0
+fi
+
+fail=0
+run() { echo ">> $*"; "$@" || fail=1; }
+
+run npx -y skills add bangtutorial/bang-motion \
+  --skill bang-motion -a antigravity -y
+
+run npx -y skills add iart-ai/motion-skills \
+  --skill motion-art-direction \
+  --skill animation-principles \
+  --skill explainer-video \
+  --skill talking-head-b-roll \
+  --skill lower-thirds \
+  --skill remotion-video \
+  -a antigravity -y
+
+run npx -y skills add remotion-dev/skills \
+  --skill remotion-best-practices \
+  --skill remotion-create \
+  --skill remotion-markup \
+  --skill remotion-captions \
+  --skill remotion-render \
+  --skill remotion-studio \
+  -a antigravity -y
+
+run npx -y skills add greensock/gsap-skills \
+  --skill gsap-core \
+  --skill gsap-timeline \
+  --skill gsap-plugins \
+  --skill gsap-utils \
+  --skill gsap-performance \
+  -a antigravity -y
+
+run npx -y skills add LottieFiles/motion-design-skill \
+  --skill motion-design -a antigravity -y
+
+run npx -y skills add Vincentwei1021/video-shotcraft \
+  --skill video-shotcraft -a antigravity -y
+
+run npx -y skills add heygen-com/hyperframes \
+  --skill hyperframes -a antigravity -y
+
+rm -rf .tmp
+echo "Kurulu skilller:"
+ls .agents/skills 2>/dev/null || echo "(yok)"
+
+if [ "$fail" -ne 0 ]; then
+  echo "UYARI: bazi skilller kurulamadi; ajan eksikleri tek tek tekrar denesin."
+fi
+# Ortam kurulumunu basarisiz sayma; ajan eksigi sohbet icinde tamamlar.
+exit 0

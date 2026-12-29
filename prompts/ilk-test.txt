@@ -1,0 +1,11 @@
+/motion-director
+
+Önce ortamı kontrol et: bootstrap çalıştı mı, bang-motion ve diğer
+skilller kurulu mu, ffmpeg var mı? Eksikse tamamla ve kısaca rapor ver.
+
+Sonra 9:16, 1080x1920, 15 saniyelik kinetik tipografi test videosu yap:
+koyu kırmızı zemin, neon turuncu dev yazılar, kelimeler ritme oturarak
+tek tek patlasın, her kelimede whoosh/pop ses efekti olsun.
+Metin: "KAMOLON OSH — OSH BIRLASHTIRADI".
+Önce storyboard'u göster, onaylayınca MP4 render et, kare kare kontrol
+et ve çıktıyı nasıl indireceğimi söyle.

@@ -1,0 +1,41 @@
+# Motion Studio — Aura'nın bulut motion designer stüdyosu
+
+Bu repo, telefondan Antigravity Remote Agents ile 9:16 motion video
+üretmek içindir. Kullanıcı Aura; Türkçe veya Özbekçe yazar, aynı dilde cevap ver.
+
+## Her sohbetin başında
+
+1. `.agents/skills/bang-motion/SKILL.md` yoksa `bash scripts/bootstrap.sh`
+   çalıştır (ortam kurulumu zaten çalıştırmış olabilir).
+2. Motion işine başlamadan önce ilgili skill dosyalarını oku ve uygula:
+   ana skill `.agents/skills/bang-motion/SKILL.md`, ayrıca
+   `motion-art-direction`, `animation-principles`, `motion-design`.
+   Remotion işinde `remotion-best-practices` + `remotion-markup` +
+   `remotion-render`; GSAP işinde `gsap-core` + `gsap-timeline` + `gsap-plugins`.
+   Ürün tanıtımında `video-shotcraft` (varsayılanı 16:9, 9:16'ya uyarla),
+   HTML tabanlı videoda `hyperframes` (ağırdır, sadece istendiğinde kullan).
+   Skilller bu sohbet açıldıktan sonra kurulmuş olabilir; listede görünmeseler
+   bile dosyalarını doğrudan okuyup kurallarını uygula.
+3. `ffmpeg` ve Node sürümünü kontrol et; eksikse kurmayı dene, sonucu söyle.
+
+## Varsayılanlar (Aura söylemedikçe)
+
+- Format: 9:16, 1080×1920, 60 fps, MP4 (h264).
+- Stil: bol animasyon, güçlü motion, bol ses efekti; statik/slayt gibi
+  sahne kabul edilmez. Kinetik tipografi, kelime kelime vurgu, whip-pan,
+  RGB split, sayaçlar, 3D kart dönüşleri sevilir.
+- Seslendirme verilirse: sesi hızlandırma, yazıları kelime kelime senkronla.
+  Müzik altta kısık, geçişlerde whoosh/pop, sayılarda ding, finalde riser.
+- Metinlerde Türkçe/Özbekçe karakterleri birebir koru; logo ve marka
+  yazılarını uydurma, verilen görseldeki gibi kullan.
+- KAMOLON OSH sloganları: "5 xil osh — bir laganda", "OSH BIRLASHTIRADI".
+
+## Çalışma sırası
+
+1. Önce storyboard + sahne süreleri + kullanılacak skillleri göster, onay bekle.
+2. Onaydan sonra üret ve render et; çıktıyı `output/` altına koy.
+3. Render sonrası kareleri kontrol et (metin taşması, senkron, ses seviyesi),
+   sonucu ve dosya yolunu söyle. Mümkünse çıktıyı kullanıcıya indirilebilir
+   şekilde sun / commit et.
+4. API anahtarı isteyen adım çıkarsa atla veya ücretsiz yolla değiştir;
+   kullanıcıdan sohbette anahtar isteme.

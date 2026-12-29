@@ -1,0 +1,14 @@
+/motion-director
+
+9:16, 1080x1920, 60 fps motion video yap.
+- Konu/metin: [buraya yaz]
+- Seslendirme: [Drive bağlantısı veya assets/ içindeki dosya] —
+  sesi hızlandırma, yazılar kelime kelime senkron olsun.
+- Görseller: [eklediğim fotoğraflar / assets klasörü] — fotoğraflar
+  3D kart gibi dönerek gelsin, ekrandan fırlasın.
+- Stil: koyu zemin, neon dev tipografi, outline kelimeler, whip-pan
+  geçişleri, RGB split, sayı sayaçları, kelime vurgusu kırmızı hap ile.
+- Ses: müzik altta kısık, geçişlerde whoosh/pop, sayılarda ding,
+  finalde riser.
+Önce storyboard ve sahne sürelerini göster; onaylayınca render et,
+çıktıyı output/ altına koy ve indirme yolunu söyle.
