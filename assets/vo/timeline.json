@@ -1,0 +1,851 @@
+{
+  "duration": 60.0,
+  "voice": "uz-UZ-SardorNeural",
+  "rate": "+0%",
+  "totalSpeechSeconds": 31.95,
+  "timingMethod": "wb=16,prop=0",
+  "scenes": {
+    "act1": {
+      "start": 0.0,
+      "end": 5.0
+    },
+    "act2": {
+      "start": 5.0,
+      "end": 12.0
+    },
+    "act3": {
+      "start": 12.0,
+      "end": 31.999,
+      "worlds": [
+        {
+          "num": 1,
+          "id": "w1",
+          "segId": "seg04",
+          "start": 12.0,
+          "end": 15.941,
+          "voStart": 12.28,
+          "voEnd": 14.593
+        },
+        {
+          "num": 2,
+          "id": "w2",
+          "segId": "seg05",
+          "start": 15.941,
+          "end": 19.882,
+          "voStart": 16.221,
+          "voEnd": 18.799
+        },
+        {
+          "num": 3,
+          "id": "w3",
+          "segId": "seg06",
+          "start": 19.882,
+          "end": 23.875,
+          "voStart": 20.162,
+          "voEnd": 23.254
+        },
+        {
+          "num": 4,
+          "id": "w4",
+          "segId": "seg07",
+          "start": 23.875,
+          "end": 28.058,
+          "voStart": 24.155,
+          "voEnd": 27.436
+        },
+        {
+          "num": 5,
+          "id": "w5",
+          "segId": "seg08",
+          "start": 28.058,
+          "end": 31.999,
+          "voStart": 28.338,
+          "voEnd": 30.473
+        }
+      ]
+    },
+    "act4": {
+      "start": 31.999,
+      "end": 42.0
+    },
+    "act5": {
+      "start": 42.0,
+      "end": 51.249
+    },
+    "act6": {
+      "start": 51.249,
+      "end": 60.0
+    }
+  },
+  "segments": [
+    {
+      "id": "seg01",
+      "scene": "act1",
+      "text": "To'xtang!",
+      "start": 0.35,
+      "end": 0.877,
+      "duration": 0.527
+    },
+    {
+      "id": "seg02",
+      "scene": "act1",
+      "text": "Bu oddiy osh emas.",
+      "start": 1.85,
+      "end": 3.2,
+      "duration": 1.35
+    },
+    {
+      "id": "seg03",
+      "scene": "act2",
+      "text": "Bu — besh xil osh, bitta laganda!",
+      "start": 5.55,
+      "end": 7.522,
+      "duration": 1.972
+    },
+    {
+      "id": "seg04",
+      "scene": "w1",
+      "text": "Birinchi olam: to'y oshi — bayram ta'mi.",
+      "start": 12.28,
+      "end": 14.593,
+      "duration": 2.313
+    },
+    {
+      "id": "seg05",
+      "scene": "w2",
+      "text": "Ikkinchi: choyxona oshi — do'stlar davrasi.",
+      "start": 16.221,
+      "end": 18.799,
+      "duration": 2.578
+    },
+    {
+      "id": "seg06",
+      "scene": "w3",
+      "text": "Uchinchi: Samarqand oshi — qatlam-qatlam go'zallik.",
+      "start": 20.162,
+      "end": 23.254,
+      "duration": 3.091
+    },
+    {
+      "id": "seg07",
+      "scene": "w4",
+      "text": "To'rtinchi: Farg'ona oshi — devzira guruchining xushbo'yligi.",
+      "start": 24.155,
+      "end": 27.436,
+      "duration": 3.281
+    },
+    {
+      "id": "seg08",
+      "scene": "w5",
+      "text": "Beshinchi: Kamolonning o'z imzosi!",
+      "start": 28.338,
+      "end": 30.473,
+      "duration": 2.135
+    },
+    {
+      "id": "seg09",
+      "scene": "act4",
+      "text": "Har bir lagan — olovda pishgan,",
+      "start": 32.549,
+      "end": 34.285,
+      "duration": 1.736
+    },
+    {
+      "id": "seg10",
+      "scene": "act4",
+      "text": "yurakdan tortilgan.",
+      "start": 37.2,
+      "end": 38.339,
+      "duration": 1.139
+    },
+    {
+      "id": "seg11",
+      "scene": "act5",
+      "text": "Chunki osh — bu shunchaki taom emas.",
+      "start": 42.25,
+      "end": 44.386,
+      "duration": 2.136
+    },
+    {
+      "id": "seg12",
+      "scene": "act5",
+      "text": "Osh — bu mehr.",
+      "start": 45.536,
+      "end": 46.565,
+      "duration": 1.029
+    },
+    {
+      "id": "seg13",
+      "scene": "act5",
+      "text": "Osh — bu tarix.",
+      "start": 47.715,
+      "end": 48.715,
+      "duration": 1.0
+    },
+    {
+      "id": "seg14",
+      "scene": "act6",
+      "text": "Osh birlashtiradi!",
+      "start": 51.409,
+      "end": 52.341,
+      "duration": 0.932
+    },
+    {
+      "id": "seg15",
+      "scene": "act6",
+      "text": "KAMOLON OSH. Besh xil osh — bir laganda.",
+      "start": 52.581,
+      "end": 55.952,
+      "duration": 3.371
+    },
+    {
+      "id": "seg16",
+      "scene": "act6",
+      "text": "Siz qaysi olam tarafdasiz? Izohda yozing!",
+      "start": 56.192,
+      "end": 59.551,
+      "duration": 3.359
+    }
+  ],
+  "words": [
+    {
+      "word": "To'xtang!",
+      "start": 0.35,
+      "end": 0.877,
+      "segId": "seg01",
+      "scene": "act1",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "Bu",
+      "start": 1.85,
+      "end": 1.977,
+      "segId": "seg02",
+      "scene": "act1",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "oddiy",
+      "start": 2.089,
+      "end": 2.511,
+      "segId": "seg02",
+      "scene": "act1",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "osh",
+      "start": 2.553,
+      "end": 2.82,
+      "segId": "seg02",
+      "scene": "act1",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "emas.",
+      "start": 2.834,
+      "end": 3.2,
+      "segId": "seg02",
+      "scene": "act1",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "Bu",
+      "start": 5.55,
+      "end": 5.681,
+      "segId": "seg03",
+      "scene": "act2",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "besh",
+      "start": 5.824,
+      "end": 6.112,
+      "segId": "seg03",
+      "scene": "act2",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "xil",
+      "start": 6.112,
+      "end": 6.281,
+      "segId": "seg03",
+      "scene": "act2",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "osh,",
+      "start": 6.32,
+      "end": 6.608,
+      "segId": "seg03",
+      "scene": "act2",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "bitta",
+      "start": 6.66,
+      "end": 7.013,
+      "segId": "seg03",
+      "scene": "act2",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "laganda!",
+      "start": 7.013,
+      "end": 7.522,
+      "segId": "seg03",
+      "scene": "act2",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "Birinchi",
+      "start": 12.28,
+      "end": 12.635,
+      "segId": "seg04",
+      "scene": "w1",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "olam:",
+      "start": 12.687,
+      "end": 13.029,
+      "segId": "seg04",
+      "scene": "w1",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "to'y",
+      "start": 13.121,
+      "end": 13.397,
+      "segId": "seg04",
+      "scene": "w1",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "oshi",
+      "start": 13.423,
+      "end": 13.713,
+      "segId": "seg04",
+      "scene": "w1",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "bayram",
+      "start": 13.831,
+      "end": 14.265,
+      "segId": "seg04",
+      "scene": "w1",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "ta'mi.",
+      "start": 14.278,
+      "end": 14.593,
+      "segId": "seg04",
+      "scene": "w1",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "Ikkinchi:",
+      "start": 16.221,
+      "end": 16.661,
+      "segId": "seg05",
+      "scene": "w2",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "choyxona",
+      "start": 16.817,
+      "end": 17.361,
+      "segId": "seg05",
+      "scene": "w2",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "oshi",
+      "start": 17.374,
+      "end": 17.672,
+      "segId": "seg05",
+      "scene": "w2",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "do'stlar",
+      "start": 17.775,
+      "end": 18.268,
+      "segId": "seg05",
+      "scene": "w2",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "davrasi.",
+      "start": 18.268,
+      "end": 18.799,
+      "segId": "seg05",
+      "scene": "w2",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "Uchinchi:",
+      "start": 20.162,
+      "end": 20.561,
+      "segId": "seg06",
+      "scene": "w3",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "Samarqand",
+      "start": 20.742,
+      "end": 21.373,
+      "segId": "seg06",
+      "scene": "w3",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "oshi",
+      "start": 21.386,
+      "end": 21.695,
+      "segId": "seg06",
+      "scene": "w3",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "qatlam-qatlam",
+      "start": 21.837,
+      "end": 22.661,
+      "segId": "seg06",
+      "scene": "w3",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "go'zallik.",
+      "start": 22.674,
+      "end": 23.253,
+      "segId": "seg06",
+      "scene": "w3",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "To'rtinchi:",
+      "start": 24.155,
+      "end": 24.678,
+      "segId": "seg07",
+      "scene": "w4",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "Farg'ona",
+      "start": 24.832,
+      "end": 25.342,
+      "segId": "seg07",
+      "scene": "w4",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "oshi",
+      "start": 25.355,
+      "end": 25.674,
+      "segId": "seg07",
+      "scene": "w4",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "devzira",
+      "start": 25.802,
+      "end": 26.325,
+      "segId": "seg07",
+      "scene": "w4",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "guruchining",
+      "start": 26.325,
+      "end": 26.836,
+      "segId": "seg07",
+      "scene": "w4",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "xushbo'yligi.",
+      "start": 26.836,
+      "end": 27.436,
+      "segId": "seg07",
+      "scene": "w4",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "Beshinchi:",
+      "start": 28.338,
+      "end": 28.82,
+      "segId": "seg08",
+      "scene": "w5",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "Kamolonning",
+      "start": 28.963,
+      "end": 29.679,
+      "segId": "seg08",
+      "scene": "w5",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "o'z",
+      "start": 29.705,
+      "end": 29.9,
+      "segId": "seg08",
+      "scene": "w5",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "imzosi!",
+      "start": 29.926,
+      "end": 30.473,
+      "segId": "seg08",
+      "scene": "w5",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "Har",
+      "start": 32.549,
+      "end": 32.719,
+      "segId": "seg09",
+      "scene": "act4",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "bir",
+      "start": 32.758,
+      "end": 32.915,
+      "segId": "seg09",
+      "scene": "act4",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "lagan",
+      "start": 32.928,
+      "end": 33.319,
+      "segId": "seg09",
+      "scene": "act4",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "olovda",
+      "start": 33.398,
+      "end": 33.842,
+      "segId": "seg09",
+      "scene": "act4",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "pishgan,",
+      "start": 33.842,
+      "end": 34.285,
+      "segId": "seg09",
+      "scene": "act4",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "yurakdan",
+      "start": 37.2,
+      "end": 37.666,
+      "segId": "seg10",
+      "scene": "act4",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "tortilgan.",
+      "start": 37.705,
+      "end": 38.339,
+      "segId": "seg10",
+      "scene": "act4",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "Chunki",
+      "start": 42.25,
+      "end": 42.568,
+      "segId": "seg11",
+      "scene": "act5",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "osh",
+      "start": 42.635,
+      "end": 42.927,
+      "segId": "seg11",
+      "scene": "act5",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "bu",
+      "start": 43.02,
+      "end": 43.219,
+      "segId": "seg11",
+      "scene": "act5",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "shunchaki",
+      "start": 43.258,
+      "end": 43.723,
+      "segId": "seg11",
+      "scene": "act5",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "taom",
+      "start": 43.723,
+      "end": 44.028,
+      "segId": "seg11",
+      "scene": "act5",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "emas.",
+      "start": 44.054,
+      "end": 44.386,
+      "segId": "seg11",
+      "scene": "act5",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "Osh",
+      "start": 45.536,
+      "end": 45.766,
+      "segId": "seg12",
+      "scene": "act5",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "bu",
+      "start": 45.915,
+      "end": 46.132,
+      "segId": "seg12",
+      "scene": "act5",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "mehr.",
+      "start": 46.186,
+      "end": 46.565,
+      "segId": "seg12",
+      "scene": "act5",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "Osh",
+      "start": 47.715,
+      "end": 47.942,
+      "segId": "seg13",
+      "scene": "act5",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "bu",
+      "start": 48.075,
+      "end": 48.248,
+      "segId": "seg13",
+      "scene": "act5",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "tarix.",
+      "start": 48.288,
+      "end": 48.715,
+      "segId": "seg13",
+      "scene": "act5",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "Osh",
+      "start": 51.409,
+      "end": 51.58,
+      "segId": "seg14",
+      "scene": "act6",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "birlashtiradi!",
+      "start": 51.632,
+      "end": 52.341,
+      "segId": "seg14",
+      "scene": "act6",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "KAMOLON",
+      "start": 52.581,
+      "end": 53.048,
+      "segId": "seg15",
+      "scene": "act6",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "OSH.",
+      "start": 53.113,
+      "end": 53.385,
+      "segId": "seg15",
+      "scene": "act6",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "Besh",
+      "start": 54.37,
+      "end": 54.591,
+      "segId": "seg15",
+      "scene": "act6",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "xil",
+      "start": 54.63,
+      "end": 54.798,
+      "segId": "seg15",
+      "scene": "act6",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "osh",
+      "start": 54.837,
+      "end": 55.122,
+      "segId": "seg15",
+      "scene": "act6",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "bir",
+      "start": 55.213,
+      "end": 55.421,
+      "segId": "seg15",
+      "scene": "act6",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "laganda.",
+      "start": 55.434,
+      "end": 55.952,
+      "segId": "seg15",
+      "scene": "act6",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "Siz",
+      "start": 56.192,
+      "end": 56.356,
+      "segId": "seg16",
+      "scene": "act6",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "qaysi",
+      "start": 56.393,
+      "end": 56.708,
+      "segId": "seg16",
+      "scene": "act6",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "olam",
+      "start": 56.708,
+      "end": 56.997,
+      "segId": "seg16",
+      "scene": "act6",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "tarafdasiz?",
+      "start": 57.01,
+      "end": 57.651,
+      "segId": "seg16",
+      "scene": "act6",
+      "emphasis": false,
+      "isDash": false
+    },
+    {
+      "word": "Izohda",
+      "start": 58.67,
+      "end": 59.085,
+      "segId": "seg16",
+      "scene": "act6",
+      "emphasis": true,
+      "isDash": false
+    },
+    {
+      "word": "yozing!",
+      "start": 59.135,
+      "end": 59.551,
+      "segId": "seg16",
+      "scene": "act6",
+      "emphasis": true,
+      "isDash": false
+    }
+  ]
+}
