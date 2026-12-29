@@ -13,7 +13,10 @@ Bu repo, telefondan Antigravity Remote Agents ile 9:16 motion video
    Remotion işinde `remotion-best-practices` + `remotion-markup` +
    `remotion-render`; GSAP işinde `gsap-core` + `gsap-timeline` + `gsap-plugins`.
    Ürün tanıtımında `video-shotcraft` (varsayılanı 16:9, 9:16'ya uyarla),
-   HTML tabanlı videoda `hyperframes` (ağırdır, sadece istendiğinde kullan).
+   HTML tabanlı videoda `hyperframes` + `hyperframes-cli` (ağırdır, sadece
+   istendiğinde kullan); referans stil/palet çıkarmada `style-sampling`,
+   referans videoyu yeniden kurmada `reverse-any-video`, malzeme işlerinde
+   `media-use`.
    Skilller bu sohbet açıldıktan sonra kurulmuş olabilir; listede görünmeseler
    bile dosyalarını doğrudan okuyup kurallarını uygula.
 3. `ffmpeg` ve Node sürümünü kontrol et; eksikse kurmayı dene, sonucu söyle.

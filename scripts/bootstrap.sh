@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Motion Studio bootstrap — Antigravity Remote Agents (bulut) icin.
 # Her yeni bulut sohbetinde .agents/environment.json bunu calistirir.
-# 21 motion skillini proje icine (.agents/skills) upstream repolardan kurar.
+# 29 motion skillini proje icine (.agents/skills) upstream repolardan kurar.
 # (bang-motion, 6 iArt, 6 Remotion, 5 GSAP, motion-design,
-#  video-shotcraft, hyperframes. video-talkcraft lisans nedeniyle yok.)
+#  video-shotcraft, 9 HyperFrames skilli. video-talkcraft lisans nedeniyle yok.)
 set -u
 cd "$(dirname "$0")/.." || exit 1
 
@@ -72,7 +72,16 @@ run npx -y skills add Vincentwei1021/video-shotcraft \
   --skill video-shotcraft -a antigravity -y
 
 run npx -y skills add heygen-com/hyperframes \
-  --skill hyperframes -a antigravity -y
+  --skill hyperframes \
+  --skill hyperframes-cli \
+  --skill hyperframes-registry \
+  --skill media-use \
+  --skill style-sampling \
+  --skill slideshow \
+  --skill reverse-any-video \
+  --skill remotion-to-hyperframes \
+  --skill figma \
+  -a antigravity -y
 
 rm -rf .tmp
 echo "Kurulu skilller:"

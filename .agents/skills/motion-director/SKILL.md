@@ -20,7 +20,10 @@ always show a storyboard before rendering.
    `remotion-render`; for GSAP read `gsap-core`, `gsap-timeline`,
    `gsap-plugins`. For product promos also read `video-shotcraft`
    (default 16:9, adapt to 9:16); for HTML-based video read
-   `hyperframes` (heavy, use only when asked or clearly fitting). These files may have been installed after the
+   `hyperframes` + `hyperframes-cli` (heavy, use only when asked or
+   clearly fitting); `style-sampling` to extract palette/style from a
+   reference, `reverse-any-video` to recreate a reference video,
+   `media-use` for asset handling. These files may have been installed after the
    conversation started, so read them directly even if they are not in
    the skill list.
 3. Verify `node --version` (22.20+ preferred) and `ffmpeg -version`;
