@@ -52,3 +52,17 @@ Bu repo, telefondan Antigravity Remote Agents ile 9:16 motion video
    şekilde sun / commit et.
 4. API anahtarı isteyen adım çıkarsa atla veya ücretsiz yolla değiştir;
    kullanıcıdan sohbette anahtar isteme.
+
+## Kalite çıtası (basit video yasak)
+
+- Sadece yazıdan ibaret sahne 3 saniyeden uzun olamaz; gerçek fotoğraf,
+  cutout/masking, 3D kart, parçacık, ışık sızıntısı katmanları kullan.
+- Her 1,5-2 saniyede görsel değişim: kesme, zoom punch, whip-pan,
+  palet değişimi veya yeni katman. Ritme (beat) oturt.
+- Ses tasarımı katmanlı: müzik + whoosh/pop/riser/impact/ding/sub.
+  Tek düz müzik yetmez; her geçişin ve vurgunun sesi olur.
+- Referans seslendirme verilirse voice-sync skillini kullan: kelime
+  kelime senkron, sesi hızlandırma.
+- Model önerisi: storyboard/yönetmenlikte Gemini Neon veya Claude
+  Opus, render iterasyonlarında Carbon/Sonnet, çok adımlı işlerde
+  Orchestrator. Effort: High.
