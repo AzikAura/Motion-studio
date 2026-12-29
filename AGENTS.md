@@ -33,6 +33,12 @@ Bu repo, telefondan Antigravity Remote Agents ile 9:16 motion video
   yazılarını uydurma, verilen görseldeki gibi kullan.
 - KAMOLON OSH sloganları: "5 xil osh — bir laganda", "OSH BIRLASHTIRADI".
 
+## Kota tasarrufu
+
+- Sadece iş için gereken skill dosyalarını oku; bütün paketi tarama.
+- Raporları kısa tut; uzun storyboard tablosu yerine özet ver.
+- Tek render, tek encode; QA'yı tek geçişte yap, tekrar tekrar üretme.
+
 ## Çalışma sırası
 
 1. Önce storyboard + sahne süreleri + kullanılacak skillleri göster, onay bekle.
