@@ -1,0 +1,1282 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAMOLON OSH — OSH BIRLASHTIRADI</title>
+<!--
+  STYLE BRIEF (Motion Studio — Aura)
+  Tema / his         : KAMOLON OSH · ateşli, ritmik, modern
+  Format             : 9:16 (1080x1920), 60 fps, 15.00 s (120 BPM · 30 beat)
+  Palet              : zemin #120204 / #3B060B / #630A10 (koyu kırmızı),
+                       ana #FF5500 / #FF8C2A (neon turuncu),
+                       vurgu #FFE6C7 (sıcak krem)
+  Font               : Unbounded 900 (geniş vurgu) + Anton (dev dikey kinetik)
+  Hareket dili       : Energetic / kinetic-sharp · expo.out & back.out(1.8)
+  Arka plan hareketi : Dönen geometrik lagan halkaları + yükselen kor kıvılcımlar + 12 Hz film grain
+  Geçişler           : Örtüşen yönsel blur, 3D rotateY çizgi dönüşü, tek seferlik 3D push-through ("O"), tek light leak (12.00 s)
+  Ses                : output/sfx.wav (bang-motion sfx.py + 120 BPM sub-kick bed, deterministik)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+:root{
+  --bg-deep:#0E0103;
+  --bg-mid:#3A060B;
+  --bg-hot:#6B0E12;
+  --neon:#FF5500;
+  --neon-lit:#FF9638;
+  --neon-core:#FFE4BF;
+  --rgb-a:#FF103E;
+  --rgb-b:#00F0FF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+  width:100%;height:100%;overflow:hidden;
+  background:#070001;
+  font-family:"Anton","Unbounded",system-ui,sans-serif;
+  color:var(--neon);
+  -webkit-font-smoothing:antialiased;
+}
+#filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
+
+/* Stage locked strictly to 1080x1920 (9:16), scaled cleanly to viewport */
+#stage{
+  position:fixed;left:50%;top:50%;
+  width:1080px;height:1920px;
+  transform:translate(-50%,-50%) scale(1);
+  overflow:hidden;
+  background:var(--bg-deep);
+}
+
+/* Camera rig wrapping the whole world */
+#world{
+  position:absolute;inset:0;
+  transform-origin:50% 50%;
+  will-change:transform;
+}
+
+/* Layered dark crimson background (NOT flat) */
+#bg-base{
+  position:absolute;inset:-160px;
+  background:
+    radial-gradient(62% 40% at 50% 52%, #4B080D 0%, #260306 58%, #0E0103 100%),
+    linear-gradient(165deg, #2A0307 0%, #120103 48%, #47080D 100%);
+}
+#bg-horizon{
+  position:absolute;inset:-120px;
+  background:
+    radial-gradient(78% 36% at 50% 94%, rgba(255,78,0,0.42) 0%, rgba(168,24,8,0.22) 45%, transparent 72%),
+    radial-gradient(65% 28% at 50% 10%, rgba(210,32,16,0.20) 0%, transparent 68%);
+  pointer-events:none;
+}
+#beat-glow{
+  position:absolute;left:50%;top:50%;
+  width:1400px;height:1400px;
+  margin:-700px 0 0 -700px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,88,0,0.34) 0%, rgba(180,20,10,0.14) 38%, transparent 68%);
+  opacity:0.25;
+  transform:scale(0.9);
+  pointer-events:none;
+}
+
+/* Subtle decorative concentric geometric rings (nod to traditional lagan geometry) */
+#mandala-wrap{
+  position:absolute;left:50%;top:50%;
+  width:1520px;height:1520px;
+  margin:-760px 0 0 -760px;
+  pointer-events:none;
+  opacity:0.55;
+}
+#mandala-outer, #mandala-inner{
+  position:absolute;inset:0;
+  transform-origin:50% 50%;
+}
+
+/* Giant low-contrast ghost typography behind hero word */
+.ghost-layer{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+  font-family:"Unbounded",sans-serif;
+  font-weight:900;
+  letter-spacing:-0.03em;
+  color:transparent;
+  -webkit-text-stroke:3px rgba(255,95,20,0.22);
+  pointer-events:none;
+  opacity:0;
+  user-select:none;
+}
+#ghost-kamolon{font-size:210px}
+#ghost-osh{font-size:440px}
+
+/* Rising ember sparks canvas (deterministic pure function of t) */
+#fx-canvas{
+  position:absolute;inset:0;
+  width:1080px;height:1920px;
+  pointer-events:none;
+}
+
+/* Dark contrast pocket directly behind active text */
+#pocket{
+  position:absolute;left:50%;top:50%;
+  width:1180px;height:960px;
+  margin:-480px 0 0 -590px;
+  background:radial-gradient(ellipse 62% 52% at 50% 50%, rgba(12,1,3,0.62) 0%, rgba(12,1,3,0.22) 52%, transparent 76%);
+  pointer-events:none;
+}
+
+/* Shockwave rings fired on beat impacts */
+.shock-ring{
+  position:absolute;left:50%;top:50%;
+  width:640px;height:640px;
+  margin:-320px 0 0 -320px;
+  border-radius:50%;
+  border:6px solid var(--neon-lit);
+  box-shadow:0 0 42px rgba(255,90,0,0.65), inset 0 0 28px rgba(255,90,0,0.25);
+  opacity:0;
+  pointer-events:none;
+}
+.shock-ring.thin{border-width:3px;border-color:var(--neon-core)}
+
+/* Corner precision brackets (subtle frame rhythm) */
+.bracket{
+  position:absolute;width:68px;height:68px;
+  border-color:rgba(255,140,42,0.58);
+  border-style:solid;border-width:0;
+  pointer-events:none;
+  opacity:0;
+}
+#br-tl{left:68px;top:150px;border-top-width:4px;border-left-width:4px}
+#br-tr{right:68px;top:150px;border-top-width:4px;border-right-width:4px}
+#br-bl{left:68px;bottom:150px;border-bottom-width:4px;border-left-width:4px}
+#br-br{right:68px;bottom:150px;border-bottom-width:4px;border-right-width:4px}
+
+/* Stage text container (3D perspective for depth flips) */
+#typo-stage{
+  position:absolute;inset:0;
+  perspective:1200px;
+  transform-style:preserve-3d;
+  pointer-events:none;
+}
+
+/* Generic kinetic word rig */
+.k-wrap{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:center;
+  transform-style:preserve-3d;
+  opacity:0;
+  will-change:transform,opacity,filter;
+}
+
+/* Layered text with RGB split clones (hidden at rest, flash on beat peak) */
+.rgb-box{
+  position:relative;
+  display:inline-block;
+  line-height:0.94;
+  white-space:nowrap;
+}
+.rgb-main{
+  position:relative;
+  display:inline-block;
+  color:var(--neon);
+  text-shadow:
+    0 10px 44px rgba(0,0,0,0.68),
+    0 0 28px rgba(255,85,0,0.42);
+}
+.rgb-main.hot{
+  color:var(--neon-lit);
+  text-shadow:
+    0 10px 46px rgba(0,0,0,0.72),
+    0 0 42px rgba(255,105,15,0.60);
+}
+.rgb-main.cream{
+  color:var(--neon-core);
+  text-shadow:
+    0 10px 40px rgba(0,0,0,0.75),
+    0 0 24px rgba(255,120,25,0.50);
+}
+.rgb-ghost{
+  position:absolute;left:0;top:0;
+  width:100%;height:100%;
+  white-space:nowrap;
+  pointer-events:none;
+  opacity:0;
+  mix-blend-mode:screen;
+}
+.rgb-ghost.r{color:var(--rgb-a)}
+.rgb-ghost.c{color:var(--rgb-b)}
+
+.wd-ch{
+  display:inline-block;
+  will-change:transform,opacity;
+  transform-origin:50% 70%;
+}
+
+/* Scene 1: Countdown pulse dots/bars */
+#intro-core{
+  position:absolute;left:50%;top:50%;
+  width:24px;height:24px;
+  margin:-12px 0 0 -12px;
+  border-radius:50%;
+  background:var(--neon-lit);
+  box-shadow:0 0 45px 14px rgba(255,85,0,0.65);
+  opacity:0;
+}
+#intro-cross{
+  position:absolute;left:50%;top:50%;
+  width:380px;height:380px;
+  margin:-190px 0 0 -190px;
+  opacity:0;
+  pointer-events:none;
+}
+
+/* Scene 2: KAMOLON */
+#w-kamolon .rgb-box{
+  font-family:"Anton",sans-serif;
+  font-size:218px;
+  letter-spacing:0.03em;
+}
+#w-kamolon .rgb-main{
+  filter:drop-shadow(0 12px 30px rgba(0,0,0,0.72)) drop-shadow(0 0 26px rgba(255,85,0,0.48));
+  text-shadow:none;
+}
+#w-kamolon .wd-ch{
+  background:linear-gradient(180deg,#FFAD4A 0%,#FF5A00 58%,#DF2B00 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  opacity:0;
+}
+
+/* Scene 3: OSH #1 + energy dash */
+#w-osh1 .rgb-box{
+  font-family:"Unbounded",sans-serif;
+  font-weight:900;
+  font-size:268px;
+  letter-spacing:-0.02em;
+}
+#w-osh1 .rgb-main{
+  background:linear-gradient(180deg,#FFE2B8 0%,#FF821C 38%,#FF4500 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 16px 38px rgba(0,0,0,0.78)) drop-shadow(0 0 44px rgba(255,95,0,0.58));
+  text-shadow:none;
+}
+#osh1-dash{
+  position:absolute;left:50%;top:50%;
+  margin-top:178px;margin-left:-260px;
+  width:520px;height:14px;
+  border-radius:8px;
+  background:linear-gradient(90deg,transparent,var(--neon-lit) 16%,var(--neon-core) 50%,var(--neon-lit) 84%,transparent);
+  box-shadow:0 0 28px rgba(255,100,20,0.75);
+  transform-origin:50% 50%;
+  transform:scaleX(0);
+  opacity:0;
+}
+
+/* Scene 4: 3D Dash + Portal "O" Ring push-through */
+#dash-3d{
+  position:absolute;left:50%;top:50%;
+  width:680px;height:46px;
+  margin:-23px 0 0 -340px;
+  border-radius:23px;
+  background:linear-gradient(90deg,#FF3D00 0%,#FF9D3B 50%,#FF3D00 100%);
+  box-shadow:0 0 60px rgba(255,85,0,0.75), 0 18px 40px rgba(0,0,0,0.6);
+  transform-style:preserve-3d;
+  opacity:0;
+}
+#portal-ring{
+  position:absolute;left:50%;top:50%;
+  width:560px;height:560px;
+  margin:-280px 0 0 -280px;
+  border-radius:50%;
+  border:78px solid var(--neon);
+  box-shadow:
+    0 0 70px rgba(255,85,0,0.65),
+    inset 0 0 70px rgba(255,85,0,0.55);
+  opacity:0;
+  pointer-events:none;
+}
+#portal-ring::after{
+  content:"";position:absolute;inset:-18px;border-radius:50%;
+  border:6px solid rgba(255,228,191,0.72);
+}
+
+/* Scene 5: OSH #2 (3D rotateX flip + twin neon pillars) */
+#w-osh2 .rgb-box{
+  font-family:"Unbounded",sans-serif;
+  font-weight:900;
+  font-size:288px;
+  letter-spacing:-0.015em;
+}
+#w-osh2 .rgb-main{
+  color:#FFE9CC;
+  text-shadow:
+    0 12px 44px rgba(0,0,0,0.78),
+    0 0 54px rgba(255,85,0,0.82),
+    0 0 18px rgba(255,140,40,0.9);
+}
+.side-bar{
+  position:absolute;top:50%;
+  width:10px;height:540px;margin-top:-270px;
+  border-radius:6px;
+  background:linear-gradient(180deg,transparent,var(--neon-lit) 25%,var(--neon-core) 50%,var(--neon-lit) 75%,transparent);
+  box-shadow:0 0 32px rgba(255,95,0,0.85);
+  opacity:0;
+}
+#bar-l{left:84px}
+#bar-r{right:84px}
+
+/* Scene 6: BIRLASHTIRADI syllable burst + unified slam */
+#syll-group{
+  position:absolute;left:50%;top:50%;
+  width:960px;height:960px;
+  margin:-480px 0 0 -480px;
+  pointer-events:none;
+}
+.syll{
+  position:absolute;left:0;right:0;
+  text-align:center;
+  margin-top:-98px;
+  font-family:"Anton",sans-serif;
+  font-size:196px;
+  letter-spacing:0.03em;
+  line-height:0.95;
+  white-space:nowrap;
+  opacity:0;
+}
+#s-bir{top:20%;color:var(--neon-lit);text-shadow:0 10px 36px rgba(0,0,0,0.75),0 0 30px rgba(255,85,0,0.55)}
+#s-lash{top:40%;color:var(--neon-core);text-shadow:0 10px 36px rgba(0,0,0,0.78),0 0 32px rgba(255,110,20,0.55)}
+#s-tir{top:60%;color:var(--neon);text-shadow:0 10px 36px rgba(0,0,0,0.75),0 0 34px rgba(255,75,0,0.60)}
+#s-adi{top:80%;color:var(--neon-lit);text-shadow:0 10px 36px rgba(0,0,0,0.75),0 0 30px rgba(255,95,10,0.55)}
+
+#w-birlash-full .rgb-box{
+  font-family:"Anton",sans-serif;
+  font-size:150px;
+  letter-spacing:0.025em;
+}
+#w-birlash-full .rgb-main{
+  background:linear-gradient(180deg,#FFE8C8 0%,#FF7E1A 42%,#FF3B00 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 14px 36px rgba(0,0,0,0.8)) drop-shadow(0 0 34px rgba(255,90,0,0.62));
+  text-shadow:none;
+}
+
+/* Scene 7: Final lockup — KAMOLON OSH / — / OSH BIRLASHTIRADI */
+#lockup{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:960px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:28px;
+  opacity:0;
+  pointer-events:none;
+}
+#lk-line1{
+  font-family:"Unbounded",sans-serif;
+  font-weight:900;
+  font-size:84px;
+  letter-spacing:-0.015em;
+  line-height:1.05;
+  white-space:nowrap;
+  opacity:0;
+  background:linear-gradient(180deg,#FFE9CC 0%,#FF8B26 48%,#FF4B00 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 12px 30px rgba(0,0,0,0.78)) drop-shadow(0 0 32px rgba(255,85,0,0.52));
+}
+#lk-div{
+  position:relative;
+  width:640px;height:18px;
+  display:flex;align-items:center;justify-content:center;
+  gap:20px;
+}
+#lk-div .d-line{
+  flex:1;height:6px;border-radius:4px;
+  background:linear-gradient(90deg,transparent,var(--neon-lit) 40%,var(--neon-core));
+  box-shadow:0 0 22px rgba(255,100,20,0.75);
+  transform-origin:100% 50%;
+  transform:scaleX(0);
+}
+#lk-div .d-line.r{
+  background:linear-gradient(90deg,var(--neon-core),var(--neon-lit) 60%,transparent);
+  transform-origin:0% 50%;
+}
+#lk-div .d-gem{
+  width:22px;height:22px;
+  background:var(--neon-core);
+  transform:rotate(45deg) scale(0);
+  opacity:0;
+  box-shadow:0 0 28px 6px rgba(255,115,20,0.85);
+}
+#lk-line2{
+  font-family:"Anton",sans-serif;
+  font-size:112px;
+  letter-spacing:0.03em;
+  line-height:1.0;
+  white-space:nowrap;
+  opacity:0;
+  color:var(--neon-core);
+  text-shadow:
+    0 12px 36px rgba(0,0,0,0.82),
+    0 0 36px rgba(255,90,0,0.70);
+}
+#lk-subbar{
+  width:180px;height:6px;border-radius:4px;
+  background:var(--neon);
+  box-shadow:0 0 22px rgba(255,85,0,0.75);
+  margin-top:8px;
+  transform:scaleX(0);
+  opacity:0;
+}
+
+/* Top/Bottom subtle framing rules in finale */
+.frame-rule{
+  position:absolute;left:50%;
+  width:880px;height:3px;
+  margin-left:-440px;
+  background:linear-gradient(90deg,transparent,rgba(255,130,36,0.68) 25%,rgba(255,228,191,0.75) 50%,rgba(255,130,36,0.68) 75%,transparent);
+  transform:scaleX(0);
+  opacity:0;
+  pointer-events:none;
+}
+#rule-t{top:164px}
+#rule-b{bottom:164px}
+
+/* Single light leak (triggered once at 12.00s) */
+#leak{
+  position:absolute;left:50%;top:50%;
+  width:2200px;height:2200px;
+  margin:-1100px 0 0 -1100px;
+  border-radius:50%;
+  background:radial-gradient(circle,
+    rgba(255,232,190,0.92) 0%,
+    rgba(255,112,18,0.65) 28%,
+    rgba(190,22,8,0.22) 52%,
+    transparent 74%);
+  filter:blur(52px);
+  mix-blend-mode:screen;
+  opacity:0;
+  pointer-events:none;
+  z-index:30;
+}
+
+/* Deterministic animated film grain (12 Hz stepped offset) */
+#grain{
+  position:absolute;inset:-80px;
+  pointer-events:none;
+  opacity:0.17;
+  mix-blend-mode:overlay;
+  z-index:35;
+}
+
+/* Edge vignette */
+#vignette{
+  position:absolute;inset:0;
+  pointer-events:none;
+  z-index:25;
+  background:
+    linear-gradient(180deg, rgba(10,1,2,0.52) 0%, transparent 18%, transparent 82%, rgba(10,1,2,0.62) 100%),
+    radial-gradient(ellipse 84% 76% at 50% 50%, transparent 48%, rgba(8,0,2,0.66) 90%, rgba(4,0,1,0.9) 100%);
+}
+
+/* Smooth black fade cover for seamless start/loop */
+#fade-cover{
+  position:absolute;inset:0;
+  background:#0E0103;
+  opacity:0;
+  pointer-events:none;
+  z-index:40;
+}
+
+/* Hidden dev scrub UI (?debug=1 only) */
+#ui{
+  position:fixed;left:50%;bottom:20px;transform:translateX(-50%);
+  display:none;align-items:center;gap:12px;
+  padding:10px 16px;border-radius:14px;
+  background:rgba(20,4,6,0.92);border:1px solid rgba(255,120,30,0.35);
+  color:#FFE4BF;font-family:system-ui,sans-serif;font-size:13px;z-index:99;
+}
+#ui.on{display:flex}
+#ui button{
+  background:#FF5500;color:#fff;border:none;border-radius:8px;
+  padding:7px 14px;font-weight:700;cursor:pointer;
+}
+#scrub{width:260px;accent-color:#FF5500}
+#clock{font-variant-numeric:tabular-nums;min-width:5.5ch;text-align:right}
+</style>
+</head>
+<body>
+
+<!-- Directional SVG Gaussian blur filters -->
+<svg id="filters"><defs></defs></svg>
+
+<audio id="sfx" src="sfx.wav" preload="auto"></audio>
+
+<div id="stage">
+  <div id="world">
+    <div id="bg-base"></div>
+    <div id="bg-horizon"></div>
+    <div id="beat-glow"></div>
+
+    <!-- Rotating Uzbek geometric lagan mandala (ambient depth) -->
+    <div id="mandala-wrap">
+      <svg id="mandala-outer" viewBox="0 0 1000 1000" fill="none">
+        <circle cx="500" cy="500" r="468" stroke="rgba(255,105,25,0.18)" stroke-width="2" stroke-dasharray="14 22"/>
+        <circle cx="500" cy="500" r="418" stroke="rgba(255,85,0,0.15)" stroke-width="1.5"/>
+        <circle cx="500" cy="500" r="356" stroke="rgba(255,140,42,0.12)" stroke-width="2" stroke-dasharray="4 18"/>
+        <!-- 8-point geometric star motif -->
+        <g stroke="rgba(255,95,20,0.16)" stroke-width="1.6">
+          <rect x="275" y="275" width="450" height="450"/>
+          <rect x="275" y="275" width="450" height="450" transform="rotate(45 500 500)"/>
+        </g>
+        <!-- Radial tick marks -->
+        <g id="outer-ticks" stroke="rgba(255,145,55,0.22)" stroke-width="2"></g>
+      </svg>
+      <svg id="mandala-inner" viewBox="0 0 1000 1000" fill="none">
+        <circle cx="500" cy="500" r="265" stroke="rgba(255,115,30,0.20)" stroke-width="2" stroke-dasharray="24 14"/>
+        <circle cx="500" cy="500" r="210" stroke="rgba(255,190,120,0.14)" stroke-width="1.5"/>
+        <g stroke="rgba(255,110,20,0.15)" stroke-width="1.5">
+          <rect x="360" y="360" width="280" height="280" transform="rotate(22.5 500 500)"/>
+          <rect x="360" y="360" width="280" height="280" transform="rotate(67.5 500 500)"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Subtle parallax giant ghost typography -->
+    <div class="ghost-layer" id="ghost-kamolon">KAMOLON</div>
+    <div class="ghost-layer" id="ghost-osh">OSH</div>
+
+    <!-- Deterministic rising embers canvas -->
+    <canvas id="fx-canvas" width="1080" height="1920"></canvas>
+
+    <!-- Contrast pocket behind active kinetic word -->
+    <div id="pocket"></div>
+
+    <!-- Shockwave pulse rings -->
+    <div class="shock-ring" id="ring-1"></div>
+    <div class="shock-ring thin" id="ring-2"></div>
+    <div class="shock-ring" id="ring-3"></div>
+
+    <!-- Corner brackets & finale frame rules -->
+    <div class="bracket" id="br-tl"></div>
+    <div class="bracket" id="br-tr"></div>
+    <div class="bracket" id="br-bl"></div>
+    <div class="bracket" id="br-br"></div>
+    <div class="frame-rule" id="rule-t"></div>
+    <div class="frame-rule" id="rule-b"></div>
+
+    <!-- 3D Kinetic Typography Stage -->
+    <div id="typo-stage">
+      <!-- Scene 1: Pulse core + cross reticle -->
+      <div id="intro-core"></div>
+      <svg id="intro-cross" viewBox="0 0 380 380" fill="none">
+        <circle cx="190" cy="190" r="145" stroke="rgba(255,130,36,0.55)" stroke-width="3" stroke-dasharray="18 14"/>
+        <circle cx="190" cy="190" r="88" stroke="rgba(255,228,191,0.45)" stroke-width="2"/>
+        <line x1="190" y1="12" x2="190" y2="68" stroke="#FF9638" stroke-width="4" stroke-linecap="round"/>
+        <line x1="190" y1="312" x2="190" y2="368" stroke="#FF9638" stroke-width="4" stroke-linecap="round"/>
+        <line x1="12" y1="190" x2="68" y2="190" stroke="#FF9638" stroke-width="4" stroke-linecap="round"/>
+        <line x1="312" y1="190" x2="368" y2="190" stroke="#FF9638" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Scene 2: KAMOLON -->
+      <div class="k-wrap" id="w-kamolon">
+        <div class="rgb-box">
+          <div class="rgb-ghost r" aria-hidden="true">KAMOLON</div>
+          <div class="rgb-ghost c" aria-hidden="true">KAMOLON</div>
+          <div class="rgb-main" id="t-kamolon">KAMOLON</div>
+        </div>
+      </div>
+
+      <!-- Scene 3: OSH #1 + energy dash -->
+      <div class="k-wrap" id="w-osh1">
+        <div class="rgb-box">
+          <div class="rgb-ghost r" aria-hidden="true">OSH</div>
+          <div class="rgb-ghost c" aria-hidden="true">OSH</div>
+          <div class="rgb-main" id="t-osh1">OSH</div>
+        </div>
+      </div>
+      <div id="osh1-dash"></div>
+
+      <!-- Scene 4: 3D Dash + Portal "O" Ring -->
+      <div id="dash-3d"></div>
+      <div id="portal-ring"></div>
+
+      <!-- Scene 5: OSH #2 + twin vertical neon bars -->
+      <div class="side-bar" id="bar-l"></div>
+      <div class="side-bar" id="bar-r"></div>
+      <div class="k-wrap" id="w-osh2">
+        <div class="rgb-box">
+          <div class="rgb-ghost r" aria-hidden="true">OSH</div>
+          <div class="rgb-ghost c" aria-hidden="true">OSH</div>
+          <div class="rgb-main" id="t-osh2">OSH</div>
+        </div>
+      </div>
+
+      <!-- Scene 6: BIR / LASH / TIR / ADI -> BIRLASHTIRADI -->
+      <div id="syll-group">
+        <div class="syll" id="s-bir">BIR</div>
+        <div class="syll" id="s-lash">LASH</div>
+        <div class="syll" id="s-tir">TIR</div>
+        <div class="syll" id="s-adi">ADI</div>
+      </div>
+      <div class="k-wrap" id="w-birlash-full">
+        <div class="rgb-box">
+          <div class="rgb-ghost r" aria-hidden="true">BIRLASHTIRADI</div>
+          <div class="rgb-ghost c" aria-hidden="true">BIRLASHTIRADI</div>
+          <div class="rgb-main" id="t-birlash-full">BIRLASHTIRADI</div>
+        </div>
+      </div>
+
+      <!-- Scene 7: Final Lockup -->
+      <div id="lockup">
+        <div id="lk-line1">KAMOLON OSH</div>
+        <div id="lk-div">
+          <div class="d-line"></div>
+          <div class="d-gem"></div>
+          <div class="d-line r"></div>
+        </div>
+        <div id="lk-line2">OSH BIRLASHTIRADI</div>
+        <div id="lk-subbar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vignette, single light leak, deterministic film grain, loop cover -->
+  <div id="vignette"></div>
+  <div id="leak"></div>
+  <canvas id="grain" width="1240" height="2080"></canvas>
+  <div id="fade-cover"></div>
+</div>
+
+<!-- Optional dev scrub panel (?debug=1) -->
+<div id="ui">
+  <button id="btn-play">Pause</button>
+  <button id="btn-restart">Restart</button>
+  <input id="scrub" type="range" min="0" max="1000" value="0">
+  <span id="clock">0.00s</span>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const W = 1080, H = 1920, DUR = 15.0;
+  const $ = (s, r = document) => r.querySelector(s);
+  const stage = $('#stage');
+  const world = $('#world');
+  const sfxEl = $('#sfx');
+  const params = new URLSearchParams(location.search);
+  const DEBUG = params.has('debug');
+  const CLEAN = params.has('clean');
+
+  function fitStage() {
+    const sc = Math.min(window.innerWidth / W, window.innerHeight / H);
+    stage.style.transform = `translate(-50%,-50%) scale(${sc})`;
+  }
+  window.addEventListener('resize', fitStage);
+  fitStage();
+
+  /* -------- Build outer SVG ticks deterministically -------- */
+  {
+    const g = $('#outer-ticks');
+    const NS = 'http://www.w3.org/2000/svg';
+    for (let i = 0; i < 48; i++) {
+      const a = (i / 48) * Math.PI * 2;
+      const r1 = i % 6 === 0 ? 430 : 444;
+      const r2 = 460;
+      const l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', (500 + Math.cos(a) * r1).toFixed(2));
+      l.setAttribute('y1', (500 + Math.sin(a) * r1).toFixed(2));
+      l.setAttribute('x2', (500 + Math.cos(a) * r2).toFixed(2));
+      l.setAttribute('y2', (500 + Math.sin(a) * r2).toFixed(2));
+      if (i % 6 === 0) l.setAttribute('stroke-width', '3.5');
+      g.appendChild(l);
+    }
+  }
+
+  /* -------- Pre-generate deterministic monochrome grain tile -------- */
+  const grainCanvas = $('#grain');
+  const gctx = grainCanvas.getContext('2d');
+  const tile = document.createElement('canvas');
+  tile.width = 256; tile.height = 256;
+  {
+    const tc = tile.getContext('2d');
+    const img = tc.createImageData(256, 256);
+    let seed = 133791;
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = Math.floor(rand() * 255);
+      img.data[i] = v;
+      img.data[i + 1] = v;
+      img.data[i + 2] = v;
+      img.data[i + 3] = 255;
+    }
+    tc.putImageData(img, 0, 0);
+  }
+  const grainPattern = gctx.createPattern(tile, 'repeat');
+
+  /* -------- Pre-seed rising embers (pure deterministic math, zero Math.random in render) -------- */
+  const fxCanvas = $('#fx-canvas');
+  const fctx = fxCanvas.getContext('2d');
+  const EMBERS = [];
+  {
+    let s = 20261229;
+    const rng = () => {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+    for (let i = 0; i < 68; i++) {
+      EMBERS.push({
+        x0: rng() * W,
+        y0: rng() * (H + 220),
+        speed: 90 + rng() * 210,
+        driftAmp: 14 + rng() * 38,
+        driftFreq: 0.7 + rng() * 1.4,
+        phase: rng() * Math.PI * 2,
+        r: 2.0 + rng() * 5.2,
+        alpha: 0.25 + rng() * 0.62,
+        hueMix: rng(), // 0 = red-orange, 1 = amber-cream
+      });
+    }
+  }
+
+  /* -------- Directional SVG Gaussian blur helpers -------- */
+  const defs = $('#filters defs');
+  let filterCount = 0;
+  function makeBlur() {
+    const id = 'mb' + (filterCount++);
+    const NS = 'http://www.w3.org/2000/svg';
+    const f = document.createElementNS(NS, 'filter');
+    f.id = id;
+    f.setAttribute('x', '-80%');
+    f.setAttribute('y', '-80%');
+    f.setAttribute('width', '260%');
+    f.setAttribute('height', '260%');
+    const g = document.createElementNS(NS, 'feGaussianBlur');
+    g.setAttribute('stdDeviation', '0 0');
+    f.appendChild(g);
+    defs.appendChild(f);
+    return { url: `url(#${id})`, node: g };
+  }
+  const BLURS = [];
+  function blurEvent(el, tStart, dur, vFrom, vTo, ax = 1, ay = 0.08, power = 2.6) {
+    const b = makeBlur();
+    BLURS.push({ el, b, tStart, dur, vFrom, vTo, ax, ay, power });
+  }
+
+  /* -------- Split characters inside #t-kamolon for snappy kinetic stagger -------- */
+  function splitToChars(el) {
+    const text = el.textContent;
+    el.textContent = '';
+    const out = [];
+    for (const ch of text) {
+      const s = document.createElement('span');
+      s.className = 'wd-ch';
+      s.textContent = ch;
+      el.appendChild(s);
+      out.push(s);
+    }
+    return out;
+  }
+  const kamolonChars = splitToChars($('#t-kamolon'));
+
+  /* -------- Beat timestamps (exact sync to audio kick/hit grid) -------- */
+  const BEAT_PULSES = [
+    [0.50, 0.35], [1.00, 0.42], [1.25, 0.35],
+    [1.50, 1.00], [2.00, 0.55], [2.50, 0.58], [3.00, 0.50],
+    [3.50, 1.00], [4.00, 0.58], [4.50, 0.65], [5.00, 0.52],
+    [5.50, 0.85], [6.00, 0.55], [6.50, 0.62],
+    [7.50, 1.00], [8.00, 0.60], [8.50, 0.58],
+    [9.25, 0.72], [9.62, 0.74], [10.00, 0.80], [10.38, 0.82],
+    [10.75, 1.00],
+    [12.00, 1.20], [12.50, 0.48], [13.00, 0.45], [13.50, 0.38], [14.00, 0.34]
+  ];
+  const SHAKE_HITS = [
+    [1.50, 20, 0.28],
+    [3.50, 24, 0.30],
+    [5.50, 15, 0.22],
+    [7.50, 26, 0.32],
+    [9.25, 11, 0.16],
+    [9.62, 11, 0.16],
+    [10.00, 14, 0.18],
+    [10.38, 15, 0.18],
+    [10.75, 22, 0.28],
+    [12.00, 28, 0.40],
+  ];
+  const RGB_FLASHES = [
+    { wrap: '#w-kamolon', t: 1.66, dur: 0.14, dx: 18, dy: 4 },
+    { wrap: '#w-osh1', t: 3.52, dur: 0.15, dx: 22, dy: 6 },
+    { wrap: '#w-osh2', t: 7.52, dur: 0.16, dx: 20, dy: 8 },
+    { wrap: '#w-birlash-full', t: 10.76, dur: 0.15, dx: 16, dy: 5 },
+  ];
+
+  /* -------- GSAP Master Timeline (strictly paused, controlled by seek/play) -------- */
+  const CAM = { s: 1.0, x: 0, y: 0, rot: 0 };
+  const tl = gsap.timeline({ paused: true });
+
+  // Helper: fire a shockwave ring at time t
+  function shockRing(sel, at, dur = 0.65, fromS = 0.28, toS = 2.45) {
+    tl.fromTo(sel,
+      { opacity: 0.95, scale: fromS },
+      { opacity: 0, scale: toS, duration: dur, ease: 'power3.out', immediateRender: false },
+      at
+    );
+  }
+
+  // Helper: directional blur event paired cleanly
+  blurEvent('#w-kamolon', 1.48, 0.24, 32, 0, 0.12, 1.0, 2.5); // entry vertical smear
+  blurEvent('#w-kamolon', 3.16, 0.30, 0.0, 36, 0.12, 1.0, 0.6); // exit vertical smear
+  blurEvent('#w-osh1', 3.48, 0.26, 30, 0, 0.35, 0.35, 2.6);
+  blurEvent('#w-osh1', 5.20, 0.26, 0, 34, 1.0, 0.15, 0.6);
+  blurEvent('#dash-3d', 5.45, 0.18, 28, 0, 1.0, 0.1, 2.4);
+  blurEvent('#w-osh2', 7.48, 0.28, 32, 0, 0.15, 1.0, 2.6);
+  blurEvent('#w-osh2', 8.95, 0.26, 0, 38, 1.0, 0.1, 0.6);
+  blurEvent('#s-bir', 9.22, 0.18, 36, 0, 1.0, 0.1, 2.5);
+  blurEvent('#s-lash', 9.59, 0.18, 36, 0, 1.0, 0.1, 2.5);
+  blurEvent('#s-tir', 9.97, 0.18, 30, 0, 0.15, 1.0, 2.5);
+  blurEvent('#s-adi', 10.35, 0.18, 30, 0, 0.15, 1.0, 2.5);
+  blurEvent('#w-birlash-full', 10.72, 0.22, 34, 0, 1.0, 0.2, 2.8);
+  blurEvent('#lockup', 11.98, 0.32, 26, 0, 0.25, 0.85, 2.5);
+
+  // Subtle loop fade-in / fade-out cover
+  tl.fromTo('#fade-cover', { opacity: 0.92 }, { opacity: 0, duration: 0.32, ease: 'power2.out' }, 0);
+  tl.to('#fade-cover', { opacity: 1, duration: 0.32, ease: 'power2.in' }, 14.68);
+
+  // ===== SCENE 1: Giriş & Nabız (0.00 – 1.50 s) =====
+  tl.fromTo(CAM, { s: 1.18, rot: -1.6 }, { s: 1.00, rot: 0, duration: 1.35, ease: 'power3.out' }, 0);
+  tl.fromTo('#intro-core', { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1.0, duration: 0.35, ease: 'back.out(2)' }, 0.10);
+  tl.fromTo('#intro-cross', { opacity: 0, scale: 1.55, rotation: -45 }, { opacity: 1, scale: 1.0, rotation: 0, duration: 0.55, ease: 'expo.out' }, 0.12);
+  // 3 rhythmic beat pulses
+  tl.to('#intro-core', { scale: 1.85, duration: 0.10, ease: 'power3.out' }, 0.50)
+    .to('#intro-core', { scale: 0.95, duration: 0.22, ease: 'power2.inOut' }, 0.60);
+  shockRing('#ring-1', 0.50, 0.55, 0.18, 1.35);
+
+  tl.to('#intro-core', { scale: 2.35, duration: 0.10, ease: 'power3.out' }, 1.00)
+    .to('#intro-core', { scale: 1.1, duration: 0.16, ease: 'power2.inOut' }, 1.10);
+  shockRing('#ring-2', 1.00, 0.50, 0.22, 1.75);
+
+  // Anticipation pinch at 1.25s before KAMOLON slams
+  tl.to('#intro-cross', { scale: 0.55, rotation: 90, opacity: 0, duration: 0.26, ease: 'power3.in' }, 1.22);
+  tl.to('#intro-core', { scale: 0.35, opacity: 0, duration: 0.22, ease: 'power3.in' }, 1.26);
+  tl.to(CAM, { s: 1.08, duration: 0.22, ease: 'power2.in' }, 1.25);
+  // Brackets pop in
+  tl.fromTo('.bracket', { opacity: 0, scale: 0.7 }, { opacity: 0.85, scale: 1, duration: 0.45, ease: 'expo.out', stagger: 0.04 }, 0.35);
+
+  // ===== SCENE 2: "KAMOLON" (1.50 – 3.50 s) =====
+  tl.fromTo('#w-kamolon',
+    { opacity: 1, scale: 1.42, y: 120, rotationX: -24 },
+    { opacity: 1, scale: 1.0, y: 0, rotationX: 0, duration: 0.34, ease: 'expo.out', immediateRender: false },
+    1.46
+  );
+  tl.fromTo(kamolonChars,
+    { opacity: 0, yPercent: 72, scaleY: 1.45 },
+    { opacity: 1, yPercent: 0, scaleY: 1.0, duration: 0.24, ease: 'back.out(1.8)', stagger: 0.015, immediateRender: false },
+    1.46
+  );
+  shockRing('#ring-1', 1.50, 0.62, 0.35, 2.30);
+  // Ghost typography parallax behind
+  tl.fromTo('#ghost-kamolon', { opacity: 0, x: -120, y: -180 }, { opacity: 0.9, x: 40, y: -180, duration: 1.85, ease: 'sine.inOut', immediateRender: false }, 1.50);
+  // Camera settles from punchy close-up + subtle beat bounce
+  tl.to(CAM, { s: 1.00, rot: 0.8, duration: 0.45, ease: 'expo.out' }, 1.50);
+  tl.to('#w-kamolon', { scale: 1.06, duration: 0.09, ease: 'power3.out' }, 2.00)
+    .to('#w-kamolon', { scale: 1.0, duration: 0.25, ease: 'power2.out' }, 2.09);
+  tl.to('#w-kamolon', { scale: 1.08, duration: 0.09, ease: 'power3.out' }, 2.50)
+    .to('#w-kamolon', { scale: 1.0, duration: 0.26, ease: 'power2.out' }, 2.59);
+  tl.to(CAM, { s: 1.06, rot: -0.6, duration: 1.15, ease: 'sine.inOut' }, 1.95);
+  // Anticipation dip + fast exit upward
+  tl.to('#w-kamolon', { y: 26, scale: 0.96, duration: 0.10, ease: 'power2.out' }, 3.06);
+  tl.to('#w-kamolon', { y: -620, scale: 1.12, opacity: 0, duration: 0.32, ease: 'power3.in' }, 3.16);
+  tl.to('#ghost-kamolon', { opacity: 0, x: 220, duration: 0.35, ease: 'power2.in' }, 3.12);
+
+  // ===== SCENE 3: "OSH" #1 (3.50 – 5.50 s) =====
+  tl.fromTo('#w-osh1',
+    { opacity: 0, scale: 2.35, y: 40, rotationZ: -4 },
+    { opacity: 1, scale: 1.0, y: -30, rotationZ: 0, duration: 0.38, ease: 'expo.out', immediateRender: false },
+    3.50
+  );
+  shockRing('#ring-2', 3.50, 0.58, 0.28, 2.50);
+  shockRing('#ring-3', 3.56, 0.72, 0.22, 2.85);
+  tl.to(CAM, { s: 1.14, rot: -1.1, duration: 0.34, ease: 'expo.out' }, 3.50);
+  // Dash draws out aggressively on Beat 8 (4.00s)
+  tl.fromTo('#osh1-dash',
+    { opacity: 1, scaleX: 0 },
+    { opacity: 1, scaleX: 1, duration: 0.32, ease: 'expo.out', immediateRender: false },
+    4.00
+  );
+  tl.to('#w-osh1', { scale: 1.10, duration: 0.08, ease: 'power3.out' }, 4.50)
+    .to('#w-osh1', { scale: 1.02, duration: 0.28, ease: 'back.out(2)' }, 4.58);
+  tl.to('#osh1-dash', { scaleX: 1.18, opacity: 1, duration: 0.09, ease: 'power3.out' }, 4.50)
+    .to('#osh1-dash', { scaleX: 1.0, duration: 0.26, ease: 'power2.out' }, 4.59);
+  tl.to(CAM, { s: 1.04, rot: 0.5, duration: 1.25, ease: 'sine.inOut' }, 3.90);
+  // Exit whipped left
+  tl.to('#w-osh1', { x: -780, scale: 0.88, opacity: 0, duration: 0.30, ease: 'power3.in' }, 5.18);
+  tl.to('#osh1-dash', { x: 780, opacity: 0, scaleX: 0.3, duration: 0.28, ease: 'power3.in' }, 5.18);
+
+  // ===== SCENE 4: "—" 3D Flip + Giant "O" Portal Push-Through (5.50 – 7.50 s) =====
+  tl.fromTo('#dash-3d',
+    { opacity: 0, scaleX: 0.2, rotationY: -82, rotationZ: -12 },
+    { opacity: 1, scaleX: 1.0, rotationY: 0, rotationZ: 0, duration: 0.28, ease: 'back.out(1.7)', immediateRender: false },
+    5.48
+  );
+  shockRing('#ring-1', 5.50, 0.45, 0.25, 2.00);
+  // Complete 3D dash turn cleanly BEFORE portal ring blooms in
+  tl.to('#dash-3d', { rotationY: 92, scaleX: 0.15, opacity: 0, duration: 0.22, ease: 'power3.in' }, 5.76);
+
+  // Portal "O" ring blooms in and camera dives straight through it (single motivated 3D push-through!)
+  tl.fromTo('#portal-ring',
+    { opacity: 0, scale: 0.26, rotation: -30 },
+    { opacity: 1, scale: 1.0, rotation: 0, duration: 0.42, ease: 'expo.out', immediateRender: false },
+    5.98
+  );
+  tl.to(CAM, { s: 1.0, rot: 0, duration: 0.32, ease: 'power2.out' }, 6.00);
+  // Push-through acceleration from 6.50 to 7.46
+  tl.to('#portal-ring', { scale: 6.8, opacity: 0.9, duration: 0.96, ease: 'power3.in' }, 6.50);
+  tl.to('#portal-ring', { opacity: 0, duration: 0.08 }, 7.44);
+  tl.to(CAM, { s: 1.55, rot: 4.5, duration: 0.94, ease: 'power3.in' }, 6.50);
+  // Cut-reset cleanly inside peak flash at 7.50
+  tl.set(CAM, { s: 1.32, rot: -2.0 }, 7.48);
+
+  // ===== SCENE 5: "OSH" #2 (3D rotateX flip + ghost + neon bars) (7.50 – 9.25 s) =====
+  tl.to(CAM, { s: 1.00, rot: 0, duration: 0.48, ease: 'expo.out' }, 7.50);
+  tl.fromTo('#w-osh2',
+    { opacity: 0, rotationX: 78, scale: 0.72, y: -120 },
+    { opacity: 1, rotationX: 0, scale: 1.0, y: 0, duration: 0.40, ease: 'back.out(1.7)', immediateRender: false },
+    7.50
+  );
+  tl.fromTo(['#bar-l', '#bar-r'],
+    { opacity: 0, scaleY: 0.08 },
+    { opacity: 0.95, scaleY: 1.0, duration: 0.38, ease: 'expo.out', stagger: 0.04, immediateRender: false },
+    7.52
+  );
+  tl.fromTo('#ghost-osh',
+    { opacity: 0, x: 180, y: 120 },
+    { opacity: 0.85, x: -120, y: 120, duration: 1.55, ease: 'sine.inOut', immediateRender: false },
+    7.50
+  );
+  shockRing('#ring-2', 7.50, 0.65, 0.32, 2.55);
+  tl.to('#w-osh2', { scale: 1.08, duration: 0.08, ease: 'power3.out' }, 8.00)
+    .to('#w-osh2', { scale: 1.0, duration: 0.25, ease: 'power2.out' }, 8.08);
+  tl.to('#w-osh2', { scale: 1.10, duration: 0.08, ease: 'power3.out' }, 8.50)
+    .to('#w-osh2', { scale: 1.02, duration: 0.26, ease: 'power2.out' }, 8.58);
+  // Fast exit right
+  tl.to('#w-osh2', { x: 820, rotationY: -36, opacity: 0, duration: 0.30, ease: 'power3.in' }, 8.92);
+  tl.to(['#bar-l', '#bar-r'], { scaleY: 0, opacity: 0, duration: 0.26, ease: 'power3.in' }, 8.92);
+  tl.to('#ghost-osh', { opacity: 0, x: -340, duration: 0.28, ease: 'power2.in' }, 8.92);
+
+  // ===== SCENE 6: BIR / LASH / TIR / ADI -> BIRLASHTIRADI (9.25 – 12.00 s) =====
+  tl.to(CAM, { s: 1.05, rot: -1.0, duration: 0.24, ease: 'power2.out' }, 9.25);
+  tl.fromTo('#s-bir',
+    { opacity: 0, x: -420, scale: 1.25 },
+    { opacity: 1, x: 0, scale: 1.0, duration: 0.26, ease: 'expo.out', immediateRender: false },
+    9.25
+  );
+  shockRing('#ring-1', 9.25, 0.36, 0.25, 1.45);
+
+  tl.to(CAM, { s: 1.02, rot: 1.0, duration: 0.22, ease: 'power2.out' }, 9.62);
+  tl.fromTo('#s-lash',
+    { opacity: 0, x: 420, scale: 1.25 },
+    { opacity: 1, x: 0, scale: 1.0, duration: 0.26, ease: 'expo.out', immediateRender: false },
+    9.62
+  );
+
+  tl.to(CAM, { s: 1.06, rot: -0.8, duration: 0.22, ease: 'power2.out' }, 10.00);
+  tl.fromTo('#s-tir',
+    { opacity: 0, x: -420, scale: 1.32 },
+    { opacity: 1, x: 0, scale: 1.0, duration: 0.26, ease: 'back.out(1.8)', immediateRender: false },
+    10.00
+  );
+
+  tl.to(CAM, { s: 1.10, rot: 0.6, duration: 0.22, ease: 'power2.out' }, 10.38);
+  tl.fromTo('#s-adi',
+    { opacity: 0, x: 420, scale: 1.32 },
+    { opacity: 1, x: 0, scale: 1.0, duration: 0.25, ease: 'back.out(1.8)', immediateRender: false },
+    10.38
+  );
+
+  // Compress syllables into center on 10.60 -> 10.75, fuse into full BIRLASHTIRADI
+  tl.to('#s-bir', { y: 240, scaleY: 0.6, opacity: 0, duration: 0.16, ease: 'power3.in' }, 10.60);
+  tl.to('#s-lash', { y: 60, scaleY: 0.6, opacity: 0, duration: 0.16, ease: 'power3.in' }, 10.60);
+  tl.to('#s-tir', { y: -110, scaleY: 0.6, opacity: 0, duration: 0.16, ease: 'power3.in' }, 10.60);
+  tl.to('#s-adi', { y: -280, scaleY: 0.6, opacity: 0, duration: 0.16, ease: 'power3.in' }, 10.60);
+
+  tl.fromTo('#w-birlash-full',
+    { scaleX: 1.48, scaleY: 0.56, opacity: 0 },
+    { scaleX: 1.0, scaleY: 1.0, opacity: 1, duration: 0.34, ease: 'elastic.out(1.05, 0.55)', immediateRender: false },
+    10.75
+  );
+  shockRing('#ring-2', 10.75, 0.56, 0.32, 2.55);
+  tl.to(CAM, { s: 1.00, rot: 0, duration: 0.35, ease: 'expo.out' }, 10.75);
+  // Build tension zoom into finale drop
+  tl.to(CAM, { s: 1.16, rot: 0, duration: 0.85, ease: 'power2.in' }, 11.15);
+  tl.to('#w-birlash-full', { scale: 1.24, opacity: 0, duration: 0.24, ease: 'power3.in' }, 11.76);
+
+  // ===== SCENE 7: FINAL LOCKUP + SINGLE LIGHT LEAK (12.00 – 15.00 s) =====
+  // Single warm orange light leak in the entire video (softened so lockup cuts sharply through!)
+  tl.fromTo('#leak',
+    { opacity: 0, x: -640, y: -420, scale: 0.68 },
+    { opacity: 0.64, x: -120, y: -120, scale: 0.96, duration: 0.20, ease: 'sine.in', immediateRender: false },
+    11.82
+  );
+  tl.to('#leak', { opacity: 0, x: 760, y: 420, scale: 1.22, duration: 0.52, ease: 'sine.out' }, 12.02);
+
+  tl.set(CAM, { s: 1.18, rot: 0 }, 11.99);
+  tl.to(CAM, { s: 1.00, duration: 0.58, ease: 'expo.out' }, 12.00);
+  // Continuous slow push-in until end (never static!)
+  tl.to(CAM, { s: 1.075, duration: 2.40, ease: 'sine.inOut' }, 12.60);
+
+  tl.set('#lockup', { opacity: 1 }, 12.00);
+  tl.fromTo('#lk-line1',
+    { opacity: 0, y: -64, scale: 1.18 },
+    { opacity: 1, y: 0, scale: 1.0, duration: 0.44, ease: 'expo.out', immediateRender: false },
+    12.00
+  );
+  tl.fromTo('#lk-div .d-gem',
+    { opacity: 0, scale: 0, rotation: 0 },
+    { opacity: 1, scale: 1, rotation: 45, duration: 0.36, ease: 'back.out(2.2)', immediateRender: false },
+    12.10
+  );
+  tl.fromTo('#lk-div .d-line',
+    { scaleX: 0 },
+    { scaleX: 1, duration: 0.46, ease: 'expo.out', immediateRender: false },
+    12.14
+  );
+  tl.fromTo('#lk-line2',
+    { opacity: 0, y: 68, scale: 1.16 },
+    { opacity: 1, y: 0, scale: 1.0, duration: 0.46, ease: 'expo.out', immediateRender: false },
+    12.12
+  );
+  tl.fromTo('#lk-subbar',
+    { scaleX: 0, opacity: 0 },
+    { scaleX: 1, opacity: 1, duration: 0.44, ease: 'expo.out', immediateRender: false },
+    12.26
+  );
+  tl.fromTo(['#rule-t', '#rule-b'],
+    { scaleX: 0, opacity: 0 },
+    { scaleX: 1, opacity: 0.9, duration: 0.56, ease: 'expo.out', immediateRender: false },
+    12.18
+  );
+  shockRing('#ring-1', 12.00, 0.85, 0.35, 2.75);
+  shockRing('#ring-3', 12.08, 1.10, 0.25, 3.05);
+
+  /* -------- Pure render function of timeline time t (100% deterministic) -------- */
+  const mandalaOuter = $('#mandala-outer');
+  const mandalaInner = $('#mandala-inner');
+  const beatGlow = $('#beat-glow');
+  const bgHorizon = $('#bg-horizon');
+
+  function pulseAt(t) {
+    let val = 0;
+    for (const [bt, amp] of BEAT_PULSES) {
+      const dt = t - bt;
+      if (dt >= 0 && dt < 0.42) {
+        val += amp * Math.exp(-dt / 0.11);
+      }
+    }
+    return Math.min(1.3, val);
+  }
+
+  function shakeAt(t) {
+    let sx = 0, sy = 0, sr = 0;
+    for (const [ht, mag, dur] of SHAKE_HITS) {
+      const dt = t - ht;
+      if (dt >= 0 && dt < dur) {
+        const env = Math.exp(-dt / (dur * 0.28));
+        sx += Math.sin(dt * 97.3) * mag * env;
+        sy += Math.cos(dt * 119.7) * mag * 0.72 * env;
+        sr += Math.sin(dt * 71.1) * 0.65 * env;
+      }
+    }
+    return [sx, sy, sr];
+  }
+
+  function renderAt(t) {
+    const clamped = Math.max(0, Math.min(DUR, t));
+    tl.time(clamped, true);
+
+    // Subtle organic breathing layered onto camera rig
+    const breath = 1 + 0.012 * Math.sin(clamped * 1.15);
+    const [sx, sy, sr] = shakeAt(clamped);
+    world.style.transform = `translate(${(CAM.x + sx).toFixed(2)}px, ${(CAM.y + sy).toFixed(2)}px) rotate(${(CAM.rot + sr).toFixed(3)}deg) scale(${(CAM.s * breath).toFixed(4)})`;
+
+    // Rotating lagan rings + beat glow
+    const p = pulseAt(clamped);
+    mandalaOuter.style.transform = `rotate(${(clamped * 11.5).toFixed(3)}deg) scale(${(1 + p * 0.045).toFixed(4)})`;
+    mandalaInner.style.transform = `rotate(${(-clamped * 16.5).toFixed(3)}deg) scale(${(1 + p * 0.065).toFixed(4)})`;
+    beatGlow.style.opacity = (0.20 + p * 0.42).toFixed(3);
+    beatGlow.style.transform = `scale(${(0.86 + p * 0.34).toFixed(4)})`;
+    bgHorizon.style.opacity = (0.82 + p * 0.18).toFixed(3);
+
+    // Directional SVG Gaussian blur strictly determined by t
+    for (const item of BLURS) {
+      const el = document.querySelector(item.el);
+      if (!el) continue;
+      const dt = clamped - item.tStart;
+      if (dt >= 0 && dt <= item.dur) {
+        const u = Math.max(0, Math.min(1, dt / item.dur));
+        const eased = item.vFrom > item.vTo
+          ? 1 - Math.pow(1 - u, item.power)
+          : Math.pow(u, 1 / Math.max(0.25, item.power));
+        const v = item.vFrom + (item.vTo - item.vFrom) * eased;
+        item.b.node.setAttribute('stdDeviation', `${(v * item.ax).toFixed(2)} ${(v * item.ay).toFixed(2)}`);
+        el.style.filter = item.b.url;
+      } else if (el.style.filter) {
+        el.style.filter = 'none';
+      }
+    }
+
+    // Crisp RGB chromatic split pulses on major word impacts
+    for (const rf of RGB_FLASHES) {
+      const wrap = document.querySelector(rf.wrap);
+      if (!wrap) continue;
+      const gr = wrap.querySelector('.rgb-ghost.r');
+      const gc = wrap.querySelector('.rgb-ghost.c');
+      const dt = clamped - rf.t;
+      if (dt >= 0 && dt <= rf.dur) {
+        const e = Math.pow(1 - dt / rf.dur, 1.8);
+        const dx = rf.dx * e * Math.cos(dt * 85);
+        const dy = rf.dy * e * Math.sin(dt * 65);
+        gr.style.opacity = (0.82 * e).toFixed(3);
+        gc.style.opacity = (0.76 * e).toFixed(3);
+        gr.style.transform = `translate(${(-dx).toFixed(2)}px, ${(-dy).toFixed(2)}px)`;
+        gc.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`;
+      } else if (gr.style.opacity !== '0') {
+        gr.style.opacity = '0';
+        gc.style.opacity = '0';
+      }
+    }
+
+    // Deterministic rising glowing embers
+    fctx.clearRect(0, 0, W, H);
+    const spanY = H + 260;
+    const boost = 1 + p * 0.55;
+    for (let i = 0; i < EMBERS.length; i++) {
+      const em = EMBERS[i];
+      const y = spanY - ((em.y0 + clamped * em.speed) % spanY) - 100;
+      const x = em.x0 + Math.sin(clamped * em.driftFreq + em.phase) * em.driftAmp;
+      const flicker = 0.65 + 0.35 * Math.sin(clamped * 6.2 + em.phase * 2.1);
+      const a = Math.min(1, em.alpha * flicker * boost * 0.85);
+      // Soft halo
+      const grd = fctx.createRadialGradient(x, y, 0, x, y, em.r * 3.4);
+      const rCol = em.hueMix > 0.55 ? '255,214,140' : '255,98,18';
+      grd.addColorStop(0, `rgba(${rCol},${a.toFixed(3)})`);
+      grd.addColorStop(0.4, `rgba(255,75,0,${(a * 0.35).toFixed(3)})`);
+      grd.addColorStop(1, 'rgba(255,50,0,0)');
+      fctx.fillStyle = grd;
+      fctx.beginPath();
+      fctx.arc(x, y, em.r * 3.4, 0, Math.PI * 2);
+      fctx.fill();
+    }
+
+    // Deterministic 12 Hz film grain offset
+    const frameStep = Math.floor(clamped * 12);
+    const gx = (frameStep * 53) % 256;
+    const gy = (frameStep * 97) % 256;
+    gctx.save();
+    gctx.clearRect(0, 0, grainCanvas.width, grainCanvas.height);
+    gctx.translate(-gx, -gy);
+    gctx.fillStyle = grainPattern;
+    gctx.fillRect(0, 0, grainCanvas.width + 256, grainCanvas.height + 256);
+    gctx.restore();
+
+    if (DEBUG) {
+      $('#clock').textContent = clamped.toFixed(2) + 's';
+      $('#scrub').value = Math.round((clamped / DUR) * 1000);
+    }
+  }
+
+  /* -------- Playback loop (RAF) synced cleanly with optional audio -------- */
+  let playing = false;
+  let curT = 0;
+  let lastPerf = 0;
+
+  function tick(now) {
+    if (!playing) return;
+    const dt = (now - lastPerf) / 1000;
+    lastPerf = now;
+    curT += Math.min(0.05, Math.max(0, dt));
+    if (curT >= DUR) {
+      curT = 0;
+      try { sfxEl.currentTime = 0; sfxEl.play().catch(() => {}); } catch {}
+    }
+    renderAt(curT);
+    requestAnimationFrame(tick);
+  }
+
+  function play() {
+    if (playing) return;
+    playing = true;
+    lastPerf = performance.now();
+    try {
+      sfxEl.currentTime = curT;
+      sfxEl.play().catch(() => {});
+    } catch {}
+    if (DEBUG) $('#btn-play').textContent = 'Pause';
+    requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    playing = false;
+    try { sfxEl.pause(); } catch {}
+    if (DEBUG) $('#btn-play').textContent = 'Play';
+  }
+
+  function seek(t) {
+    curT = Math.max(0, Math.min(DUR, t));
+    renderAt(curT);
+    try { sfxEl.currentTime = curT; } catch {}
+  }
+
+  /* -------- Debug UI & keyboard shortcuts -------- */
+  if (DEBUG) {
+    $('#ui').classList.add('on');
+    $('#btn-play').addEventListener('click', () => playing ? pause() : play());
+    $('#btn-restart').addEventListener('click', () => { seek(0); play(); });
+    $('#scrub').addEventListener('input', e => {
+      pause();
+      seek((parseFloat(e.target.value) / 1000) * DUR);
+    });
+  }
+  window.addEventListener('keydown', e => {
+    if (e.code === 'Space') { e.preventDefault(); playing ? pause() : play(); }
+    if (e.key === 'r' || e.key === 'R') { seek(0); play(); }
+  });
+
+  // Expose deterministic hook for headless frame export & QA
+  window.OPENER = {
+    duration: DUR,
+    width: W,
+    height: H,
+    seek(t) {
+      pause();
+      curT = Math.max(0, Math.min(DUR, t));
+      renderAt(curT);
+    },
+    play,
+    pause,
+    ready: false,
+  };
+
+  // Initial render once fonts load (never flash wrong metrics)
+  document.fonts.ready.then(() => {
+    renderAt(0);
+    window.OPENER.ready = true;
+    if (!CLEAN) {
+      play();
+    }
+  });
+})();
+</script>
+</body>
+</html>
