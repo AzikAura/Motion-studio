@@ -37,6 +37,10 @@ Bu repo, telefondan Antigravity Remote Agents ile 9:16 motion video
 
 1. Önce storyboard + sahne süreleri + kullanılacak skillleri göster, onay bekle.
 2. Onaydan sonra üret ve render et; çıktıyı `output/` altına koy.
+   Render biter bitmez, QA/optimizasyondan ÖNCE çıktıyı repoya commit'le
+   (kullanım limiti dolarsa dosya bulut ortamında kaybolmasın).
+   Tek seferde dengeli encode hedefle: crf 20-22, dosya 8 MiB altında;
+   dev master + tekrar encode döngüsüne girme.
 3. Render sonrası kareleri kontrol et (metin taşması, senkron, ses seviyesi),
    sonucu ve dosya yolunu söyle. Mümkünse çıktıyı kullanıcıya indirilebilir
    şekilde sun / commit et.
