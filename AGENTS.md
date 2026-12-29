@@ -66,3 +66,7 @@ Bu repo, telefondan Antigravity Remote Agents ile 9:16 motion video
 - Model önerisi: storyboard/yönetmenlikte Gemini Neon veya Claude
   Opus, render iterasyonlarında Carbon/Sonnet, çok adımlı işlerde
   Orchestrator. Effort: High.
+- Eksik görsel/karakter varsa kullanıcıdan istemeden önce yerleşik
+  görsel üretim alt ajanıyla (Nano Banana) kendin üret: şeffaf PNG
+  cutout, karakter, lagan/ürün görseli. Ürettiğin görseli assets/
+  altına koy ve videoda kullan; logo/marka yazısını uydurma.
