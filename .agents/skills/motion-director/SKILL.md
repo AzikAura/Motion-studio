@@ -75,6 +75,9 @@ işe uyan en fazla 2-3 skilli seç, sadece onların SKILL.md'sini aç.
 | make-the-film | Senaryo->film akisi, goruntu-ses senkron kurgu |
 | studio-script | 30-60sn reel senaryosu |
 | ffmpeg-skill | Kurgu/renk tek komut (kes, birlestir, LUT, LUFS) |
+| kaggle-gpu-render | Agir/fotogercekci render Kaggle ucretsiz GPU'da (Blender Cycles); anahtar yoksa dur, Aura'dan iste |
+| scroll-3d-video | 3B web sahnesi -> deterministik timeline -> kare yakalama -> 9:16 video |
+| threejs-fundamentals/materials/lighting/animation | Three.js sahne/materyal/isik/animasyon (scroll-3d-video ile) |
 | caveman | Rapor/storyboard kısaltma (sadece LITE mod) |
 | planning-with-files | Uzun işte plan/ilerlemeyi dosyada tutma |
 

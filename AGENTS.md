@@ -76,6 +76,10 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
 - KAMOLON OSH: "5 xil osh — bir laganda", "OSH BIRLASHTIRADI".
 - Eksik görsel/karakteri önce yerleşik görsel alt ajanıyla (Nano Banana)
   kendin üret, `assets/` altına koy; logo yine Aura'dan gelir.
+- Ağır/fotogerçekçi render (Blender Cycles): yerelde CPU ile
+  boğuşma, `kaggle-gpu-render` ile Kaggle ücretsiz GPU'ya gönder
+  (haftada ~30 saat; anahtar ortamda `KAGGLE_API_TOKEN`, yoksa dur
+  ve Aura'ya tek adım söyle, sohbette anahtar isteme).
 
 ## Çalışma sırası
 
