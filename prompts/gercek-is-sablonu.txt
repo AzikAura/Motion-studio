@@ -1,6 +1,6 @@
 /motion-director
 
-9:16, 1080x1920, 60 fps motion video yap.
+9:16, 1080x1920, 30 fps motion video yap.
 - Konu/metin: [buraya yaz]
 - Seslendirme: [Drive bağlantısı veya assets/ içindeki dosya] —
   sesi hızlandırma, yazılar kelime kelime senkron olsun.
