@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 # Motion Studio bootstrap — Antigravity Remote Agents (bulut) icin.
 # Her yeni bulut sohbetinde .agents/environment.json bunu calistirir.
-# 47 upstream skilli proje icine (.agents/skills) upstream repolardan kurar.
+# 60 upstream skilli proje icine (.agents/skills) upstream repolardan kurar.
 # (bang-motion, 6 iArt, 6 Remotion, 5 GSAP, motion-design, video-shotcraft,
 #  10 HyperFrames, 8 kurgu/ses, motionmaxxing, 2 cinetic, rea-video,
 #  teardown, huashu-art-motion, img2threejs, caveman (lite, token),
-#  planning-with-files. video-talkcraft lisans nedeniyle yok.
+#  planning-with-files, 8 Blender (EL4CTEO: core/hardsurface/PBR/lighting/
+#  rendering/simulation/camera/compositing),
+#  unrender (foto->Blender Cycles), pro-3d-animator (3B yonetmenlik/ses),
+#  make-the-film + studio-script (senaryo/kurgu), ffmpeg-skill (kurgu/renk).
+#  Hepsi MIT/Apache, ucretsiz; Redshift/ucretli arac yok.
+#  video-talkcraft lisans nedeniyle yok.
 #  Ayrica RTK binary (.tools/rtk): uzun komut ciktisini kisaltir.
 #  Real-ESRGAN, Rhubarb, mg-styles-15, three.quarks, WebGL Fluid skill degil;
 #  scripts/install-tools.sh ile ihtiyac aninda kurulur.)
@@ -102,6 +107,24 @@ install_group img2threejs/img2threejs img2threejs
 install_group JuliusBrussee/caveman caveman
 
 install_group OthmanAdi/planning-with-files planning-with-files
+
+# Gercekci 3B: Blender headless (bpy, PBR doku, Cycles/EEVEE, sivi/cam sim)
+install_group EL4CTEO/blender-skills \
+  blender-core blender-hardsurface-modeling blender-pbr-materials \
+  blender-lighting-lookdev blender-rendering blender-simulation \
+  blender-camera-framing blender-compositing
+
+# Referans foto -> Blender Cycles (3dviz-pro-max repo agir/demo dolu,
+# klon cok yavas oldugu icin alinmadi; Three.js tarafi pro-3d-animator'da)
+install_group chingswy/unrender unrender
+
+# 3B yonetmenlik/storyboard/kamera/ses (Three.js + Blender)
+install_group matinsizen/ai-3d-animator-skill pro-3d-animator
+
+# Senaryo + kurgu
+install_group JamesDimachkie/make-the-film make-the-film
+install_group Melvynx/video-agent-skills studio-script
+install_group kajisho5/ffmpeg-skill ffmpeg-skill
 
 # RTK (rtk-ai/rtk, Apache-2.0 cekirdek = rtk-oss): uzun komut ciktisini
 # (ffmpeg/npm/git/test loglari) model gormeden kisaltir; hata satirlari

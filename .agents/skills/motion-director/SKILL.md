@@ -61,6 +61,19 @@ işe uyan en fazla 2-3 skilli seç, sadece onların SKILL.md'sini aç.
 | remotion-render | Remotion render/export |
 | remotion-studio | Remotion Studio önizleme |
 | remotion-video | iArt Remotion video tarifleri |
+| blender-core | Blender headless calisma, sahne kurma (bpy) |
+| blender-hardsurface-modeling | Sert yuzey modelleme (caydanlik, makine) |
+| blender-pbr-materials | Gercekci PBR doku/materyal (cam, sivi, meyve) |
+| blender-lighting-lookdev | Isik/HDRI/lookdev, urun aydinlatma |
+| blender-rendering | Cycles/EEVEE render ayarlari |
+| blender-simulation | Sivi/buhar/kumas simulasyonu (cay, steam) |
+| blender-camera-framing | Sinematik kamera kadraj/hareket |
+| blender-compositing | Compositing + renk duzenleme (grade) |
+| unrender | Referans foto -> Blender Python + Cycles fotogercekci |
+| pro-3d-animator | 3B storyboard/kamera/ses yonetmenligi |
+| make-the-film | Senaryo->film akisi, goruntu-ses senkron kurgu |
+| studio-script | 30-60sn reel senaryosu |
+| ffmpeg-skill | Kurgu/renk tek komut (kes, birlestir, LUT, LUFS) |
 | caveman | Rapor/storyboard kısaltma (sadece LITE mod) |
 | planning-with-files | Uzun işte plan/ilerlemeyi dosyada tutma |
 
@@ -77,3 +90,12 @@ uzun çıktılı komutları onunla çalıştır (AGENTS.md token bütçesi).
 1. `bang-motion/SKILL.md` yoksa `bash scripts/bootstrap.sh` (tek satır özet).
 2. Tablodan 2-3 skill seç, sadece onları oku; storyboard göster, onay bekle.
 3. Render → önce commit → tek QA geçişi (AGENTS.md'deki sıra).
+
+## 3B icecek videosu notu (mevsim caylari serisi)
+
+Referans stil: kaydirma hissi veren sinematik 3B sahne gecisleri, dev
+tipografi + tek odak nesne, adim adim olcu yazisi (orn. 50g, 30ml),
+zengin renkler; stil dili ilham, baska markanin adi/sahnesi kopyalanmaz.
+Ucretsiz arac sarti: Blender/Cycles + Three.js; Redshift/ucretli yok.
+unrender'daki Codex oturumu adimini atla; ayni asamalar bu ajan icinde
+sirayla uygulanir. Blender yoksa ucretsiz resmi tarball ile kur.
