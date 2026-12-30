@@ -14,7 +14,8 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
 - Storyboard en fazla ~30 satır, rapor en fazla ~15 satır; plan
   tablolarını tekrarlama.
 - QA: tek contact-sheet görseli yeter; kare kare görsel inceleme yapma.
-- Tek render, tek encode, tek QA geçişi; tekrar tekrar üretme.
+- Tek render, tek QA geçişi; tekrar tekrar üretme. (Encode: master +
+  önizleme, aşağıdaki kural.)
 - Repodaki önceki işlerin asset/kodunu yeniden kullan, sıfırdan üretme.
 - Bağımsız komutları tek çağrıda topla.
 - Bir adım iki kez başarısız olursa döngüye girme; dur ve raporla.
@@ -44,9 +45,19 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
 ## Çalışma sırası
 
 1. Storyboard + sahne süreleri + kullanılacak skilller; onay bekle.
-2. Onaydan sonra üret/render et. Render biter bitmez QA/optimizasyondan
-   ÖNCE çıktıyı repoya commit'le (limit dolarsa dosya kaybolmasın).
-   Tek encode: crf 20-22, 8 MiB altı; dev master + tekrar encode yok.
+2. Onaydan sonra üret/render et. İki çıktı üret:
+   - MASTER (gerçek çıktı): crf 17-18, preset slow, boyut/bitrate
+     sınırı YOK. 60 sn 1080×1920 60 fps videoyu 8 MiB'a ezme;
+     kaliteyi düşüren tek şey bu olur. Render biter bitmez QA'dan
+     ÖNCE master'ı `output/` altına repoya commit'le (limit dolarsa
+     dosya kaybolmasın). GitHub tek dosya sınırı 100 MB: master
+     ~95 MB'ı aşacaksa crf 19 kullan veya böl/raporla; asla 8 MiB'a
+     ezme.
+   - ÖNİZLEME: master'dan ayrıca <8 MiB hafif kopya (crf 23-24)
+     çıkar; sadece Antigravity sohbetine ekleyip Aura'nın telefonda
+     izlemesi içindir, adında/raporunda "önizleme" diye belirt.
+     Gerçek çıktı repodaki master'dır.
+   Kısa raporda iki dosyanın boyutunu ve master yolunu yaz.
 3. Tek QA geçişi: contact-sheet + ffprobe + ses seviyesi; sonucu söyle.
 4. API anahtarı isteyen adımı atla/ücretsiz yolla değiştir; sohbette
    anahtar isteme.
