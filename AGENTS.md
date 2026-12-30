@@ -28,6 +28,25 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
 - Bağımsız komutları tek çağrıda topla.
 - Bir adım iki kez başarısız olursa döngüye girme; dur ve raporla.
 
+## Sohbet ve devir disiplini (kota)
+
+- **Görev başına yeni sohbet:** uzun sohbette kalma; bağlam şişer,
+  her mesaj daha çok kota yakar. Yeni görev = yeni sohbet.
+  Aynı işin devamı da sohbet uzadıysa yeni sohbete taşınır.
+- **Bağlam dosyada, sohbette değil:** her projenin
+  `projects/<proje>/handover.md` dosyası tek durum kaynağıdır
+  (durum, kararlar, sıradaki adım, açık sorunlar; şablon:
+  `templates/handover.md`). Yeni sohbet önce handover'ı okur;
+  her iş bitiminde handover güncellenir, sonra commit'lenir.
+  Sohbette anlatılan ama handover'a yazılmayan durum kaybolur.
+- **Önce plan:** üretime başlamadan `templates/plan.md`
+  (PRD-lite: hedef, sahneler/görevler, kabul kriteri, sıra)
+  doldurulur, özet Aura'ya gösterilir, onay beklenir.
+  Plansız üretim ve deneme-yanılma döngüsü kota yakar.
+- **Bağımsız işler paralel:** birbirine bağlı olmayan görevler
+  (ör. görsel üretimi + sahne kodu) ayrı sohbet/agentlara bölünür;
+  bağımlı işler sırayla, tek sohbette şişirilmeden.
+
 ## Başlangıç
 
 1. `.agents/skills/bang-motion/SKILL.md` yoksa `bash scripts/bootstrap.sh`
@@ -60,7 +79,8 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
 
 ## Çalışma sırası
 
-1. Storyboard + sahne süreleri + kullanılacak skilller; onay bekle.
+1. Proje handover'ını oku; `templates/plan.md` ile plan +
+   storyboard + sahne süreleri + kullanılacak skilller; onay bekle.
 2. Onaydan sonra üret/render et. Tek çıktı üret:
    - MASTER (gerçek çıktı): crf 17-18, preset slow, boyut/bitrate
      sınırı YOK; videoyu küçük boyuta ezme, kaliteyi düşüren tek şey
@@ -73,6 +93,7 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
      boyutunu ve doğrudan GitHub indirme bağlantısını ver
      (dosyanın raw/blob URL'si); Aura videoyu oradan indirir.
 3. Tek QA geçişi: contact-sheet + ffprobe + ses seviyesi; sonucu söyle.
+   İş bitiminde proje `handover.md` dosyasını güncelle ve commit'le.
 4. API anahtarı isteyen adımı atla/ücretsiz yolla değiştir; sohbette
    anahtar isteme.
 

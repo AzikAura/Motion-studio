@@ -89,8 +89,16 @@ uzun çıktılı komutları onunla çalıştır (AGENTS.md token bütçesi).
 ## Akış
 
 1. `bang-motion/SKILL.md` yoksa `bash scripts/bootstrap.sh` (tek satır özet).
-2. Tablodan 2-3 skill seç, sadece onları oku; storyboard göster, onay bekle.
-3. Render → önce commit → tek QA geçişi (AGENTS.md'deki sıra).
+2. Proje varsa önce `projects/<proje>/handover.md` oku (durum/kararlar/
+   sıradaki adım orada; sohbet geçmişine güvenme).
+3. Üretimden önce `templates/plan.md` (PRD-lite) doldur: hedef,
+   sahneler/görevler tablosu, kabul kriteri, sıra; bağımsız görevleri
+   paralel işaretle. Plan + storyboard özetini göster, onay bekle.
+   Plansız üretime başlama.
+4. Tablodan 2-3 skill seç, sadece onları oku.
+5. Render → önce commit → tek QA geçişi (AGENTS.md'deki sıra).
+6. İş bitiminde `handover.md` güncelle (şablon: `templates/handover.md`)
+   ve commit'le; yeni görev yeni sohbette başlar.
 
 ## 3B icecek videosu notu (mevsim caylari serisi)
 
