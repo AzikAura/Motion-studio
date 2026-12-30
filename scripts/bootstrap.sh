@@ -15,29 +15,32 @@ cd "$(dirname "$0")/.." || exit 1
 mkdir -p .tmp
 export TMPDIR="$PWD/.tmp"
 
-echo "== Motion Studio bootstrap =="
-echo "node: $(node --version 2>/dev/null || echo YOK)"
-echo "npm:  $(npm --version 2>/dev/null || echo YOK)"
+# Token butcesi: kurulum ciktisi baglama akmasin; detay .bootstrap.log'da,
+# konsola tek satir ozet. (Script ciktisi model baglami degil ama
+# yuzeye cikarsa sisme yapar.)
+LOG="$PWD/.bootstrap.log"
+: > "$LOG"
+echo "node $(node --version 2>/dev/null || echo YOK) / npm $(npm --version 2>/dev/null || echo YOK)" >> "$LOG"
 
 if ! command -v ffmpeg >/dev/null 2>&1; then
-  echo "ffmpeg yok, kurmayi deniyorum..."
+  echo "ffmpeg yok, kurmayi deniyorum..." >> "$LOG"
   if command -v apt-get >/dev/null 2>&1; then
     (sudo -n apt-get update -qq && sudo -n apt-get install -y -qq ffmpeg) 2>/dev/null \
       || (apt-get update -qq && apt-get install -y -qq ffmpeg) 2>/dev/null \
-      || echo "UYARI: ffmpeg kurulamadi; ajan render oncesi tekrar denesin."
+      || echo "UYARI: ffmpeg kurulamadi; ajan render oncesi tekrar denesin." >> "$LOG"
   else
-    echo "UYARI: apt-get yok; ffmpeg render oncesi elle kurulmali."
+    echo "UYARI: apt-get yok; ffmpeg render oncesi elle kurulmali." >> "$LOG"
   fi
 fi
-echo "ffmpeg: $(ffmpeg -version 2>/dev/null | head -1 || echo YOK)"
+echo "ffmpeg: $(ffmpeg -version 2>/dev/null | head -1 || echo YOK)" >> "$LOG"
 
 if [ -f .agents/skills/bang-motion/SKILL.md ] && [ -f .agents/skills/hyperframes/SKILL.md ] && [ -f .agents/skills/video-shotcraft/SKILL.md ] && [ -f .agents/skills/motionmaxxing/SKILL.md ] && [ -f .agents/skills/img2threejs/SKILL.md ]; then
-  echo "Skilller zaten kurulu, atliyorum."
+  echo "Motion Studio: skilller zaten kurulu ($(ls .agents/skills 2>/dev/null | wc -l) klasor)."
   exit 0
 fi
 
 fail=0
-run() { echo ">> $*"; "$@" || fail=1; }
+run() { echo ">> $*" >> "$LOG"; "$@" >> "$LOG" 2>&1 || fail=1; }
 
 run npx -y skills add bangtutorial/bang-motion \
   --skill bang-motion -a antigravity -y
@@ -119,11 +122,11 @@ run npx -y skills add img2threejs/img2threejs \
   --skill img2threejs -a antigravity -y
 
 rm -rf .tmp
-echo "Kurulu skilller:"
-ls .agents/skills 2>/dev/null || echo "(yok)"
-
+count=$(ls .agents/skills 2>/dev/null | wc -l)
 if [ "$fail" -ne 0 ]; then
-  echo "UYARI: bazi skilller kurulamadi; ajan eksikleri tek tek tekrar denesin."
+  echo "Motion Studio bootstrap: $count skill klasoru (bazi kurulumlar basarisiz, detay .bootstrap.log; ajan eksikleri tek tek denesin)."
+else
+  echo "Motion Studio bootstrap tamam: $count skill klasoru."
 fi
 # Ortam kurulumunu basarisiz sayma; ajan eksigi sohbet icinde tamamlar.
 exit 0
