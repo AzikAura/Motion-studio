@@ -1,0 +1,259 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('assets/fonts/CormorantGaramond-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('assets/fonts/CormorantGaramond-Italic-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('assets/fonts/Manrope-Variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+}
+
+    
+* { box-sizing: border-box; margin: 0; padding: 0; }
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0B0B0D;
+  font-family: 'Manrope', sans-serif;
+  color: #F4EFE6;
+  -webkit-font-smoothing: antialiased;
+}
+.bg-obsidian {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(ellipse 85% 65% at 50% 35%, #1A171C 0%, #100E12 52%, #0B0B0D 100%);
+}
+.safe {
+  position: absolute;
+  top: 220px;
+  bottom: 420px;
+  left: 80px;
+  right: 140px;
+  /* 860px wide x 1280px tall */
+}
+.serif { font-family: 'Cormorant Garamond', serif; }
+.sans { font-family: 'Manrope', sans-serif; }
+.gold { color: #D8BE8A; }
+.gold-deep { color: #B8955A; }
+.ivory { color: #F4EFE6; }
+.muted { color: rgba(244, 239, 230, 0.72); }
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.14em 0.04em 0.22em 0.04em;
+  margin: -0.14em -0.04em -0.22em -0.04em;
+}
+.mask-inner { display: block; will-change: transform, opacity; }
+.dust-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.dust-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(216,190,138,0.92) 0%, rgba(184,149,90,0.0) 70%);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image:
+    radial-gradient(rgba(244,239,230,0.6) 0.6px, transparent 0.7px),
+    radial-gradient(rgba(216,190,138,0.45) 0.5px, transparent 0.6px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 4px;
+}
+.hairline-x {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(184,149,90,0.05) 0%, rgba(216,190,138,0.85) 50%, rgba(184,149,90,0.05) 100%);
+  transform-origin: left center;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 32%, rgba(11,11,13,0.72) 100%);
+}
+.photo-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+.photo-wrap img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  display: block;
+}
+.scrim-full {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+    
+#s6a-stage { position: absolute; inset: 0; will-change: opacity; }
+#s6a-dark-reveal {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 65% 58% at 50% 48%, rgba(11,11,13,0.12) 0%, rgba(11,11,13,0.92) 78%);
+  z-index: 5;
+  pointer-events: none;
+}
+#s6a-scrim {
+  background: linear-gradient(180deg,
+    rgba(11,11,13,0.76) 0%,
+    rgba(11,11,13,0.44) 46%,
+    rgba(11,11,13,0.78) 100%);
+  z-index: 6;
+}
+#s6a-copy {
+  position: absolute;
+  top: 410px; left: 0; right: 0;
+  text-align: center;
+  z-index: 16;
+}
+#s6a-top {
+  font-family: 'Manrope', sans-serif;
+  font-size: 38px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.32;
+  color: rgba(244,239,230,0.92);
+  text-shadow: 0 6px 26px rgba(0,0,0,0.85);
+}
+#s6a-rule {
+  width: 140px;
+  height: 1.5px;
+  margin: 34px auto;
+  background: linear-gradient(90deg, transparent 0%, #D8BE8A 50%, transparent 100%);
+}
+#s6a-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 98px;
+  font-weight: 500;
+  line-height: 1.02;
+  color: #D8BE8A;
+  text-shadow: 0 10px 40px rgba(0,0,0,0.86);
+}
+#s6a-vwipe {
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  width: 2px;
+  background: linear-gradient(180deg, transparent 0%, #D8BE8A 50%, transparent 100%);
+  z-index: 25;
+  opacity: 0;
+}
+
+  </style>
+  <div id="root" data-composition-id="s6a" data-width="1080" data-height="1920">
+    
+  <div id="s6a-stage">
+    <div id="s6a-photo" class="photo-wrap" data-layout-allow-overflow>
+      <img src="assets/gen/s6a.jpg" alt="" />
+    </div>
+    <div id="s6a-dark-reveal" data-layout-ignore></div>
+    <div id="s6a-scrim" class="scrim-full" data-layout-ignore></div>
+    <div id="s6a-dust" class="dust-layer" style="z-index:8;" data-layout-ignore></div>
+    <div class="safe" style="z-index:16;">
+      <div id="s6a-copy">
+        <div id="s6a-top">
+          <span class="mask-line"><span id="s6a-t1" class="mask-inner">Restoran va</span></span>
+          <span class="mask-line"><span id="s6a-t2" class="mask-inner">mehmonxonalarni</span></span>
+        </div>
+        <div id="s6a-rule"></div>
+        <div id="s6a-main">
+          <span class="mask-line"><span id="s6a-m1" class="mask-inner">noldan</span></span>
+          <span class="mask-line"><span id="s6a-m2" class="mask-inner">ishga tushirish</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="vignette" style="z-index:10;" data-layout-ignore></div>
+    <div class="grain" style="z-index:11;" data-layout-ignore></div>
+    <div id="s6a-vwipe" data-layout-ignore></div>
+  </div>
+
+  </div>
+  <script>
+    (function() {
+      
+function populateDust(container, count, seed, minSz, maxSz, minOp, maxOp) {
+  let s = seed >>> 0;
+  function rand() {
+    s += 0x6D2B79F5;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  const dots = [];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'dust-dot';
+    const sz = minSz + rand() * (maxSz - minSz);
+    el.style.width = sz.toFixed(1) + 'px';
+    el.style.height = sz.toFixed(1) + 'px';
+    el.style.left = (rand() * 100).toFixed(2) + '%';
+    el.style.top = (rand() * 100).toFixed(2) + '%';
+    el.dataset.baseOp = (minOp + rand() * (maxOp - minOp)).toFixed(3);
+    el.dataset.dx = ((rand() - 0.5) * 44).toFixed(1);
+    el.dataset.dy = (-(22 + rand() * 72)).toFixed(1);
+    container.appendChild(el);
+    dots.push(el);
+  }
+  return dots;
+}
+function animateDust(tl, dots, dur) {
+  dots.forEach((d, i) => {
+    const bo = parseFloat(d.dataset.baseOp);
+    tl.fromTo(d,
+      { x: 0, y: 0, opacity: bo * 0.45 },
+      { x: parseFloat(d.dataset.dx), y: parseFloat(d.dataset.dy), opacity: bo, duration: dur, ease: 'none' },
+      0
+    );
+  });
+}
+
+      // Scope via unique element IDs (HyperFrames rewrites #root when mounting sub-compositions)
+      const tl = gsap.timeline({ paused: true });
+      const HOST_DUR = 3.3;
+      const LOG_DUR = 2.833;
+      
+  tl.fromTo('#s6a-stage', { opacity: 0 }, { opacity: 1, duration: 0.42, ease: 'power3.inOut' }, 0);
+  // Opening ambient lights gradually lift out of darkness
+  tl.fromTo('#s6a-dark-reveal', { opacity: 0.92, scale: 0.72 }, { opacity: 0.16, scale: 1.55, duration: 2.2, ease: 'expo.out' }, 0.08);
+  tl.fromTo('#s6a-photo', { scale: 1.0, y: 14 }, { scale: 1.08, y: -12, duration: HOST_DUR, ease: 'none' }, 0);
+
+  const dots = populateDust(document.getElementById('s6a-dust'), 18, 601, 2, 4.5, 0.1, 0.34);
+  animateDust(tl, dots, HOST_DUR);
+
+  tl.fromTo('#s6a-t1', { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: 0.56, ease: 'expo.out' }, 0.210);
+  tl.fromTo('#s6a-t2', { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: 0.58, ease: 'expo.out' }, 0.510);
+  tl.fromTo('#s6a-rule', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.55, ease: 'expo.out' }, 1.530);
+  tl.fromTo('#s6a-m1', { y: 68, opacity: 0 }, { y: 0, opacity: 1, duration: 0.62, ease: 'expo.out' }, 1.700);
+  tl.fromTo('#s6a-m2', { y: 68, opacity: 0 }, { y: 0, opacity: 1, duration: 0.66, ease: 'expo.out' }, 1.900);
+
+  // Vertical gold hairline cue before S6b
+  tl.fromTo('#s6a-vwipe', { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 0.9, duration: 0.32, ease: 'power3.inOut', immediateRender: false }, LOG_DUR - 0.15);
+
+      window.__timelines["s6a"] = tl;
+    })();
+  </script>
+</template>

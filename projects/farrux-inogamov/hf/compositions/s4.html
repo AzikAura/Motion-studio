@@ -1,0 +1,288 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('assets/fonts/CormorantGaramond-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('assets/fonts/CormorantGaramond-Italic-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('assets/fonts/Manrope-Variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+}
+
+    
+* { box-sizing: border-box; margin: 0; padding: 0; }
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0B0B0D;
+  font-family: 'Manrope', sans-serif;
+  color: #F4EFE6;
+  -webkit-font-smoothing: antialiased;
+}
+.bg-obsidian {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(ellipse 85% 65% at 50% 35%, #1A171C 0%, #100E12 52%, #0B0B0D 100%);
+}
+.safe {
+  position: absolute;
+  top: 220px;
+  bottom: 420px;
+  left: 80px;
+  right: 140px;
+  /* 860px wide x 1280px tall */
+}
+.serif { font-family: 'Cormorant Garamond', serif; }
+.sans { font-family: 'Manrope', sans-serif; }
+.gold { color: #D8BE8A; }
+.gold-deep { color: #B8955A; }
+.ivory { color: #F4EFE6; }
+.muted { color: rgba(244, 239, 230, 0.72); }
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.14em 0.04em 0.22em 0.04em;
+  margin: -0.14em -0.04em -0.22em -0.04em;
+}
+.mask-inner { display: block; will-change: transform, opacity; }
+.dust-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.dust-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(216,190,138,0.92) 0%, rgba(184,149,90,0.0) 70%);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image:
+    radial-gradient(rgba(244,239,230,0.6) 0.6px, transparent 0.7px),
+    radial-gradient(rgba(216,190,138,0.45) 0.5px, transparent 0.6px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 4px;
+}
+.hairline-x {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(184,149,90,0.05) 0%, rgba(216,190,138,0.85) 50%, rgba(184,149,90,0.05) 100%);
+  transform-origin: left center;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 32%, rgba(11,11,13,0.72) 100%);
+}
+.photo-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+.photo-wrap img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  display: block;
+}
+.scrim-full {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+    
+#s4-stage { position: absolute; inset: 0; will-change: opacity, clip-path; }
+#s4-scrim {
+  background: linear-gradient(180deg,
+    rgba(11,11,13,0.92) 0%,
+    rgba(11,11,13,0.74) 36%,
+    rgba(11,11,13,0.34) 64%,
+    rgba(11,11,13,0.78) 100%);
+  z-index: 5;
+}
+#s4-arch-svg {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  z-index: 9;
+  pointer-events: none;
+}
+#s4-arch-path {
+  fill: none;
+  stroke: rgba(216,190,138,0.58);
+  stroke-width: 2;
+  stroke-dasharray: 100 120;
+  stroke-dashoffset: 110;
+}
+#s4-arch-inner {
+  fill: none;
+  stroke: rgba(184,149,90,0.28);
+  stroke-width: 1.2;
+  stroke-dasharray: 100 120;
+  stroke-dashoffset: 110;
+}
+#s4-copy {
+  position: absolute;
+  top: 85px;
+  left: 0; right: 0;
+  text-align: center;
+  z-index: 16;
+}
+.s4-city {
+  font-family: 'Manrope', sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: #D8BE8A;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.s4-project {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 86px;
+  font-weight: 500;
+  line-height: 1.04;
+  color: #F4EFE6;
+  text-shadow: 0 10px 36px rgba(0,0,0,0.76);
+}
+#s4-div {
+  width: 160px;
+  height: 1.5px;
+  margin: 46px auto;
+  background: linear-gradient(90deg, transparent 0%, #D8BE8A 50%, transparent 100%);
+  transform-origin: center;
+}
+#s4-foot {
+  margin-top: 44px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+  color: rgba(244,239,230,0.88);
+  text-shadow: 0 6px 20px rgba(0,0,0,0.82);
+}
+
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    
+  <div id="s4-stage">
+    <div id="s4-photo" class="photo-wrap" data-layout-allow-overflow>
+      <img src="assets/gen/s4.jpg" alt="" />
+    </div>
+    <div id="s4-scrim" class="scrim-full" data-layout-ignore></div>
+    <svg id="s4-arch-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path id="s4-arch-path" pathLength="100" d="M 110 1560 L 110 560 Q 110 310 540 165 Q 970 310 970 560 L 970 1560" />
+      <path id="s4-arch-inner" pathLength="100" d="M 140 1545 L 140 580 Q 140 345 540 205 Q 940 345 940 580 L 940 1545" />
+    </svg>
+    <div id="s4-dust" class="dust-layer" style="z-index:8;" data-layout-ignore></div>
+    <div class="safe" style="z-index:16;">
+      <div id="s4-copy">
+        <div class="s4-city"><span class="mask-line"><span id="s4-c1" class="mask-inner">SAMARQAND —</span></span></div>
+        <div class="s4-project"><span class="mask-line"><span id="s4-p1" class="mask-inner">«Boqiy Shahar»</span></span></div>
+        <div id="s4-div"></div>
+        <div class="s4-city"><span class="mask-line"><span id="s4-c2" class="mask-inner">TOSHKENT —</span></span></div>
+        <div class="s4-project"><span class="mask-line"><span id="s4-p2" class="mask-inner">ABN-NB Group</span></span></div>
+        <div id="s4-foot"><span class="mask-line"><span id="s4-f" class="mask-inner">loyihalari</span></span></div>
+      </div>
+    </div>
+    <div class="vignette" style="z-index:10;" data-layout-ignore></div>
+    <div class="grain" style="z-index:11;" data-layout-ignore></div>
+  </div>
+
+  </div>
+  <script>
+    (function() {
+      
+function populateDust(container, count, seed, minSz, maxSz, minOp, maxOp) {
+  let s = seed >>> 0;
+  function rand() {
+    s += 0x6D2B79F5;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  const dots = [];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'dust-dot';
+    const sz = minSz + rand() * (maxSz - minSz);
+    el.style.width = sz.toFixed(1) + 'px';
+    el.style.height = sz.toFixed(1) + 'px';
+    el.style.left = (rand() * 100).toFixed(2) + '%';
+    el.style.top = (rand() * 100).toFixed(2) + '%';
+    el.dataset.baseOp = (minOp + rand() * (maxOp - minOp)).toFixed(3);
+    el.dataset.dx = ((rand() - 0.5) * 44).toFixed(1);
+    el.dataset.dy = (-(22 + rand() * 72)).toFixed(1);
+    container.appendChild(el);
+    dots.push(el);
+  }
+  return dots;
+}
+function animateDust(tl, dots, dur) {
+  dots.forEach((d, i) => {
+    const bo = parseFloat(d.dataset.baseOp);
+    tl.fromTo(d,
+      { x: 0, y: 0, opacity: bo * 0.45 },
+      { x: parseFloat(d.dataset.dx), y: parseFloat(d.dataset.dy), opacity: bo, duration: dur, ease: 'none' },
+      0
+    );
+  });
+}
+
+      // Scope via unique element IDs (HyperFrames rewrites #root when mounting sub-compositions)
+      const tl = gsap.timeline({ paused: true });
+      const HOST_DUR = 5.467;
+      const LOG_DUR = 5.0;
+      
+  // Arch mask opening transition
+  tl.fromTo('#s4-stage',
+    { opacity: 0.25, clipPath: 'inset(10% 18% 10% 18% round 420px 420px 0px 0px)' },
+    { opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', duration: 0.65, ease: 'power3.inOut' }, 0);
+
+  // Slow forward glide through arch
+  tl.fromTo('#s4-photo',
+    { scale: 1.0, y: 18 },
+    { scale: 1.09, y: -16, duration: HOST_DUR, ease: 'none' }, 0);
+  tl.fromTo('#s4-arch-svg',
+    { scale: 0.96, transformOrigin: '50% 50%' },
+    { scale: 1.03, duration: HOST_DUR, ease: 'none' }, 0);
+
+  // Draw golden Samarkand arch outlines
+  tl.to('#s4-arch-path',  { strokeDashoffset: 0, autoRound: false, duration: 1.35, ease: 'expo.out' }, 0.15);
+  tl.to('#s4-arch-inner', { strokeDashoffset: 0, autoRound: false, duration: 1.55, ease: 'expo.out' }, 0.28);
+
+  const dots = populateDust(document.getElementById('s4-dust'), 22, 404, 2, 5, 0.1, 0.35);
+  animateDust(tl, dots, HOST_DUR);
+
+  tl.fromTo('#s4-c1', { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.60, ease: 'expo.out' }, 0.253);
+  tl.fromTo('#s4-p1', { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.72, ease: 'expo.out' }, 0.953);
+  tl.fromTo('#s4-div', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.65, ease: 'expo.out' }, 2.033);
+  tl.fromTo('#s4-c2', { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.60, ease: 'expo.out' }, 2.233);
+  tl.fromTo('#s4-p2', { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.72, ease: 'expo.out' }, 2.833);
+  tl.fromTo('#s4-f',  { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.64, ease: 'expo.out' }, 4.093);
+
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>

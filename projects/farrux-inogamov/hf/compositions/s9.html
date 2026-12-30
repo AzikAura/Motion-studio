@@ -1,0 +1,333 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('assets/fonts/CormorantGaramond-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('assets/fonts/CormorantGaramond-Italic-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('assets/fonts/Manrope-Variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+}
+
+    
+* { box-sizing: border-box; margin: 0; padding: 0; }
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0B0B0D;
+  font-family: 'Manrope', sans-serif;
+  color: #F4EFE6;
+  -webkit-font-smoothing: antialiased;
+}
+.bg-obsidian {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(ellipse 85% 65% at 50% 35%, #1A171C 0%, #100E12 52%, #0B0B0D 100%);
+}
+.safe {
+  position: absolute;
+  top: 220px;
+  bottom: 420px;
+  left: 80px;
+  right: 140px;
+  /* 860px wide x 1280px tall */
+}
+.serif { font-family: 'Cormorant Garamond', serif; }
+.sans { font-family: 'Manrope', sans-serif; }
+.gold { color: #D8BE8A; }
+.gold-deep { color: #B8955A; }
+.ivory { color: #F4EFE6; }
+.muted { color: rgba(244, 239, 230, 0.72); }
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.14em 0.04em 0.22em 0.04em;
+  margin: -0.14em -0.04em -0.22em -0.04em;
+}
+.mask-inner { display: block; will-change: transform, opacity; }
+.dust-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.dust-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(216,190,138,0.92) 0%, rgba(184,149,90,0.0) 70%);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image:
+    radial-gradient(rgba(244,239,230,0.6) 0.6px, transparent 0.7px),
+    radial-gradient(rgba(216,190,138,0.45) 0.5px, transparent 0.6px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 4px;
+}
+.hairline-x {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(184,149,90,0.05) 0%, rgba(216,190,138,0.85) 50%, rgba(184,149,90,0.05) 100%);
+  transform-origin: left center;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 32%, rgba(11,11,13,0.72) 100%);
+}
+.photo-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+.photo-wrap img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  display: block;
+}
+.scrim-full {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+    
+#s9-stage { position: absolute; inset: 0; will-change: opacity; }
+#s9-glow {
+  position: absolute;
+  top: 200px; left: 160px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(216,190,138,0.18) 0%, rgba(184,149,90,0.04) 48%, transparent 72%);
+  pointer-events: none;
+  z-index: 4;
+}
+#s9-portrait-wrap {
+  position: absolute;
+  left: 160px;
+  top: 255px;
+  width: 700px;
+  height: 933px;
+  z-index: 6;
+  transform-origin: 50% 34%;
+  will-change: transform;
+}
+#s9-portrait-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#s9-rim { opacity: 0.58; mix-blend-mode: screen; }
+#s9-bottom-fade {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1060px;
+  z-index: 10;
+  background: linear-gradient(to top, #0B0B0D 0%, #0B0B0D 48%, rgba(11,11,13,0.94) 68%, rgba(11,11,13,0.52) 84%, transparent 100%);
+  pointer-events: none;
+}
+#s9-lockup {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 24px;
+  text-align: center;
+  z-index: 16;
+}
+#s9-kicker {
+  font-family: 'Manrope', sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #D8BE8A;
+  margin-bottom: 18px;
+}
+#s9-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 88px;
+  font-weight: 500;
+  line-height: 0.98;
+  color: #F4EFE6;
+  text-shadow: 0 8px 34px rgba(0,0,0,0.85);
+}
+#s9-role {
+  font-family: 'Manrope', sans-serif;
+  font-size: 31px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.38;
+  color: rgba(244,239,230,0.84);
+  margin: 18px auto 38px auto;
+  max-width: 760px;
+}
+#s9-btn-wrap {
+  position: relative;
+  width: 520px;
+  height: 108px;
+  margin: 0 auto;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 18, 22, 0.72);
+}
+#s9-btn-svg {
+  position: absolute;
+  inset: 0;
+  width: 520px;
+  height: 108px;
+  pointer-events: none;
+}
+#s9-btn-rect {
+  fill: none;
+  stroke: #D8BE8A;
+  stroke-width: 2;
+  stroke-dasharray: 100 120;
+  stroke-dashoffset: 110;
+}
+#s9-btn-text {
+  position: relative;
+  z-index: 2;
+  font-family: 'Manrope', sans-serif;
+  font-size: 35px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #F4EFE6;
+}
+#s9-btn-sheen {
+  position: absolute;
+  top: 0; left: -120px;
+  width: 110px; height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(216,190,138,0.34) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+#s9-darken {
+  position: absolute;
+  inset: 0;
+  background: #0B0B0D;
+  opacity: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+  </style>
+  <div id="root" data-composition-id="s9" data-width="1080" data-height="1920">
+    
+  <div id="s9-stage">
+    <div id="s9-bg" class="bg-obsidian"></div>
+    <div id="s9-glow" data-layout-ignore></div>
+    <div id="s9-dust" class="dust-layer" style="z-index:5;" data-layout-ignore></div>
+    <div id="s9-portrait-wrap" data-layout-allow-overflow>
+      <img src="assets/farrux-cutout.png" alt="Farrux Inogamov" />
+      <img id="s9-rim" src="assets/farrux-rim.png" alt="" />
+    </div>
+    <div id="s9-bottom-fade" data-layout-ignore></div>
+    <div class="safe" style="z-index:16;">
+      <div id="s9-lockup">
+        <div id="s9-kicker"><span class="mask-line"><span id="s9-k-in" class="mask-inner">Hamkorlik uchun</span></span></div>
+        <div id="s9-name"><span class="mask-line"><span id="s9-n-in" class="mask-inner">Farrux Inogamov</span></span></div>
+        <div id="s9-role"><span class="mask-line"><span id="s9-r-in" class="mask-inner">Hospitality, VIP va batler xizmati mutaxassisi</span></span></div>
+        <div id="s9-btn-wrap">
+          <svg id="s9-btn-svg" viewBox="0 0 520 108" data-layout-ignore>
+            <rect id="s9-btn-rect" pathLength="100" x="1" y="1" width="518" height="106" rx="2" ry="2" />
+          </svg>
+          <span id="s9-btn-text">Direct'ga yozing</span>
+          <div id="s9-btn-sheen" data-layout-ignore></div>
+        </div>
+      </div>
+    </div>
+    <div class="vignette" style="z-index:12;" data-layout-ignore></div>
+    <div class="grain" style="z-index:13;" data-layout-ignore></div>
+    <div id="s9-darken" data-layout-ignore></div>
+  </div>
+
+  </div>
+  <script>
+    (function() {
+      
+function populateDust(container, count, seed, minSz, maxSz, minOp, maxOp) {
+  let s = seed >>> 0;
+  function rand() {
+    s += 0x6D2B79F5;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  const dots = [];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'dust-dot';
+    const sz = minSz + rand() * (maxSz - minSz);
+    el.style.width = sz.toFixed(1) + 'px';
+    el.style.height = sz.toFixed(1) + 'px';
+    el.style.left = (rand() * 100).toFixed(2) + '%';
+    el.style.top = (rand() * 100).toFixed(2) + '%';
+    el.dataset.baseOp = (minOp + rand() * (maxOp - minOp)).toFixed(3);
+    el.dataset.dx = ((rand() - 0.5) * 44).toFixed(1);
+    el.dataset.dy = (-(22 + rand() * 72)).toFixed(1);
+    container.appendChild(el);
+    dots.push(el);
+  }
+  return dots;
+}
+function animateDust(tl, dots, dur) {
+  dots.forEach((d, i) => {
+    const bo = parseFloat(d.dataset.baseOp);
+    tl.fromTo(d,
+      { x: 0, y: 0, opacity: bo * 0.45 },
+      { x: parseFloat(d.dataset.dx), y: parseFloat(d.dataset.dy), opacity: bo, duration: dur, ease: 'none' },
+      0
+    );
+  });
+}
+
+      // Scope via unique element IDs (HyperFrames rewrites #root when mounting sub-compositions)
+      const tl = gsap.timeline({ paused: true });
+      const HOST_DUR = 3.967;
+      const LOG_DUR = 3.967;
+      
+  tl.fromTo('#s9-stage', { opacity: 0 }, { opacity: 1, duration: 0.48, ease: 'power3.inOut' }, 0);
+  // Continuous gentle push-in even through final hold (never freezes!)
+  tl.fromTo('#s9-portrait-wrap', { scale: 1.0, y: 10 }, { scale: 1.06, y: -8, duration: HOST_DUR, ease: 'none' }, 0);
+  tl.fromTo('#s9-glow', { scale: 0.94, opacity: 0.65 }, { scale: 1.12, opacity: 1.0, duration: HOST_DUR, ease: 'sine.inOut' }, 0);
+
+  const dots = populateDust(document.getElementById('s9-dust'), 26, 909, 2, 5.2, 0.12, 0.40);
+  animateDust(tl, dots, HOST_DUR);
+
+  tl.fromTo('#s9-k-in', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.56, ease: 'expo.out' }, 0.147);
+  tl.fromTo('#s9-n-in', { y: 66, opacity: 0 }, { y: 0, opacity: 1, duration: 0.68, ease: 'expo.out' }, 0.25);
+  tl.fromTo('#s9-r-in', { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.64, ease: 'expo.out' }, 0.45);
+
+  // Draw thin gold CTA border + text + single light sheen pass
+  tl.fromTo('#s9-btn-wrap', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: 'expo.out' }, 0.927);
+  tl.to('#s9-btn-rect', { strokeDashoffset: 0, autoRound: false, duration: 0.95, ease: 'expo.out' }, 0.967);
+  tl.fromTo('#s9-btn-text', { opacity: 0 }, { opacity: 1, duration: 0.55, ease: 'expo.out' }, 1.087);
+  tl.fromTo('#s9-btn-sheen', { x: 0, opacity: 0 }, { x: 760, opacity: 1, duration: 1.05, ease: 'power3.inOut' }, 1.887);
+
+  // Final 0.5s soft darken (keeps motion alive right to end)
+  tl.fromTo('#s9-darken', { opacity: 0 }, { opacity: 0.52, duration: 0.50, ease: 'power2.inOut', immediateRender: false }, HOST_DUR - 0.50);
+
+      window.__timelines["s9"] = tl;
+    })();
+  </script>
+</template>

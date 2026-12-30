@@ -1,0 +1,270 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "audio_duration": 47.568,
+  "total_frames": 1482,
+  "total_duration": 49.4,
+  "tail_hold_seconds": 1.832,
+  "overlap_seconds": 0.467,
+  "silences": [
+    {
+      "start": 2.304,
+      "end": 2.86,
+      "dur": 0.557
+    },
+    {
+      "start": 4.119,
+      "end": 4.312,
+      "dur": 0.193
+    },
+    {
+      "start": 5.252,
+      "end": 5.523,
+      "dur": 0.271
+    },
+    {
+      "start": 8.015,
+      "end": 8.723,
+      "dur": 0.708
+    },
+    {
+      "start": 11.204,
+      "end": 11.614,
+      "dur": 0.411
+    },
+    {
+      "start": 11.639,
+      "end": 11.781,
+      "dur": 0.142
+    },
+    {
+      "start": 12.43,
+      "end": 12.71,
+      "dur": 0.28
+    },
+    {
+      "start": 15.792,
+      "end": 16.51,
+      "dur": 0.719
+    },
+    {
+      "start": 20.872,
+      "end": 21.473,
+      "dur": 0.601
+    },
+    {
+      "start": 22.702,
+      "end": 23.009,
+      "dur": 0.308
+    },
+    {
+      "start": 26.295,
+      "end": 26.933,
+      "dur": 0.637
+    },
+    {
+      "start": 29.32,
+      "end": 29.567,
+      "dur": 0.247
+    },
+    {
+      "start": 31.532,
+      "end": 31.935,
+      "dur": 0.404
+    },
+    {
+      "start": 32.424,
+      "end": 32.651,
+      "dur": 0.226
+    },
+    {
+      "start": 33.54,
+      "end": 33.92,
+      "dur": 0.38
+    },
+    {
+      "start": 35.868,
+      "end": 36.658,
+      "dur": 0.79
+    },
+    {
+      "start": 40.395,
+      "end": 40.927,
+      "dur": 0.532
+    },
+    {
+      "start": 45.251,
+      "end": 45.63,
+      "dur": 0.379
+    },
+    {
+      "start": 46.351,
+      "end": 46.545,
+      "dur": 0.194
+    },
+    {
+      "start": 47.337,
+      "end": 47.542,
+      "dur": 0.206
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0.0,
+      "logical_end": 2.567,
+      "host_start": 0.0,
+      "host_duration": 3.034,
+      "logical_duration": 2.567,
+      "track": 1,
+      "z_index": 10
+    },
+    {
+      "id": "s2",
+      "start": 2.567,
+      "logical_end": 8.367,
+      "host_start": 2.567,
+      "host_duration": 6.267,
+      "logical_duration": 5.8,
+      "track": 2,
+      "z_index": 11
+    },
+    {
+      "id": "s3",
+      "start": 8.367,
+      "logical_end": 16.167,
+      "host_start": 8.367,
+      "host_duration": 8.267,
+      "logical_duration": 7.8,
+      "track": 1,
+      "z_index": 12
+    },
+    {
+      "id": "s4",
+      "start": 16.167,
+      "logical_end": 21.167,
+      "host_start": 16.167,
+      "host_duration": 5.467,
+      "logical_duration": 5.0,
+      "track": 2,
+      "z_index": 13
+    },
+    {
+      "id": "s5",
+      "start": 21.167,
+      "logical_end": 26.6,
+      "host_start": 21.167,
+      "host_duration": 5.9,
+      "logical_duration": 5.433,
+      "track": 1,
+      "z_index": 14
+    },
+    {
+      "id": "s6a",
+      "start": 26.6,
+      "logical_end": 29.433,
+      "host_start": 26.6,
+      "host_duration": 3.3,
+      "logical_duration": 2.833,
+      "track": 2,
+      "z_index": 15
+    },
+    {
+      "id": "s6b",
+      "start": 29.433,
+      "logical_end": 34.667,
+      "host_start": 29.433,
+      "host_duration": 5.701,
+      "logical_duration": 5.234,
+      "track": 1,
+      "z_index": 16
+    },
+    {
+      "id": "s6c",
+      "start": 34.667,
+      "logical_end": 36.267,
+      "host_start": 34.667,
+      "host_duration": 2.067,
+      "logical_duration": 1.6,
+      "track": 2,
+      "z_index": 17
+    },
+    {
+      "id": "s7",
+      "start": 36.267,
+      "logical_end": 40.667,
+      "host_start": 36.267,
+      "host_duration": 4.867,
+      "logical_duration": 4.4,
+      "track": 1,
+      "z_index": 18
+    },
+    {
+      "id": "s8",
+      "start": 40.667,
+      "logical_end": 45.433,
+      "host_start": 40.667,
+      "host_duration": 5.233,
+      "logical_duration": 4.766,
+      "track": 2,
+      "z_index": 19
+    },
+    {
+      "id": "s9",
+      "start": 45.433,
+      "logical_end": 49.4,
+      "host_start": 45.433,
+      "host_duration": 3.967,
+      "logical_duration": 3.967,
+      "track": 1,
+      "z_index": 20
+    }
+  ],
+  "cues": {
+    "s1_20": 0.0,
+    "s1_yildan": 0.433,
+    "s1_xalqaro": 1.333,
+    "s1_tajriba": 1.767,
+    "s2_name": 2.99,
+    "s2_hospitality": 4.55,
+    "s2_vip": 5.52,
+    "s2_batler": 6.36,
+    "s2_xizmati": 6.78,
+    "s2_mutaxassisi": 7.4,
+    "s3_maldiv": 8.72,
+    "s3_luxury": 10.0,
+    "s3_anantara": 11.78,
+    "s3_hilton": 12.74,
+    "s3_wyndham": 13.76,
+    "s3_bilan": 14.68,
+    "s4_samarqand": 16.52,
+    "s4_boqiy": 17.24,
+    "s4_toshkent": 18.48,
+    "s4_abn": 19.1,
+    "s4_loyihalari": 20.4,
+    "s5_prez": 21.47,
+    "s5_qirollik": 23.08,
+    "s5_vip": 24.74,
+    "s6a_restoran": 26.93,
+    "s6a_noldan": 28.38,
+    "s6b_vip": 29.78,
+    "s6b_rekruting": 31.93,
+    "s6b_sifat": 32.66,
+    "s6b_menejment": 34.16,
+    "s6c_ai": 35.0,
+    "s6c_yechimlari": 35.36,
+    "s7_bugun": 36.66,
+    "s7_kamolon": 37.0,
+    "s7_markazi": 37.44,
+    "s7_mahalliy": 38.64,
+    "s8_maqsad": 40.93,
+    "s8_uzb": 41.8,
+    "s8_yangi": 43.58,
+    "s8_olib": 44.7,
+    "s9_hamkorlik": 45.66,
+    "s9_direct": 46.58,
+    "s9_yozing": 47.14,
+    "s9_vo_end": 47.568
+  }
+}

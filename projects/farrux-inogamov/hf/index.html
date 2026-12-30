@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080, height=1920, initial-scale=1" />
+    <title>Farrux Inogamov — Hospitality Reels</title>
+    <style>
+      
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('assets/fonts/CormorantGaramond-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('assets/fonts/CormorantGaramond-Italic-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('assets/fonts/Manrope-Variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+}
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0B0B0D;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0B0B0D;
+      }
+    </style>
+    <script src="assets/vendor/gsap.min.js"></script>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="49.4" data-width="1080" data-height="1920" data-fps="30">
+      <div id="s1" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0.0" data-duration="3.034" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:10;"></div>
+      <div id="s2" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="2.567" data-duration="6.267" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:11;"></div>
+      <div id="s3" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="8.367" data-duration="8.267" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:12;"></div>
+      <div id="s4" data-composition-id="s4" data-composition-src="compositions/s4.html" data-start="16.167" data-duration="5.467" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:13;"></div>
+      <div id="s5" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="21.167" data-duration="5.9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:14;"></div>
+      <div id="s6a" data-composition-id="s6a" data-composition-src="compositions/s6a.html" data-start="26.6" data-duration="3.3" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:15;"></div>
+      <div id="s6b" data-composition-id="s6b" data-composition-src="compositions/s6b.html" data-start="29.433" data-duration="5.701" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:16;"></div>
+      <div id="s6c" data-composition-id="s6c" data-composition-src="compositions/s6c.html" data-start="34.667" data-duration="2.067" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:17;"></div>
+      <div id="s7" data-composition-id="s7" data-composition-src="compositions/s7.html" data-start="36.267" data-duration="4.867" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:18;"></div>
+      <div id="s8" data-composition-id="s8" data-composition-src="compositions/s8.html" data-start="40.667" data-duration="5.233" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:19;"></div>
+      <div id="s9" data-composition-id="s9" data-composition-src="compositions/s9.html" data-start="45.433" data-duration="3.967" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:20;"></div>
+      <audio id="master-audio" class="clip" src="assets/audio/master_mix.m4a" data-start="0" data-duration="49.4" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

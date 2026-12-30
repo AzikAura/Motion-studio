@@ -1,0 +1,309 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('assets/fonts/CormorantGaramond-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('assets/fonts/CormorantGaramond-Italic-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('assets/fonts/Manrope-Variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+}
+
+    
+* { box-sizing: border-box; margin: 0; padding: 0; }
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0B0B0D;
+  font-family: 'Manrope', sans-serif;
+  color: #F4EFE6;
+  -webkit-font-smoothing: antialiased;
+}
+.bg-obsidian {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(ellipse 85% 65% at 50% 35%, #1A171C 0%, #100E12 52%, #0B0B0D 100%);
+}
+.safe {
+  position: absolute;
+  top: 220px;
+  bottom: 420px;
+  left: 80px;
+  right: 140px;
+  /* 860px wide x 1280px tall */
+}
+.serif { font-family: 'Cormorant Garamond', serif; }
+.sans { font-family: 'Manrope', sans-serif; }
+.gold { color: #D8BE8A; }
+.gold-deep { color: #B8955A; }
+.ivory { color: #F4EFE6; }
+.muted { color: rgba(244, 239, 230, 0.72); }
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.14em 0.04em 0.22em 0.04em;
+  margin: -0.14em -0.04em -0.22em -0.04em;
+}
+.mask-inner { display: block; will-change: transform, opacity; }
+.dust-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.dust-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(216,190,138,0.92) 0%, rgba(184,149,90,0.0) 70%);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image:
+    radial-gradient(rgba(244,239,230,0.6) 0.6px, transparent 0.7px),
+    radial-gradient(rgba(216,190,138,0.45) 0.5px, transparent 0.6px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 4px;
+}
+.hairline-x {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(184,149,90,0.05) 0%, rgba(216,190,138,0.85) 50%, rgba(184,149,90,0.05) 100%);
+  transform-origin: left center;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 32%, rgba(11,11,13,0.72) 100%);
+}
+.photo-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+.photo-wrap img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  display: block;
+}
+.scrim-full {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+    
+#s7-stage { position: absolute; inset: 0; will-change: opacity; }
+#s7-bg {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(ellipse 80% 60% at 50% 48%, #221B16 0%, #141216 54%, #0B0B0D 100%);
+}
+#s7-halo {
+  position: absolute;
+  top: 330px; left: 205px;
+  width: 610px; height: 610px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(216,190,138,0.44) 0%, rgba(184,149,90,0.16) 42%, transparent 72%);
+  z-index: 6;
+  pointer-events: none;
+}
+#s7-sweep-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  overflow: hidden;
+  pointer-events: none;
+}
+#s7-sweep {
+  position: absolute;
+  top: 10%; left: -45%;
+  width: 48%; height: 80%;
+  background: linear-gradient(105deg, transparent 0%, rgba(216,190,138,0.22) 50%, transparent 100%);
+}
+#s7-cam {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  transform-origin: 50% 48%;
+  will-change: transform;
+}
+#s7-kicker {
+  position: absolute;
+  top: 120px; left: 0; right: 0;
+  text-align: center;
+  font-family: 'Manrope', sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: #D8BE8A;
+}
+#s7-plaque-outer {
+  position: absolute;
+  top: 230px;
+  left: 245px; /* centered inside 860px .safe! (860-370)/2 = 245 */
+  width: 370px;
+  height: 370px;
+  padding: 10px;
+  border: 1px solid rgba(216,190,138,0.52);
+  background: transparent;
+}
+#s7-plaque {
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  border: 1.5px solid #B8955A;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 26px 80px rgba(0,0,0,0.68);
+}
+#s7-plaque img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: normal;
+  /* Zero filter, zero tint, zero crop! Exact logo.jpg! */
+}
+#s7-caption {
+  position: absolute;
+  top: 685px; left: 20px; right: 20px;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.24;
+  color: #F4EFE6;
+}
+#s7-cap-rule {
+  width: 130px; height: 1px;
+  margin: 0 auto 30px auto;
+  background: linear-gradient(90deg, transparent 0%, #D8BE8A 50%, transparent 100%);
+}
+
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1080" data-height="1920">
+    
+  <div id="s7-stage">
+    <div id="s7-bg"></div>
+    <div id="s7-dust" class="dust-layer" style="z-index:4;" data-layout-ignore></div>
+    <div id="s7-halo" data-layout-ignore></div>
+    <div id="s7-sweep-wrap" data-layout-ignore><div id="s7-sweep"></div></div>
+    <div class="safe" style="z-index:16;">
+      <div id="s7-cam">
+        <div id="s7-kicker"><span class="mask-line"><span id="s7-k-in" class="mask-inner">BUGUN</span></span></div>
+        <div id="s7-plaque-outer">
+          <div id="s7-plaque">
+            <img src="assets/logo.jpg" alt="Kamolon Osh" />
+          </div>
+        </div>
+        <div id="s7-caption">
+          <div id="s7-cap-rule"></div>
+          <span class="mask-line"><span id="s7-c1" class="mask-inner">Kamolon Osh Markazi</span></span>
+          <span class="mask-line"><span id="s7-c2" class="mask-inner muted">va mahalliy brendlar</span></span>
+          <span class="mask-line"><span id="s7-c3" class="mask-inner muted">bilan hamkorlikda</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="vignette" style="z-index:10;" data-layout-ignore></div>
+    <div class="grain" style="z-index:11;" data-layout-ignore></div>
+  </div>
+
+  </div>
+  <script>
+    (function() {
+      
+function populateDust(container, count, seed, minSz, maxSz, minOp, maxOp) {
+  let s = seed >>> 0;
+  function rand() {
+    s += 0x6D2B79F5;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  const dots = [];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'dust-dot';
+    const sz = minSz + rand() * (maxSz - minSz);
+    el.style.width = sz.toFixed(1) + 'px';
+    el.style.height = sz.toFixed(1) + 'px';
+    el.style.left = (rand() * 100).toFixed(2) + '%';
+    el.style.top = (rand() * 100).toFixed(2) + '%';
+    el.dataset.baseOp = (minOp + rand() * (maxOp - minOp)).toFixed(3);
+    el.dataset.dx = ((rand() - 0.5) * 44).toFixed(1);
+    el.dataset.dy = (-(22 + rand() * 72)).toFixed(1);
+    container.appendChild(el);
+    dots.push(el);
+  }
+  return dots;
+}
+function animateDust(tl, dots, dur) {
+  dots.forEach((d, i) => {
+    const bo = parseFloat(d.dataset.baseOp);
+    tl.fromTo(d,
+      { x: 0, y: 0, opacity: bo * 0.45 },
+      { x: parseFloat(d.dataset.dx), y: parseFloat(d.dataset.dy), opacity: bo, duration: dur, ease: 'none' },
+      0
+    );
+  });
+}
+
+      // Scope via unique element IDs (HyperFrames rewrites #root when mounting sub-compositions)
+      const tl = gsap.timeline({ paused: true });
+      const HOST_DUR = 4.867;
+      const LOG_DUR = 4.4;
+      
+  tl.fromTo('#s7-stage', { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power3.inOut' }, 0);
+  // Calm gentle push-in across whole scene
+  tl.fromTo('#s7-cam', { scale: 0.99 }, { scale: 1.035, duration: HOST_DUR, ease: 'none' }, 0);
+  tl.fromTo('#s7-bg', { scale: 1.0 }, { scale: 1.07, duration: HOST_DUR, ease: 'none' }, 0);
+
+  const dots = populateDust(document.getElementById('s7-dust'), 30, 707, 1.8, 4.8, 0.12, 0.40);
+  animateDust(tl, dots, HOST_DUR);
+
+  const tKam = 0.733;
+  tl.fromTo('#s7-k-in', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.56, ease: 'expo.out' }, 0.293);
+
+  // Exact logo entrance on "Kamolon" word: fade 0->1, scale 0.94->1.00 (~0.8s, expo.out)
+  tl.fromTo('#s7-plaque-outer',
+    { opacity: 0, scale: 0.94 },
+    { opacity: 1, scale: 1.0, duration: 0.80, ease: 'expo.out' }, tKam);
+
+  // Soft gold halo blooms BEHIND plaque + light sweep passes strictly BEHIND plaque!
+  tl.fromTo('#s7-halo',
+    { opacity: 0, scale: 0.72 },
+    { opacity: 0.92, scale: 1.06, duration: 1.15, ease: 'expo.out' }, tKam);
+  tl.fromTo('#s7-sweep',
+    { x: -160, opacity: 0 },
+    { x: 1850, opacity: 0.9, duration: 1.65, ease: 'power3.inOut' }, tKam + 0.08);
+
+  tl.fromTo('#s7-cap-rule', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.65, ease: 'expo.out' }, tKam + 0.22);
+  tl.fromTo('#s7-c1', { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: 0.66, ease: 'expo.out' }, tKam + 0.12);
+  tl.fromTo('#s7-c2', { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: 0.68, ease: 'expo.out' }, 2.193);
+  tl.fromTo('#s7-c3', { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: 0.70, ease: 'expo.out' }, 2.613);
+
+      window.__timelines["s7"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,255 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('assets/fonts/CormorantGaramond-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('assets/fonts/CormorantGaramond-Italic-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('assets/fonts/Manrope-Variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+}
+
+    
+* { box-sizing: border-box; margin: 0; padding: 0; }
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0B0B0D;
+  font-family: 'Manrope', sans-serif;
+  color: #F4EFE6;
+  -webkit-font-smoothing: antialiased;
+}
+.bg-obsidian {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(ellipse 85% 65% at 50% 35%, #1A171C 0%, #100E12 52%, #0B0B0D 100%);
+}
+.safe {
+  position: absolute;
+  top: 220px;
+  bottom: 420px;
+  left: 80px;
+  right: 140px;
+  /* 860px wide x 1280px tall */
+}
+.serif { font-family: 'Cormorant Garamond', serif; }
+.sans { font-family: 'Manrope', sans-serif; }
+.gold { color: #D8BE8A; }
+.gold-deep { color: #B8955A; }
+.ivory { color: #F4EFE6; }
+.muted { color: rgba(244, 239, 230, 0.72); }
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.14em 0.04em 0.22em 0.04em;
+  margin: -0.14em -0.04em -0.22em -0.04em;
+}
+.mask-inner { display: block; will-change: transform, opacity; }
+.dust-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.dust-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(216,190,138,0.92) 0%, rgba(184,149,90,0.0) 70%);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image:
+    radial-gradient(rgba(244,239,230,0.6) 0.6px, transparent 0.7px),
+    radial-gradient(rgba(216,190,138,0.45) 0.5px, transparent 0.6px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 4px;
+}
+.hairline-x {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(184,149,90,0.05) 0%, rgba(216,190,138,0.85) 50%, rgba(184,149,90,0.05) 100%);
+  transform-origin: left center;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 32%, rgba(11,11,13,0.72) 100%);
+}
+.photo-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+.photo-wrap img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  display: block;
+}
+.scrim-full {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+    
+#s6c-stage { position: absolute; inset: 0; will-change: opacity; }
+#s6c-scrim {
+  background: linear-gradient(180deg,
+    rgba(11,11,13,0.86) 0%,
+    rgba(11,11,13,0.38) 48%,
+    rgba(11,11,13,0.68) 100%);
+  z-index: 6;
+}
+#s6c-lines-svg {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  z-index: 8;
+  pointer-events: none;
+}
+.s6c-flow {
+  fill: none;
+  stroke: rgba(216,190,138,0.68);
+  stroke-width: 1.6;
+  stroke-dasharray: 100 120;
+  stroke-dashoffset: 110;
+}
+#s6c-copy {
+  position: absolute;
+  top: 320px; left: 0; right: 0;
+  text-align: center;
+  z-index: 16;
+}
+#s6c-ai {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 205px;
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: 0.08em;
+  color: #D8BE8A;
+  text-shadow: 0 12px 54px rgba(184,149,90,0.28);
+}
+#s6c-yech {
+  font-family: 'Manrope', sans-serif;
+  font-size: 46px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #F4EFE6;
+  margin-top: 22px;
+  text-shadow: 0 6px 26px rgba(0,0,0,0.86);
+}
+#s6c-rule {
+  width: 160px; height: 1.5px;
+  margin: 26px auto 0 auto;
+  background: linear-gradient(90deg, transparent 0%, #D8BE8A 50%, transparent 100%);
+}
+
+  </style>
+  <div id="root" data-composition-id="s6c" data-width="1080" data-height="1920">
+    
+  <div id="s6c-stage">
+    <div id="s6c-photo" class="photo-wrap" data-layout-allow-overflow>
+      <img src="assets/gen/s6c.jpg" alt="" />
+    </div>
+    <div id="s6c-scrim" class="scrim-full" data-layout-ignore></div>
+    <svg id="s6c-lines-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path id="s6c-f1" class="s6c-flow" pathLength="100" d="M -20 1180 C 260 1100, 480 1260, 1100 1090" />
+      <path id="s6c-f2" class="s6c-flow" pathLength="100" d="M -20 1280 C 320 1190, 620 1320, 1100 1160" />
+      <path id="s6c-f3" class="s6c-flow" pathLength="100" d="M -20 1090 C 340 1220, 640 1040, 1100 1240" />
+    </svg>
+    <div id="s6c-dust" class="dust-layer" style="z-index:9;" data-layout-ignore></div>
+    <div class="safe" style="z-index:16;">
+      <div id="s6c-copy">
+        <div id="s6c-ai"><span class="mask-line"><span id="s6c-a-in" class="mask-inner">AI</span></span></div>
+        <div id="s6c-yech"><span class="mask-line"><span id="s6c-y-in" class="mask-inner">yechimlari</span></span></div>
+        <div id="s6c-rule"></div>
+      </div>
+    </div>
+    <div class="vignette" style="z-index:10;" data-layout-ignore></div>
+    <div class="grain" style="z-index:11;" data-layout-ignore></div>
+  </div>
+
+  </div>
+  <script>
+    (function() {
+      
+function populateDust(container, count, seed, minSz, maxSz, minOp, maxOp) {
+  let s = seed >>> 0;
+  function rand() {
+    s += 0x6D2B79F5;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  const dots = [];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'dust-dot';
+    const sz = minSz + rand() * (maxSz - minSz);
+    el.style.width = sz.toFixed(1) + 'px';
+    el.style.height = sz.toFixed(1) + 'px';
+    el.style.left = (rand() * 100).toFixed(2) + '%';
+    el.style.top = (rand() * 100).toFixed(2) + '%';
+    el.dataset.baseOp = (minOp + rand() * (maxOp - minOp)).toFixed(3);
+    el.dataset.dx = ((rand() - 0.5) * 44).toFixed(1);
+    el.dataset.dy = (-(22 + rand() * 72)).toFixed(1);
+    container.appendChild(el);
+    dots.push(el);
+  }
+  return dots;
+}
+function animateDust(tl, dots, dur) {
+  dots.forEach((d, i) => {
+    const bo = parseFloat(d.dataset.baseOp);
+    tl.fromTo(d,
+      { x: 0, y: 0, opacity: bo * 0.45 },
+      { x: parseFloat(d.dataset.dx), y: parseFloat(d.dataset.dy), opacity: bo, duration: dur, ease: 'none' },
+      0
+    );
+  });
+}
+
+      // Scope via unique element IDs (HyperFrames rewrites #root when mounting sub-compositions)
+      const tl = gsap.timeline({ paused: true });
+      const HOST_DUR = 2.067;
+      const LOG_DUR = 1.6;
+      
+  // Gentle cross-dissolve starting slightly delayed so "Menejment" gets clean readability
+  tl.fromTo('#s6c-stage', { opacity: 0 }, { opacity: 1, duration: 0.44, ease: 'power3.inOut' }, 0.14);
+  tl.fromTo('#s6c-photo', { scale: 1.0, y: 12 }, { scale: 1.08, y: -12, duration: HOST_DUR, ease: 'none' }, 0);
+
+  tl.to('#s6c-f1', { strokeDashoffset: 0, autoRound: false, duration: 1.25, ease: 'expo.out' }, 0.18);
+  tl.to('#s6c-f2', { strokeDashoffset: 0, autoRound: false, duration: 1.35, ease: 'expo.out' }, 0.28);
+  tl.to('#s6c-f3', { strokeDashoffset: 0, autoRound: false, duration: 1.45, ease: 'expo.out' }, 0.36);
+
+  const dots = populateDust(document.getElementById('s6c-dust'), 24, 603, 1.8, 4.4, 0.14, 0.42);
+  animateDust(tl, dots, HOST_DUR);
+
+  tl.fromTo('#s6c-a-in', { y: 90, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.60, ease: 'expo.out' }, 0.273);
+  tl.fromTo('#s6c-y-in', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.60, ease: 'expo.out' }, 0.593);
+  tl.fromTo('#s6c-rule', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.60, ease: 'expo.out' }, 0.673);
+
+      window.__timelines["s6c"] = tl;
+    })();
+  </script>
+</template>

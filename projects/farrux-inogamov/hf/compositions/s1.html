@@ -1,0 +1,324 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('assets/fonts/CormorantGaramond-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('assets/fonts/CormorantGaramond-Italic-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('assets/fonts/Manrope-Variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+}
+
+    
+* { box-sizing: border-box; margin: 0; padding: 0; }
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0B0B0D;
+  font-family: 'Manrope', sans-serif;
+  color: #F4EFE6;
+  -webkit-font-smoothing: antialiased;
+}
+.bg-obsidian {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(ellipse 85% 65% at 50% 35%, #1A171C 0%, #100E12 52%, #0B0B0D 100%);
+}
+.safe {
+  position: absolute;
+  top: 220px;
+  bottom: 420px;
+  left: 80px;
+  right: 140px;
+  /* 860px wide x 1280px tall */
+}
+.serif { font-family: 'Cormorant Garamond', serif; }
+.sans { font-family: 'Manrope', sans-serif; }
+.gold { color: #D8BE8A; }
+.gold-deep { color: #B8955A; }
+.ivory { color: #F4EFE6; }
+.muted { color: rgba(244, 239, 230, 0.72); }
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.14em 0.04em 0.22em 0.04em;
+  margin: -0.14em -0.04em -0.22em -0.04em;
+}
+.mask-inner { display: block; will-change: transform, opacity; }
+.dust-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.dust-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(216,190,138,0.92) 0%, rgba(184,149,90,0.0) 70%);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image:
+    radial-gradient(rgba(244,239,230,0.6) 0.6px, transparent 0.7px),
+    radial-gradient(rgba(216,190,138,0.45) 0.5px, transparent 0.6px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 4px;
+}
+.hairline-x {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(184,149,90,0.05) 0%, rgba(216,190,138,0.85) 50%, rgba(184,149,90,0.05) 100%);
+  transform-origin: left center;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 32%, rgba(11,11,13,0.72) 100%);
+}
+.photo-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+.photo-wrap img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  display: block;
+}
+.scrim-full {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+    
+#s1-beam {
+  position: absolute;
+  top: -20%; left: -35%;
+  width: 65%; height: 150%;
+  background: linear-gradient(105deg, transparent 0%, rgba(216,190,138,0.16) 48%, rgba(244,239,230,0.08) 54%, transparent 100%);
+  pointer-events: none;
+}
+#s1-num-wrap {
+  position: absolute;
+  top: 190px;
+  left: 80px;
+  right: 140px;
+  text-align: center;
+  z-index: 4;
+  pointer-events: none;
+}
+#s1-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 540px;
+  line-height: 0.80;
+  letter-spacing: -0.04em;
+  color: rgba(216, 190, 138, 0.46);
+  display: inline-block;
+  text-shadow: 0 24px 90px rgba(184, 149, 90, 0.16);
+}
+#s1-portrait-wrap {
+  position: absolute;
+  left: 160px;
+  top: 775px;
+  width: 700px;
+  height: 933px;
+  z-index: 8;
+  transform-origin: 50% 35%;
+  will-change: transform, opacity;
+}
+#s1-portrait-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#s1-rim { opacity: 0.56; mix-blend-mode: screen; }
+#s1-bottom-fade {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 670px;
+  z-index: 12;
+  background: linear-gradient(to top, #0B0B0D 0%, #0B0B0D 42%, rgba(11,11,13,0.92) 60%, rgba(11,11,13,0.42) 80%, transparent 100%);
+  pointer-events: none;
+}
+#s1-top-copy {
+  position: absolute;
+  top: 410px; left: 0; right: 0;
+  text-align: center;
+  z-index: 16;
+  padding: 0;
+  background: none;
+}
+#s1-kicker {
+  font-family: 'Manrope', sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #D8BE8A;
+  margin-bottom: 14px;
+  text-shadow: 0 6px 26px rgba(11,11,13,0.92);
+}
+#s1-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 80px;
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: 0.04em;
+  color: #F4EFE6;
+  margin-top: 0;
+  text-shadow: 0 10px 38px rgba(11,11,13,0.94);
+}
+#s1-sub {
+  font-family: 'Manrope', sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #D8BE8A;
+  margin-top: 12px;
+  text-shadow: 0 8px 28px rgba(11,11,13,0.95);
+}
+#s1-rule {
+  width: 140px;
+  height: 1.5px;
+  margin: 18px auto 0 auto;
+  background: linear-gradient(90deg, transparent 0%, #D8BE8A 50%, transparent 100%);
+}
+#s1-wipe-line {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #D8BE8A 50%, transparent 100%);
+  z-index: 30;
+  opacity: 0;
+}
+
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    
+  <div id="s1-bg" class="bg-obsidian"></div>
+  <div id="s1-beam" data-layout-ignore></div>
+  <div id="s1-dust" class="dust-layer" data-layout-ignore></div>
+  <div id="s1-num-wrap" data-layout-allow-overlap data-layout-ignore>
+    <span id="s1-num">20</span>
+  </div>
+  <div id="s1-portrait-wrap" data-layout-allow-overflow>
+    <img id="s1-portrait" src="assets/farrux-cutout.png" alt="Farrux Inogamov" />
+    <img id="s1-rim" src="assets/farrux-rim.png" alt="" />
+  </div>
+  <div id="s1-bottom-fade" data-layout-ignore></div>
+  <div class="safe" style="z-index:16;">
+    <div id="s1-top-copy" data-layout-allow-overlap>
+      <div id="s1-headline"><span class="mask-line"><span id="s1-h-in" class="mask-inner">YILDAN ORTIQ</span></span></div>
+      <div id="s1-sub"><span class="mask-line"><span id="s1-s-in" class="mask-inner">XALQARO TAJRIBA</span></span></div>
+      <div id="s1-rule"></div>
+    </div>
+  </div>
+  <div class="vignette" data-layout-ignore></div>
+  <div class="grain" data-layout-ignore></div>
+  <div id="s1-wipe-line" data-layout-ignore></div>
+
+  </div>
+  <script>
+    (function() {
+      
+function populateDust(container, count, seed, minSz, maxSz, minOp, maxOp) {
+  let s = seed >>> 0;
+  function rand() {
+    s += 0x6D2B79F5;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  const dots = [];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'dust-dot';
+    const sz = minSz + rand() * (maxSz - minSz);
+    el.style.width = sz.toFixed(1) + 'px';
+    el.style.height = sz.toFixed(1) + 'px';
+    el.style.left = (rand() * 100).toFixed(2) + '%';
+    el.style.top = (rand() * 100).toFixed(2) + '%';
+    el.dataset.baseOp = (minOp + rand() * (maxOp - minOp)).toFixed(3);
+    el.dataset.dx = ((rand() - 0.5) * 44).toFixed(1);
+    el.dataset.dy = (-(22 + rand() * 72)).toFixed(1);
+    container.appendChild(el);
+    dots.push(el);
+  }
+  return dots;
+}
+function animateDust(tl, dots, dur) {
+  dots.forEach((d, i) => {
+    const bo = parseFloat(d.dataset.baseOp);
+    tl.fromTo(d,
+      { x: 0, y: 0, opacity: bo * 0.45 },
+      { x: parseFloat(d.dataset.dx), y: parseFloat(d.dataset.dy), opacity: bo, duration: dur, ease: 'none' },
+      0
+    );
+  });
+}
+
+      // Scope via unique element IDs (HyperFrames rewrites #root when mounting sub-compositions)
+      const tl = gsap.timeline({ paused: true });
+      const HOST_DUR = 3.034;
+      const LOG_DUR = 2.567;
+      
+  const dustDots = populateDust(document.getElementById('s1-dust'), 28, 101, 2, 5.5, 0.12, 0.42);
+  animateDust(tl, dustDots, HOST_DUR);
+
+  // Layer 1: subtle obsidian glow drift
+  tl.fromTo('#s1-bg', { scale: 1.0, y: 0 }, { scale: 1.05, y: -18, duration: HOST_DUR, ease: 'none' }, 0);
+
+  // Layer 2: giant serif "20" ALREADY clearly visible at Frame 0 (zero blank black start!)
+  tl.fromTo('#s1-num',
+    { opacity: 0.72, scale: 1.04, y: 10 },
+    { opacity: 0.94, scale: 1.0, y: -14, duration: 1.15, ease: 'expo.out' }, 0);
+  tl.fromTo('#s1-num',
+    { y: -16, scale: 1.0 },
+    { y: -42, scale: 1.03, duration: HOST_DUR - 1.15, ease: 'none', immediateRender: false }, 1.15);
+
+  // Layer 3: warm golden light sweep opens portrait cleanly
+  tl.fromTo('#s1-beam', { x: -200, opacity: 0.55 }, { x: 1450, opacity: 0.9, duration: 1.6, ease: 'power3.inOut' }, 0);
+
+  // Portrait cutout: native <= 768x1024 (700x933 * 1.06 = 742x989!)
+  tl.fromTo('#s1-portrait-wrap',
+    { opacity: 0.82, scale: 1.0, y: 20 },
+    { opacity: 1.0, scale: 1.035, y: 0, duration: 1.35, ease: 'expo.out' }, 0);
+  tl.fromTo('#s1-portrait-wrap',
+    { scale: 1.035, y: 0 },
+    { scale: 1.065, y: -10, duration: HOST_DUR - 1.35, ease: 'none', immediateRender: false }, 1.35);
+
+  // Typography synced to "20 yildan ortiq xalqaro tajriba"
+  tl.fromTo('#s1-h-in', { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.72, ease: 'expo.out' }, 0.293);
+  tl.fromTo('#s1-s-in', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.70, ease: 'expo.out' }, 1.153);
+  tl.fromTo('#s1-rule', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.7, ease: 'expo.out' }, 1.517);
+
+  // Transition shimmer line at end
+  tl.fromTo('#s1-wipe-line', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 0.95, duration: 0.36, ease: 'power3.inOut', immediateRender: false }, LOG_DUR - 0.16);
+
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>
