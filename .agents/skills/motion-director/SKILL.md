@@ -100,3 +100,13 @@ zengin renkler; stil dili ilham, baska markanin adi/sahnesi kopyalanmaz.
 Ucretsiz arac sarti: Blender/Cycles + Three.js; Redshift/ucretli yok.
 unrender'daki Codex oturumu adimini atla; ayni asamalar bu ajan icinde
 sirayla uygulanir. Blender yoksa ucretsiz resmi tarball ile kur.
+
+
+## 3B web sahnesi -> video (Aura, 2026-12-30)
+Referans-reel stili (scroll-driven sinematik 3B, dev tipografi, tek odak
+nesne, buyuk olcu yazisi) istenirse Blender/Cycles yerine Three.js/WebGL
+sahnesi kur: `scroll-3d-video` + `threejs-*` skilleri (fundamentals/
+materials/lighting/animation/postprocessing). Scroll yerine deterministik
+timeline (p 0..1, seslendirme cumlelerine bagli), headless Chromium ile
+kare kare yakala, ffmpeg ile 1080x1920 30fps master. Cam transmission
+headless'ta opak cikar; seffaf materyal kullan, once tek kare test et.

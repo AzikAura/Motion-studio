@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Motion Studio bootstrap — Antigravity Remote Agents (bulut) icin.
 # Her yeni bulut sohbetinde .agents/environment.json bunu calistirir.
-# 60 upstream skilli proje icine (.agents/skills) upstream repolardan kurar.
-# Custom skilller (motion-director, voice-sync, gemini-tts) repoda commitli
+# 68 upstream skilli proje icine (.agents/skills) upstream repolardan kurar.
+# Custom skilller (motion-director, voice-sync, gemini-tts, scroll-3d-video) repoda commitli
 # gelir, bootstrap kurmaz; update.sh onlari da origin/main'den tazeler.
 # (bang-motion, 6 iArt, 6 Remotion, 5 GSAP, motion-design, video-shotcraft,
 #  10 HyperFrames, 8 kurgu/ses, motionmaxxing, 2 cinetic, rea-video,
@@ -127,6 +127,14 @@ install_group matinsizen/ai-3d-animator-skill pro-3d-animator
 install_group JamesDimachkie/make-the-film make-the-film
 install_group Melvynx/video-agent-skills studio-script
 install_group kajisho5/ffmpeg-skill ffmpeg-skill
+
+# 3B web sahnesi (Three.js/WebGL): scroll-driven sinematik sahne kurup
+# kare kare render ile videoya cevirme yolu. CloudAI-X seti MIT, guncel
+# three r188; sadece lazim olan alt kume (webxr/fizik/r3f sisirme yok).
+install_group CloudAI-X/threejs-skills \
+  threejs-fundamentals threejs-geometry threejs-materials \
+  threejs-lighting threejs-textures threejs-animation \
+  threejs-postprocessing threejs-shaders
 
 # RTK (rtk-ai/rtk, Apache-2.0 cekirdek = rtk-oss): uzun komut ciktisini
 # (ffmpeg/npm/git/test loglari) model gormeden kisaltir; hata satirlari
