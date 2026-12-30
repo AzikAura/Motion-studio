@@ -11,6 +11,14 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
 - Dosyanın tamamını basma; `grep`/`head`/`sed -n` ile gereken kısmı al.
 - Komut çıktısı disiplini: çıktıyı `| tail -20` / `| head` ile kıs,
   `-q` bayrakları kullan, uzun logları bağlama sokma (dosyaya yaz).
+- Uzun çıktılı komutları (ffmpeg, npm, git, test/build logları) RTK ile
+  çalıştır: `.tools/rtk <komut>` (bootstrap kurar; yoksa normal çalıştır).
+  RTK gürültüyü keser, hata satırlarını korur; ham çıktı gerekirse
+  komutu RTK'sız tekrarla.
+- Rapor ve storyboard: `caveman` skilli LITE modu (kısa ama okunaklı;
+  ultra/telegrafik yasak, storyboard kalitesi düşmez).
+- Uzun işlerde plan/ilerleme `planning-with-files` ile dosyada tutulur;
+  sohbette tekrar anlatma.
 - Storyboard en fazla ~30 satır, rapor en fazla ~15 satır; plan
   tablolarını tekrarlama.
 - QA: tek contact-sheet görseli yeter; kare kare görsel inceleme yapma.

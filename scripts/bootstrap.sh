@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Motion Studio bootstrap — Antigravity Remote Agents (bulut) icin.
 # Her yeni bulut sohbetinde .agents/environment.json bunu calistirir.
-# 45 motion skillini proje icine (.agents/skills) upstream repolardan kurar.
+# 47 upstream skilli proje icine (.agents/skills) upstream repolardan kurar.
 # (bang-motion, 6 iArt, 6 Remotion, 5 GSAP, motion-design, video-shotcraft,
 #  10 HyperFrames, 8 kurgu/ses, motionmaxxing, 2 cinetic, rea-video,
-#  teardown, huashu-art-motion, img2threejs. video-talkcraft lisans nedeniyle yok.
+#  teardown, huashu-art-motion, img2threejs, caveman (lite, token),
+#  planning-with-files. video-talkcraft lisans nedeniyle yok.
+#  Ayrica RTK binary (.tools/rtk): uzun komut ciktisini kisaltir.
 #  Real-ESRGAN, Rhubarb, mg-styles-15, three.quarks, WebGL Fluid skill degil;
 #  scripts/install-tools.sh ile ihtiyac aninda kurulur.)
 # INCREMENTAL: klasoru zaten var olan skill atlanir; mevcut sohbette tekrar
@@ -96,6 +98,41 @@ install_group elvarofficial/teardown teardown
 install_group alchaincyf/huashu-art-motion huashu-art-motion
 
 install_group img2threejs/img2threejs img2threejs
+
+install_group JuliusBrussee/caveman caveman
+
+install_group OthmanAdi/planning-with-files planning-with-files
+
+# RTK (rtk-ai/rtk, Apache-2.0 cekirdek = rtk-oss): uzun komut ciktisini
+# (ffmpeg/npm/git/test loglari) model gormeden kisaltir; hata satirlari
+# korunur. Indirme basarisiz olursa bootstrap yine de tamamlanir.
+if [ -x .tools/rtk ]; then
+  echo "atlandi (zaten kurulu): rtk" >> "$LOG"
+else
+  case "$(uname -m)" in
+    x86_64|amd64) RTK_ARCH=x86_64 ;;
+    aarch64|arm64) RTK_ARCH=aarch64 ;;
+    *) RTK_ARCH="" ;;
+  esac
+  if [ -n "$RTK_ARCH" ]; then
+    mkdir -p .tools
+    RTK_URL="https://github.com/rtk-ai/rtk/releases/latest/download/rtk-oss-${RTK_ARCH}-unknown-linux-musl.tar.gz"
+    echo ">> rtk indiriliyor: $RTK_URL" >> "$LOG"
+    if curl -fsSL "$RTK_URL" -o .tmp/rtk.tar.gz >> "$LOG" 2>&1 \
+       && tar -xzf .tmp/rtk.tar.gz -C .tmp >> "$LOG" 2>&1; then
+      RTK_BIN=$(find .tmp -maxdepth 2 -type f -name 'rtk*' ! -name '*.tar.gz' | head -1)
+      if [ -n "$RTK_BIN" ] && cp "$RTK_BIN" .tools/rtk && chmod +x .tools/rtk; then
+        echo "rtk kuruldu: $(.tools/rtk --version 2>/dev/null || echo surum-okunamadi)" >> "$LOG"
+      else
+        echo "UYARI: rtk binary bulunamadi/kopyalanamadi; rtk olmadan devam." >> "$LOG"
+      fi
+    else
+      echo "UYARI: rtk indirilemedi; rtk olmadan devam (bootstrap basarisiz sayilmaz)." >> "$LOG"
+    fi
+  else
+    echo "UYARI: bilinmeyen mimari $(uname -m); rtk atlandi." >> "$LOG"
+  fi
+fi
 
 rm -rf .tmp
 count=$(ls .agents/skills 2>/dev/null | wc -l)

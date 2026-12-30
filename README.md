@@ -6,7 +6,7 @@ Aura'nın telefondan Antigravity Remote Agents ile 9:16 motion video
 ## Nasıl çalışıyor?
 
 - `.agents/environment.json` her yeni bulut sohbetinde
-  `scripts/bootstrap.sh` çalıştırır: 45 motion skilli (bang-motion,
+  `scripts/bootstrap.sh` çalıştırır: 47 upstream skill (+ motion-director, voice-sync) (bang-motion,
   iArt seçilileri, resmi Remotion + GSAP, LottieFiles motion-design,
   video-shotcraft, 10 HyperFrames skilli)
   upstream GitHub repolarından `.agents/skills/` altına kurulur,

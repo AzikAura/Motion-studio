@@ -61,13 +61,16 @@ işe uyan en fazla 2-3 skilli seç, sadece onların SKILL.md'sini aç.
 | remotion-render | Remotion render/export |
 | remotion-studio | Remotion Studio önizleme |
 | remotion-video | iArt Remotion video tarifleri |
+| caveman | Rapor/storyboard kısaltma (sadece LITE mod) |
+| planning-with-files | Uzun işte plan/ilerlemeyi dosyada tutma |
 
 ## Araçlar (skill değil; ihtiyaç anında kur)
 
 `bash scripts/install-tools.sh <araç>` — her sohbette indirme:
 `realesrgan` upscale (cutout öncesi), `rhubarb` 2D dudak senkronu,
 `mg-styles` 15 stil referansı, `three-quarks` parçacık/buhar VFX,
-`webgl-fluid` krema/kahve akışı.
+`webgl-fluid` krema/kahve akışı. RTK bootstrap ile gelir (`.tools/rtk`):
+uzun çıktılı komutları onunla çalıştır (AGENTS.md token bütçesi).
 
 ## Akış
 
