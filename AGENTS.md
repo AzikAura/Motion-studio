@@ -28,6 +28,9 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
    Skilller sohbet açıldıktan sonra kurulmuş olabilir; listede
    görünmeseler bile dosyalarını doğrudan oku.
 3. Node/ffmpeg sürümünü tek komutla kontrol et; eksikse kurmayı dene.
+4. Mevcut sohbette paket/kurallar değiştiyse tam kurulum yapma:
+   `bash scripts/update.sh` çalıştır (sadece eksik skillleri kurar,
+   kuralları günceller), sonra işe devam et.
 
 ## Varsayılanlar (Aura söylemedikçe)
 
