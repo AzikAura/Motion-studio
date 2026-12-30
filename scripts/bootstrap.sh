@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # Motion Studio bootstrap — Antigravity Remote Agents (bulut) icin.
 # Her yeni bulut sohbetinde .agents/environment.json bunu calistirir.
-# 38 motion skillini proje icine (.agents/skills) upstream repolardan kurar.
-# (bang-motion, 6 iArt, 6 Remotion, 5 GSAP, motion-design,
-#  video-shotcraft, 10 HyperFrames skilli. video-talkcraft lisans nedeniyle yok.)
+# 45 motion skillini proje icine (.agents/skills) upstream repolardan kurar.
+# (bang-motion, 6 iArt, 6 Remotion, 5 GSAP, motion-design, video-shotcraft,
+#  10 HyperFrames, 8 kurgu/ses, motionmaxxing, 2 cinetic, rea-video,
+#  teardown, huashu-art-motion, img2threejs. video-talkcraft lisans nedeniyle yok.
+#  Real-ESRGAN, Rhubarb, mg-styles-15, three.quarks, WebGL Fluid skill degil;
+#  scripts/install-tools.sh ile ihtiyac aninda kurulur.)
 set -u
 cd "$(dirname "$0")/.." || exit 1
 
@@ -28,7 +31,7 @@ if ! command -v ffmpeg >/dev/null 2>&1; then
 fi
 echo "ffmpeg: $(ffmpeg -version 2>/dev/null | head -1 || echo YOK)"
 
-if [ -f .agents/skills/bang-motion/SKILL.md ] && [ -f .agents/skills/hyperframes/SKILL.md ] && [ -f .agents/skills/video-shotcraft/SKILL.md ]; then
+if [ -f .agents/skills/bang-motion/SKILL.md ] && [ -f .agents/skills/hyperframes/SKILL.md ] && [ -f .agents/skills/video-shotcraft/SKILL.md ] && [ -f .agents/skills/motionmaxxing/SKILL.md ] && [ -f .agents/skills/img2threejs/SKILL.md ]; then
   echo "Skilller zaten kurulu, atliyorum."
   exit 0
 fi
@@ -94,6 +97,26 @@ run npx -y skills add iamaanahmad/agents-video-editing-skills \
   --skill tonejs-programmatic-audio \
   --skill ffmpeg-essentials \
   -a antigravity -y
+
+run npx -y skills add Tejashmakwana/motionmaxxing \
+  --skill motionmaxxing -a antigravity -y
+
+run npx -y skills add Leonxlnx/cinetic \
+  --skill cinetic \
+  --skill cinetic-studio \
+  -a antigravity -y
+
+run npx -y skills add JuneYaooo/rea-video \
+  --skill rea-video -a antigravity -y
+
+run npx -y skills add elvarofficial/teardown \
+  --skill teardown -a antigravity -y
+
+run npx -y skills add alchaincyf/huashu-art-motion \
+  --skill huashu-art-motion -a antigravity -y
+
+run npx -y skills add img2threejs/img2threejs \
+  --skill img2threejs -a antigravity -y
 
 rm -rf .tmp
 echo "Kurulu skilller:"

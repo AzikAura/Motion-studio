@@ -2,7 +2,7 @@
 
 Bu paket bir GitHub reposu olarak çalışır. Antigravity Remote Agents
 bulutta bu repoyu açar, `.agents/environment.json` sayesinde her yeni
-sohbette `scripts/bootstrap.sh` otomatik çalışır ve 30 motion skilli
+sohbette `scripts/bootstrap.sh` otomatik çalışır ve 45 motion skilli
 (bang-motion, 6 iArt, 6 resmi Remotion, 5 resmi GSAP, motion-design,
 video-shotcraft, 10 HyperFrames skilli)
 bulut ortamına kurulur. Repoyla gelen `motion-director` skilli de

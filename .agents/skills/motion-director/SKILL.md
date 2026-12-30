@@ -23,7 +23,16 @@ always show a storyboard before rendering.
    `hyperframes` + `hyperframes-cli` (heavy, use only when asked or
    clearly fitting); `style-sampling` to extract palette/style from a
    reference, `reverse-any-video` to recreate a reference video,
-   `media-use` for asset handling. These files may have been installed after the
+   `media-use` for asset handling. Quality/directing pass:
+   `motionmaxxing`; cinematic launch films: `cinetic` +
+   `cinetic-studio`; shot-by-shot reference teardown: `rea-video`;
+   3D product/machine simulator or exploded view: `teardown`; art
+   styles: `huashu-art-motion`; photo-to-3D model (rotating lagan/cup):
+   `img2threejs`. Non-skill tools install on demand via
+   `bash scripts/install-tools.sh <tool>`: `realesrgan` upscale before
+   cutout, `rhubarb` 2D lip-sync from voice, `mg-styles` 15-style
+   reference library, `three-quarks` particle/steam VFX,
+   `webgl-fluid` cream/coffee flow. These files may have been installed after the
    conversation started, so read them directly even if they are not in
    the skill list.
 3. Verify `node --version` (22.20+ preferred) and `ffmpeg -version`;

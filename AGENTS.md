@@ -16,7 +16,19 @@ Bu repo, telefondan Antigravity Remote Agents ile 9:16 motion video
    HTML tabanlı videoda `hyperframes` + `hyperframes-cli` (ağırdır, sadece
    istendiğinde kullan); referans stil/palet çıkarmada `style-sampling`,
    referans videoyu yeniden kurmada `reverse-any-video`, malzeme işlerinde
-   `media-use`.
+   `media-use`. Kalite/yönetmenlik geçişinde `motionmaxxing` (AI slop
+   görünümünü kır), sinematik ürün lansmanında `cinetic` +
+   `cinetic-studio`, referans videoyu sahne sahne sökmede `rea-video`,
+   3D ürün/makine simülatörü ve patlatılmış görünümde `teardown`,
+   sanat stili çeşitlerinde `huashu-art-motion`, fotoğraftan 3D model
+   (lagan/fincan döndürme) işinde `img2threejs`.
+   Skill olmayan araçlar ihtiyac aninda `bash scripts/install-tools.sh
+   <arac>` ile kurulur (her sohbette indirme, kota/zaman tasarrufu):
+   `realesrgan` görsel upscale (cutout öncesi keskinleştir),
+   `rhubarb` 2D karakter dudak senkronu (ses kaydından ağız animasyonu),
+   `mg-styles` 15 hazır motion stili referans kütüphanesi (stil seçimi),
+   `three-quarks` parçacık/buhar VFX, `webgl-fluid` krema/kahve akış
+   efekti.
    Skilller bu sohbet açıldıktan sonra kurulmuş olabilir; listede görünmeseler
    bile dosyalarını doğrudan okuyup kurallarını uygula.
 3. `ffmpeg` ve Node sürümünü kontrol et; eksikse kurmayı dene, sonucu söyle.
