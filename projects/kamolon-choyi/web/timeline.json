@@ -1,0 +1,1221 @@
+{
+  "duration": 40.0,
+  "fps": 30,
+  "total_frames": 1200,
+  "voice_duration": 37.807,
+  "speed_factor": 1.0,
+  "chapters": [
+    {
+      "id": "ch0",
+      "index": 0,
+      "nav": "CHOY",
+      "pill": "01 / 10",
+      "start": 0.0,
+      "end": 4.24,
+      "speech_start": 0.65,
+      "speech_end": 3.98,
+      "text": "Kamolon choyi — qish mavsumining eng mazali choyi.",
+      "highlights": [
+        "Kamolon",
+        "choyi",
+        "qish",
+        "mazali"
+      ],
+      "bg": "#F4EDE1",
+      "bg2": "#E7DBC8",
+      "ink": "#1D1510",
+      "giant": [
+        "KAMOLON",
+        "CHOYI"
+      ],
+      "unit": "",
+      "eyebrow": "QISH MAVSUMI",
+      "title": "Kamolon Choyi",
+      "badge": "01 / 10",
+      "words": [
+        {
+          "word": "Kamolon",
+          "start": 0.68,
+          "end": 0.897,
+          "ch": "ch0",
+          "highlight": true
+        },
+        {
+          "word": "choyi",
+          "start": 0.897,
+          "end": 1.205,
+          "ch": "ch0",
+          "highlight": true
+        },
+        {
+          "word": "qish",
+          "start": 1.205,
+          "end": 2.11,
+          "ch": "ch0",
+          "highlight": true
+        },
+        {
+          "word": "mavsumining",
+          "start": 2.11,
+          "end": 2.576,
+          "ch": "ch0",
+          "highlight": false
+        },
+        {
+          "word": "eng",
+          "start": 2.576,
+          "end": 2.762,
+          "ch": "ch0",
+          "highlight": false
+        },
+        {
+          "word": "mazali",
+          "start": 2.762,
+          "end": 3.182,
+          "ch": "ch0",
+          "highlight": true
+        },
+        {
+          "word": "choyi.",
+          "start": 3.182,
+          "end": 3.905,
+          "ch": "ch0",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "ch1",
+      "index": 1,
+      "nav": "RETSEPT",
+      "pill": "02 / 10",
+      "start": 4.24,
+      "end": 7.4,
+      "speech_start": 4.5,
+      "speech_end": 7.0,
+      "text": "Avval shisha choynakni bug' bilan isitamiz.",
+      "highlights": [
+        "bug'",
+        "isitamiz"
+      ],
+      "bg": "#4B1622",
+      "bg2": "#310D16",
+      "ink": "#F6EFE4",
+      "giant": [
+        "ISITMA"
+      ],
+      "unit": "",
+      "eyebrow": "ISITMA",
+      "title": "Bug' bilan isitish",
+      "badge": "02 / 10 · BUG'",
+      "words": [
+        {
+          "word": "Avval",
+          "start": 4.53,
+          "end": 4.739,
+          "ch": "ch1",
+          "highlight": false
+        },
+        {
+          "word": "shisha",
+          "start": 4.739,
+          "end": 5.112,
+          "ch": "ch1",
+          "highlight": false
+        },
+        {
+          "word": "choynakni",
+          "start": 5.112,
+          "end": 5.533,
+          "ch": "ch1",
+          "highlight": false
+        },
+        {
+          "word": "bug'",
+          "start": 5.533,
+          "end": 5.783,
+          "ch": "ch1",
+          "highlight": true
+        },
+        {
+          "word": "bilan",
+          "start": 5.783,
+          "end": 6.091,
+          "ch": "ch1",
+          "highlight": false
+        },
+        {
+          "word": "isitamiz.",
+          "start": 6.091,
+          "end": 6.975,
+          "ch": "ch1",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "index": 2,
+      "nav": "RETSEPT",
+      "pill": "03 / 10",
+      "start": 7.4,
+      "end": 10.28,
+      "speech_start": 7.79,
+      "speech_end": 9.92,
+      "text": "50 gramm apelsin — to'rt bo'lak.",
+      "highlights": [
+        "50",
+        "apelsin",
+        "to'rt"
+      ],
+      "bg": "#E6D7C3",
+      "bg2": "#D7C2A8",
+      "ink": "#231810",
+      "giant": [
+        "50"
+      ],
+      "unit": "g",
+      "eyebrow": "APELSIN · 4 BO'LAK",
+      "title": "Toza apelsin",
+      "badge": "03 / 10 · 50G",
+      "words": [
+        {
+          "word": "50",
+          "start": 7.79,
+          "end": 7.973,
+          "ch": "ch2",
+          "highlight": true
+        },
+        {
+          "word": "gramm",
+          "start": 7.973,
+          "end": 8.192,
+          "ch": "ch2",
+          "highlight": false
+        },
+        {
+          "word": "apelsin",
+          "start": 8.192,
+          "end": 8.818,
+          "ch": "ch2",
+          "highlight": true
+        },
+        {
+          "word": "to'rt",
+          "start": 8.818,
+          "end": 9.471,
+          "ch": "ch2",
+          "highlight": true
+        },
+        {
+          "word": "bo'lak.",
+          "start": 9.471,
+          "end": 9.875,
+          "ch": "ch2",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "ch3",
+      "index": 3,
+      "nav": "RETSEPT",
+      "pill": "04 / 10",
+      "start": 10.28,
+      "end": 13.5,
+      "speech_start": 10.64,
+      "speech_end": 13.15,
+      "text": "3 gramm yalpiz, yengil ezamiz.",
+      "highlights": [
+        "3",
+        "yalpiz",
+        "ezamiz"
+      ],
+      "bg": "#173529",
+      "bg2": "#0E221A",
+      "ink": "#F4EDE1",
+      "giant": [
+        "3"
+      ],
+      "unit": "g",
+      "eyebrow": "YALPIZ · EZISH",
+      "title": "Yangi yalpiz",
+      "badge": "04 / 10 · 3G",
+      "words": [
+        {
+          "word": "3",
+          "start": 10.64,
+          "end": 10.765,
+          "ch": "ch3",
+          "highlight": true
+        },
+        {
+          "word": "gramm",
+          "start": 10.765,
+          "end": 11.067,
+          "ch": "ch3",
+          "highlight": false
+        },
+        {
+          "word": "yalpiz,",
+          "start": 11.067,
+          "end": 11.493,
+          "ch": "ch3",
+          "highlight": true
+        },
+        {
+          "word": "yengil",
+          "start": 11.493,
+          "end": 12.312,
+          "ch": "ch3",
+          "highlight": false
+        },
+        {
+          "word": "ezamiz.",
+          "start": 12.312,
+          "end": 13.13,
+          "ch": "ch3",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "ch4a",
+      "index": 4,
+      "nav": "RETSEPT",
+      "pill": "05 / 10",
+      "start": 13.5,
+      "end": 15.97,
+      "speech_start": 13.86,
+      "speech_end": 15.7,
+      "text": "30 millilitr limon,",
+      "highlights": [
+        "30",
+        "limon"
+      ],
+      "bg": "#B87A2B",
+      "bg2": "#8E5B1C",
+      "ink": "#FDF6E9",
+      "giant": [
+        "30"
+      ],
+      "unit": "ml",
+      "eyebrow": "LIMON FRESH",
+      "title": "Limon sharbati",
+      "badge": "05 / 10 · 30ML",
+      "words": [
+        {
+          "word": "30",
+          "start": 13.86,
+          "end": 14.228,
+          "ch": "ch4a",
+          "highlight": true
+        },
+        {
+          "word": "millilitr",
+          "start": 14.228,
+          "end": 14.965,
+          "ch": "ch4a",
+          "highlight": false
+        },
+        {
+          "word": "limon,",
+          "start": 14.965,
+          "end": 15.615,
+          "ch": "ch4a",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "ch4b",
+      "index": 5,
+      "nav": "RETSEPT",
+      "pill": "05 / 10",
+      "start": 15.97,
+      "end": 18.12,
+      "speech_start": 16.24,
+      "speech_end": 17.76,
+      "text": "30 shakar siropi,",
+      "highlights": [
+        "30",
+        "shakar"
+      ],
+      "bg": "#9E6324",
+      "bg2": "#754616",
+      "ink": "#FDF6E9",
+      "giant": [
+        "30"
+      ],
+      "unit": "ml",
+      "eyebrow": "SHAKAR SIROPI",
+      "title": "Shakar siropi",
+      "badge": "05 / 10 · 30ML",
+      "words": [
+        {
+          "word": "30",
+          "start": 16.345,
+          "end": 16.754,
+          "ch": "ch4b",
+          "highlight": true
+        },
+        {
+          "word": "shakar",
+          "start": 16.754,
+          "end": 17.26,
+          "ch": "ch4b",
+          "highlight": true
+        },
+        {
+          "word": "siropi,",
+          "start": 17.26,
+          "end": 17.725,
+          "ch": "ch4b",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "ch4c",
+      "index": 6,
+      "nav": "RETSEPT",
+      "pill": "05 / 10",
+      "start": 18.12,
+      "end": 20.34,
+      "speech_start": 18.47,
+      "speech_end": 20.01,
+      "text": "45 apelsin siropi,",
+      "highlights": [
+        "45",
+        "apelsin"
+      ],
+      "bg": "#A84E1D",
+      "bg2": "#7A3611",
+      "ink": "#FDF6E9",
+      "giant": [
+        "45"
+      ],
+      "unit": "ml",
+      "eyebrow": "APELSIN SIROPI",
+      "title": "Apelsin siropi",
+      "badge": "05 / 10 · 45ML",
+      "words": [
+        {
+          "word": "45",
+          "start": 18.47,
+          "end": 18.824,
+          "ch": "ch4c",
+          "highlight": true
+        },
+        {
+          "word": "apelsin",
+          "start": 18.824,
+          "end": 19.34,
+          "ch": "ch4c",
+          "highlight": true
+        },
+        {
+          "word": "siropi,",
+          "start": 19.34,
+          "end": 19.97,
+          "ch": "ch4c",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "ch4d",
+      "index": 7,
+      "nav": "RETSEPT",
+      "pill": "05 / 10",
+      "start": 20.34,
+      "end": 22.48,
+      "speech_start": 20.67,
+      "speech_end": 22.17,
+      "text": "30 qulupnay pyuresi.",
+      "highlights": [
+        "30",
+        "qulupnay"
+      ],
+      "bg": "#6E1D2A",
+      "bg2": "#48101A",
+      "ink": "#FDF6E9",
+      "giant": [
+        "30"
+      ],
+      "unit": "ml",
+      "eyebrow": "QULUPNAY PYURESI",
+      "title": "Qulupnay pyuresi",
+      "badge": "05 / 10 · 30ML",
+      "words": [
+        {
+          "word": "30",
+          "start": 20.67,
+          "end": 20.953,
+          "ch": "ch4d",
+          "highlight": true
+        },
+        {
+          "word": "qulupnay",
+          "start": 20.953,
+          "end": 21.359,
+          "ch": "ch4d",
+          "highlight": true
+        },
+        {
+          "word": "pyuresi.",
+          "start": 21.359,
+          "end": 22.11,
+          "ch": "ch4d",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "ch5",
+      "index": 8,
+      "nav": "RETSEPT",
+      "pill": "06 / 10",
+      "start": 22.48,
+      "end": 25.33,
+      "speech_start": 22.8,
+      "speech_end": 24.92,
+      "text": "Qoshiq bilan yaxshilab aralashtiramiz.",
+      "highlights": [
+        "Qoshiq",
+        "aralashtiramiz"
+      ],
+      "bg": "#EBDDC9",
+      "bg2": "#DAC7AC",
+      "ink": "#1F1610",
+      "giant": [
+        "TA'M"
+      ],
+      "unit": "",
+      "eyebrow": "ARALASHTIRISH",
+      "title": "Bar qoshig'i",
+      "badge": "06 / 10",
+      "words": [
+        {
+          "word": "Qoshiq",
+          "start": 22.935,
+          "end": 23.104,
+          "ch": "ch5",
+          "highlight": true
+        },
+        {
+          "word": "bilan",
+          "start": 23.104,
+          "end": 23.336,
+          "ch": "ch5",
+          "highlight": false
+        },
+        {
+          "word": "yaxshilab",
+          "start": 23.336,
+          "end": 23.839,
+          "ch": "ch5",
+          "highlight": false
+        },
+        {
+          "word": "aralashtiramiz.",
+          "start": 23.839,
+          "end": 24.885,
+          "ch": "ch5",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "ch6",
+      "index": 9,
+      "nav": "RETSEPT",
+      "pill": "07 / 10",
+      "start": 25.33,
+      "end": 27.84,
+      "speech_start": 25.74,
+      "speech_end": 27.45,
+      "text": "5 gramm Earl Grey choyi.",
+      "highlights": [
+        "5",
+        "Earl",
+        "Grey"
+      ],
+      "bg": "#1B362A",
+      "bg2": "#10231B",
+      "ink": "#F5EFE4",
+      "giant": [
+        "5"
+      ],
+      "unit": "g",
+      "eyebrow": "EARL GREY CHOYI",
+      "title": "Bergamot barglari",
+      "badge": "07 / 10 · 5G",
+      "words": [
+        {
+          "word": "5",
+          "start": 25.74,
+          "end": 25.884,
+          "ch": "ch6",
+          "highlight": true
+        },
+        {
+          "word": "gramm",
+          "start": 25.884,
+          "end": 26.16,
+          "ch": "ch6",
+          "highlight": false
+        },
+        {
+          "word": "Earl",
+          "start": 26.16,
+          "end": 26.52,
+          "ch": "ch6",
+          "highlight": true
+        },
+        {
+          "word": "Grey",
+          "start": 26.52,
+          "end": 26.664,
+          "ch": "ch6",
+          "highlight": true
+        },
+        {
+          "word": "choyi.",
+          "start": 26.664,
+          "end": 27.42,
+          "ch": "ch6",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "ch7",
+      "index": 10,
+      "nav": "RETSEPT",
+      "pill": "08 / 10",
+      "start": 27.84,
+      "end": 29.66,
+      "speech_start": 28.22,
+      "speech_end": 29.27,
+      "text": "Qaynoq suv quyamiz.",
+      "highlights": [
+        "Qaynoq",
+        "suv"
+      ],
+      "bg": "#521822",
+      "bg2": "#350E15",
+      "ink": "#F6EFE4",
+      "giant": [
+        "QAYNOQ"
+      ],
+      "unit": "",
+      "eyebrow": "QAYNOQ SUV",
+      "title": "Issiq quyish",
+      "badge": "08 / 10",
+      "words": [
+        {
+          "word": "Qaynoq",
+          "start": 28.22,
+          "end": 28.39,
+          "ch": "ch7",
+          "highlight": true
+        },
+        {
+          "word": "suv",
+          "start": 28.39,
+          "end": 28.608,
+          "ch": "ch7",
+          "highlight": true
+        },
+        {
+          "word": "quyamiz.",
+          "start": 28.608,
+          "end": 29.24,
+          "ch": "ch7",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "ch8",
+      "index": 11,
+      "nav": "RETSEPT",
+      "pill": "09 / 10",
+      "start": 29.66,
+      "end": 32.5,
+      "speech_start": 30.04,
+      "speech_end": 32.13,
+      "text": "Bug' bilan aralashtirib, ta'mini ochamiz.",
+      "highlights": [
+        "Bug'",
+        "ta'mini",
+        "ochamiz"
+      ],
+      "bg": "#B66D24",
+      "bg2": "#864D15",
+      "ink": "#FDF6E9",
+      "giant": [
+        "BUG'"
+      ],
+      "unit": "",
+      "eyebrow": "TA'M OCHISH",
+      "title": "Bug' bilan aralashtirish",
+      "badge": "09 / 10",
+      "words": [
+        {
+          "word": "Bug'",
+          "start": 30.04,
+          "end": 30.152,
+          "ch": "ch8",
+          "highlight": true
+        },
+        {
+          "word": "bilan",
+          "start": 30.152,
+          "end": 30.35,
+          "ch": "ch8",
+          "highlight": false
+        },
+        {
+          "word": "aralashtirib,",
+          "start": 30.35,
+          "end": 30.865,
+          "ch": "ch8",
+          "highlight": false
+        },
+        {
+          "word": "ta'mini",
+          "start": 30.865,
+          "end": 31.506,
+          "ch": "ch8",
+          "highlight": true
+        },
+        {
+          "word": "ochamiz.",
+          "start": 31.506,
+          "end": 32.11,
+          "ch": "ch8",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "ch9a",
+      "index": 12,
+      "nav": "TORTISH",
+      "pill": "10 / 10",
+      "start": 32.5,
+      "end": 35.0,
+      "speech_start": 32.86,
+      "speech_end": 34.35,
+      "text": "Shamli taglikda tortiladi.",
+      "highlights": [
+        "Shamli",
+        "taglikda"
+      ],
+      "bg": "#F5EFE4",
+      "bg2": "#E7DAC6",
+      "ink": "#1D1510",
+      "giant": [
+        "KAMOLON"
+      ],
+      "unit": "",
+      "eyebrow": "SHAMLI TAGLIK",
+      "title": "Issiq tortish",
+      "badge": "10 / 10",
+      "words": [
+        {
+          "word": "Shamli",
+          "start": 32.875,
+          "end": 32.98,
+          "ch": "ch9a",
+          "highlight": true
+        },
+        {
+          "word": "taglikda",
+          "start": 32.98,
+          "end": 33.254,
+          "ch": "ch9a",
+          "highlight": true
+        },
+        {
+          "word": "tortiladi.",
+          "start": 33.254,
+          "end": 34.225,
+          "ch": "ch9a",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "ch9b",
+      "index": 13,
+      "nav": "TORTISH",
+      "pill": "10 / 10",
+      "start": 35.0,
+      "end": 40.0,
+      "speech_start": 35.22,
+      "speech_end": 37.85,
+      "text": "Kamolon osh — osh birlashtiradi.",
+      "highlights": [
+        "Kamolon",
+        "osh",
+        "birlashtiradi"
+      ],
+      "bg": "#F5EFE4",
+      "bg2": "#E7DAC6",
+      "ink": "#1D1510",
+      "giant": [],
+      "unit": "",
+      "eyebrow": "KAMOLON OSH",
+      "title": "Osh birlashtiradi",
+      "badge": "10 / 10",
+      "words": [
+        {
+          "word": "Kamolon",
+          "start": 35.22,
+          "end": 35.428,
+          "ch": "ch9b",
+          "highlight": true
+        },
+        {
+          "word": "osh",
+          "start": 35.428,
+          "end": 35.567,
+          "ch": "ch9b",
+          "highlight": true
+        },
+        {
+          "word": "osh",
+          "start": 35.567,
+          "end": 35.906,
+          "ch": "ch9b",
+          "highlight": true
+        },
+        {
+          "word": "birlashtiradi.",
+          "start": 35.906,
+          "end": 37.59,
+          "ch": "ch9b",
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": "Kamolon",
+      "start": 0.68,
+      "end": 0.897,
+      "ch": "ch0",
+      "highlight": true
+    },
+    {
+      "word": "choyi",
+      "start": 0.897,
+      "end": 1.205,
+      "ch": "ch0",
+      "highlight": true
+    },
+    {
+      "word": "qish",
+      "start": 1.205,
+      "end": 2.11,
+      "ch": "ch0",
+      "highlight": true
+    },
+    {
+      "word": "mavsumining",
+      "start": 2.11,
+      "end": 2.576,
+      "ch": "ch0",
+      "highlight": false
+    },
+    {
+      "word": "eng",
+      "start": 2.576,
+      "end": 2.762,
+      "ch": "ch0",
+      "highlight": false
+    },
+    {
+      "word": "mazali",
+      "start": 2.762,
+      "end": 3.182,
+      "ch": "ch0",
+      "highlight": true
+    },
+    {
+      "word": "choyi.",
+      "start": 3.182,
+      "end": 3.905,
+      "ch": "ch0",
+      "highlight": true
+    },
+    {
+      "word": "Avval",
+      "start": 4.53,
+      "end": 4.739,
+      "ch": "ch1",
+      "highlight": false
+    },
+    {
+      "word": "shisha",
+      "start": 4.739,
+      "end": 5.112,
+      "ch": "ch1",
+      "highlight": false
+    },
+    {
+      "word": "choynakni",
+      "start": 5.112,
+      "end": 5.533,
+      "ch": "ch1",
+      "highlight": false
+    },
+    {
+      "word": "bug'",
+      "start": 5.533,
+      "end": 5.783,
+      "ch": "ch1",
+      "highlight": true
+    },
+    {
+      "word": "bilan",
+      "start": 5.783,
+      "end": 6.091,
+      "ch": "ch1",
+      "highlight": false
+    },
+    {
+      "word": "isitamiz.",
+      "start": 6.091,
+      "end": 6.975,
+      "ch": "ch1",
+      "highlight": true
+    },
+    {
+      "word": "50",
+      "start": 7.79,
+      "end": 7.973,
+      "ch": "ch2",
+      "highlight": true
+    },
+    {
+      "word": "gramm",
+      "start": 7.973,
+      "end": 8.192,
+      "ch": "ch2",
+      "highlight": false
+    },
+    {
+      "word": "apelsin",
+      "start": 8.192,
+      "end": 8.818,
+      "ch": "ch2",
+      "highlight": true
+    },
+    {
+      "word": "to'rt",
+      "start": 8.818,
+      "end": 9.471,
+      "ch": "ch2",
+      "highlight": true
+    },
+    {
+      "word": "bo'lak.",
+      "start": 9.471,
+      "end": 9.875,
+      "ch": "ch2",
+      "highlight": false
+    },
+    {
+      "word": "3",
+      "start": 10.64,
+      "end": 10.765,
+      "ch": "ch3",
+      "highlight": true
+    },
+    {
+      "word": "gramm",
+      "start": 10.765,
+      "end": 11.067,
+      "ch": "ch3",
+      "highlight": false
+    },
+    {
+      "word": "yalpiz,",
+      "start": 11.067,
+      "end": 11.493,
+      "ch": "ch3",
+      "highlight": true
+    },
+    {
+      "word": "yengil",
+      "start": 11.493,
+      "end": 12.312,
+      "ch": "ch3",
+      "highlight": false
+    },
+    {
+      "word": "ezamiz.",
+      "start": 12.312,
+      "end": 13.13,
+      "ch": "ch3",
+      "highlight": true
+    },
+    {
+      "word": "30",
+      "start": 13.86,
+      "end": 14.228,
+      "ch": "ch4a",
+      "highlight": true
+    },
+    {
+      "word": "millilitr",
+      "start": 14.228,
+      "end": 14.965,
+      "ch": "ch4a",
+      "highlight": false
+    },
+    {
+      "word": "limon,",
+      "start": 14.965,
+      "end": 15.615,
+      "ch": "ch4a",
+      "highlight": true
+    },
+    {
+      "word": "30",
+      "start": 16.345,
+      "end": 16.754,
+      "ch": "ch4b",
+      "highlight": true
+    },
+    {
+      "word": "shakar",
+      "start": 16.754,
+      "end": 17.26,
+      "ch": "ch4b",
+      "highlight": true
+    },
+    {
+      "word": "siropi,",
+      "start": 17.26,
+      "end": 17.725,
+      "ch": "ch4b",
+      "highlight": false
+    },
+    {
+      "word": "45",
+      "start": 18.47,
+      "end": 18.824,
+      "ch": "ch4c",
+      "highlight": true
+    },
+    {
+      "word": "apelsin",
+      "start": 18.824,
+      "end": 19.34,
+      "ch": "ch4c",
+      "highlight": true
+    },
+    {
+      "word": "siropi,",
+      "start": 19.34,
+      "end": 19.97,
+      "ch": "ch4c",
+      "highlight": false
+    },
+    {
+      "word": "30",
+      "start": 20.67,
+      "end": 20.953,
+      "ch": "ch4d",
+      "highlight": true
+    },
+    {
+      "word": "qulupnay",
+      "start": 20.953,
+      "end": 21.359,
+      "ch": "ch4d",
+      "highlight": true
+    },
+    {
+      "word": "pyuresi.",
+      "start": 21.359,
+      "end": 22.11,
+      "ch": "ch4d",
+      "highlight": false
+    },
+    {
+      "word": "Qoshiq",
+      "start": 22.935,
+      "end": 23.104,
+      "ch": "ch5",
+      "highlight": true
+    },
+    {
+      "word": "bilan",
+      "start": 23.104,
+      "end": 23.336,
+      "ch": "ch5",
+      "highlight": false
+    },
+    {
+      "word": "yaxshilab",
+      "start": 23.336,
+      "end": 23.839,
+      "ch": "ch5",
+      "highlight": false
+    },
+    {
+      "word": "aralashtiramiz.",
+      "start": 23.839,
+      "end": 24.885,
+      "ch": "ch5",
+      "highlight": true
+    },
+    {
+      "word": "5",
+      "start": 25.74,
+      "end": 25.884,
+      "ch": "ch6",
+      "highlight": true
+    },
+    {
+      "word": "gramm",
+      "start": 25.884,
+      "end": 26.16,
+      "ch": "ch6",
+      "highlight": false
+    },
+    {
+      "word": "Earl",
+      "start": 26.16,
+      "end": 26.52,
+      "ch": "ch6",
+      "highlight": true
+    },
+    {
+      "word": "Grey",
+      "start": 26.52,
+      "end": 26.664,
+      "ch": "ch6",
+      "highlight": true
+    },
+    {
+      "word": "choyi.",
+      "start": 26.664,
+      "end": 27.42,
+      "ch": "ch6",
+      "highlight": false
+    },
+    {
+      "word": "Qaynoq",
+      "start": 28.22,
+      "end": 28.39,
+      "ch": "ch7",
+      "highlight": true
+    },
+    {
+      "word": "suv",
+      "start": 28.39,
+      "end": 28.608,
+      "ch": "ch7",
+      "highlight": true
+    },
+    {
+      "word": "quyamiz.",
+      "start": 28.608,
+      "end": 29.24,
+      "ch": "ch7",
+      "highlight": false
+    },
+    {
+      "word": "Bug'",
+      "start": 30.04,
+      "end": 30.152,
+      "ch": "ch8",
+      "highlight": true
+    },
+    {
+      "word": "bilan",
+      "start": 30.152,
+      "end": 30.35,
+      "ch": "ch8",
+      "highlight": false
+    },
+    {
+      "word": "aralashtirib,",
+      "start": 30.35,
+      "end": 30.865,
+      "ch": "ch8",
+      "highlight": false
+    },
+    {
+      "word": "ta'mini",
+      "start": 30.865,
+      "end": 31.506,
+      "ch": "ch8",
+      "highlight": true
+    },
+    {
+      "word": "ochamiz.",
+      "start": 31.506,
+      "end": 32.11,
+      "ch": "ch8",
+      "highlight": true
+    },
+    {
+      "word": "Shamli",
+      "start": 32.875,
+      "end": 32.98,
+      "ch": "ch9a",
+      "highlight": true
+    },
+    {
+      "word": "taglikda",
+      "start": 32.98,
+      "end": 33.254,
+      "ch": "ch9a",
+      "highlight": true
+    },
+    {
+      "word": "tortiladi.",
+      "start": 33.254,
+      "end": 34.225,
+      "ch": "ch9a",
+      "highlight": false
+    },
+    {
+      "word": "Kamolon",
+      "start": 35.22,
+      "end": 35.428,
+      "ch": "ch9b",
+      "highlight": true
+    },
+    {
+      "word": "osh",
+      "start": 35.428,
+      "end": 35.567,
+      "ch": "ch9b",
+      "highlight": true
+    },
+    {
+      "word": "osh",
+      "start": 35.567,
+      "end": 35.906,
+      "ch": "ch9b",
+      "highlight": true
+    },
+    {
+      "word": "birlashtiradi.",
+      "start": 35.906,
+      "end": 37.59,
+      "ch": "ch9b",
+      "highlight": true
+    }
+  ]
+}

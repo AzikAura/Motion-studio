@@ -1,0 +1,405 @@
+:root {
+  --ink: #1d1510;
+  --ink-muted: rgba(29, 21, 16, 0.62);
+  --ink-line: rgba(29, 21, 16, 0.22);
+  --bg-top: #f4ede1;
+  --bg-bot: #e7dbc8;
+  --accent-gold: #c9973b;
+  --pill-bg: rgba(255, 255, 255, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #14100d;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  overflow-x: hidden;
+}
+
+/* Interactive scroll spacer (active only when NOT in ?capture=1 mode) */
+#scroll-spacer {
+  width: 100%;
+  height: 1000vh;
+}
+
+body.capture-mode {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+}
+
+body.capture-mode #scroll-spacer {
+  display: none;
+}
+
+/* Fixed 9:16 presentation stage */
+#stage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 1080px;
+  height: 1920px;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+  overflow: hidden;
+  background: var(--bg-top);
+  color: var(--ink);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55);
+}
+
+body.capture-mode #stage {
+  top: 0;
+  left: 0;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Layer 1: Smooth interpolated radial studio background */
+#bg-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at 50% 44%, var(--bg-top) 0%, var(--bg-top) 40%, var(--bg-bot) 100%);
+}
+
+/* Slight studio vignette glow */
+#bg-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 42% at 50% 34%, rgba(255, 248, 232, 0.14) 0%, transparent 72%),
+    radial-gradient(ellipse 100% 75% at 50% 55%, transparent 56%, rgba(0, 0, 0, 0.16) 100%);
+  pointer-events: none;
+}
+
+/* Layer 2: Giant thick serif typography BEHIND the transparent glass teapot */
+#giant-type-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#bg-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+}
+
+#bg-orbit-svg ellipse {
+  fill: none;
+  stroke: var(--ink-line);
+  stroke-width: 1.5;
+}
+
+#bg-orbit-svg .orbit-ring-2 {
+  stroke-dasharray: 8 10;
+  opacity: 0.65;
+}
+
+#bg-orbit-svg .orbit-dot {
+  fill: var(--accent-gold);
+  opacity: 0.78;
+}
+
+.giant-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 17.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  will-change: transform, opacity;
+  padding: 0 24px;
+}
+
+.giant-word {
+  font-family: "Playfair Display", "Liberation Serif", Georgia, serif;
+  font-weight: 900;
+  font-size: 178px;
+  line-height: 0.88;
+  letter-spacing: -0.028em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.94;
+}
+
+.giant-word.word-sm {
+  font-size: 162px;
+  letter-spacing: -0.02em;
+}
+
+.giant-word.word-wide {
+  font-size: 146px;
+  letter-spacing: -0.025em;
+}
+
+.giant-measure {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: "Playfair Display", "Liberation Serif", Georgia, serif;
+  font-weight: 900;
+  font-size: 365px;
+  line-height: 0.84;
+  letter-spacing: -0.04em;
+  opacity: 0.95;
+}
+
+.giant-measure .unit {
+  font-family: "Cormorant Garamond", "Liberation Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 195px;
+  letter-spacing: -0.01em;
+  margin-left: 10px;
+  opacity: 0.88;
+}
+
+/* Layer 3: Transparent Three.js WebGL2 canvas */
+#webgl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  z-index: 3;
+  display: block;
+  pointer-events: none;
+}
+
+/* Finale Logo Lockup (Ch 9b) — direct child of #stage so multiply knocks out pure white */
+#finale-lockup {
+  position: absolute;
+  top: 152px;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transform: translateY(28px) scale(0.96);
+}
+
+#brand-logo {
+  width: 315px;
+  height: 315px;
+  object-fit: contain;
+  display: block;
+}
+
+.logo-rule {
+  width: 150px;
+  height: 2px;
+  background: #a97b28;
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+.logo-slogan {
+  font-family: "DM Sans", sans-serif;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #1d1510;
+}
+
+/* Layer 4: Foreground editorial UI */
+#ui-foreground {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  color: var(--ink);
+}
+
+/* Top thin menu bar */
+#topbar {
+  position: absolute;
+  top: 56px;
+  left: 54px;
+  right: 54px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.brand-mark {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.nav-item {
+  opacity: 0.42;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid transparent;
+}
+
+.nav-item.active {
+  opacity: 1;
+  font-weight: 700;
+  border-bottom-color: currentColor;
+}
+
+.nav-sep {
+  opacity: 0.28;
+}
+
+.top-pill {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1.25px solid var(--ink-line);
+  background: var(--pill-bg);
+  white-space: nowrap;
+}
+
+/* Bottom-left editorial block */
+#hero-meta {
+  position: absolute;
+  left: 56px;
+  bottom: 215px;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.meta-eyebrow {
+  font-family: "DM Sans", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.meta-title {
+  font-family: "Cormorant Garamond", "Liberation Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 74px;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+}
+
+.meta-pill {
+  margin-top: 10px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1.25px solid var(--ink-line);
+  background: var(--pill-bg);
+}
+
+/* Word-synced Uzbek subtitle line */
+#caption-bar {
+  position: absolute;
+  left: 52px;
+  right: 52px;
+  bottom: 108px;
+  text-align: center;
+  font-family: "DM Sans", sans-serif;
+  font-size: 31px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  min-height: 44px;
+}
+
+#caption-bar .w {
+  display: inline-block;
+  margin: 0 5px;
+  opacity: 0.44;
+  transform: translateY(0px);
+}
+
+#caption-bar .w.spoken {
+  opacity: 0.86;
+}
+
+#caption-bar .w.active {
+  opacity: 1;
+  font-weight: 700;
+  transform: translateY(-2px);
+  border-bottom: 2px solid #d49d3e;
+}
+
+/* Bottom center scroll hint */
+#scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hint-text {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 23px;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+}
+
+.hint-track {
+  width: 190px;
+  height: 2px;
+  background: var(--ink-line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hint-fill {
+  height: 100%;
+  width: 0%;
+  background: currentColor;
+  border-radius: 999px;
+}

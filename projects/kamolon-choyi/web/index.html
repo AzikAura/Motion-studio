@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kamolon Choyi — 3D Scroll Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="scroll-spacer" aria-hidden="true"></div>
+
+  <main id="stage">
+    <!-- Layer 1: Smoothly transitioning studio backdrop -->
+    <div id="bg-stage"></div>
+
+    <!-- Layer 2: Giant thick serif typography + fine orbital line BEHIND 3D glass teapot -->
+    <div id="giant-type-layer" aria-hidden="true">
+      <svg id="bg-orbit-svg" viewBox="0 0 1080 1920" preserveAspectRatio="none">
+        <ellipse class="orbit-ring-1" cx="540" cy="790" rx="455" ry="195" transform="rotate(-14 540 790)" />
+        <ellipse class="orbit-ring-2" cx="540" cy="810" rx="520" ry="290" transform="rotate(11 540 810)" />
+        <circle class="orbit-dot" cx="980" cy="690" r="5" />
+        <circle class="orbit-dot" cx="115" cy="935" r="4" />
+      </svg>
+      <div id="giant-a" class="giant-slot"></div>
+      <div id="giant-b" class="giant-slot"></div>
+    </div>
+
+    <!-- Layer 3: Transparent Three.js WebGL2 canvas (teapot, floor, props, particles) -->
+    <canvas id="webgl-canvas" width="1080" height="1920"></canvas>
+
+    <!-- Finale Lockup directly under #stage so mix-blend-mode: multiply blends unaltered logo.jpg cleanly -->
+    <section id="finale-lockup" aria-hidden="true">
+      <img id="brand-logo" src="../logo.jpg" alt="KAMOLON OSH" />
+      <div class="logo-rule"></div>
+      <div class="logo-slogan">OSH BIRLASHTIRADI</div>
+    </section>
+
+    <!-- Layer 4: Foreground editorial UI, captions, scroll hint -->
+    <div id="ui-foreground">
+      <header id="topbar">
+        <div class="brand-mark">KAMOLON OSH</div>
+        <nav class="nav-links" aria-label="Bo'limlar">
+          <span class="nav-item" data-nav="CHOY">CHOY</span>
+          <span class="nav-sep">·</span>
+          <span class="nav-item" data-nav="RETSEPT">RETSEPT</span>
+          <span class="nav-sep">·</span>
+          <span class="nav-item" data-nav="TORTISH">TORTISH</span>
+        </nav>
+        <div class="top-pill" id="top-pill">01 / 10</div>
+      </header>
+
+      <section id="hero-meta">
+        <div class="meta-eyebrow" id="meta-eyebrow">QISH MAVSUMI</div>
+        <h2 class="meta-title" id="meta-title">Kamolon Choyi</h2>
+        <div class="meta-pill" id="meta-pill">01 / 10</div>
+      </section>
+
+      <div id="caption-bar" aria-live="off"></div>
+
+      <footer id="scroll-hint">
+        <span class="hint-text">Scroll to explore</span>
+        <div class="hint-track"><div class="hint-fill" id="hint-fill"></div></div>
+      </footer>
+    </div>
+  </main>
+
+  <script type="module" src="./scene.js"></script>
+</body>
+</html>
