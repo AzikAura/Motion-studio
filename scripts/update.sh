@@ -23,7 +23,7 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
   if git fetch -q origin main 2>/dev/null; then
     if git merge -q --ff-only origin/main 2>/dev/null; then
       note="repo guncellendi (fast-forward)"
-    elif git checkout -q origin/main -- AGENTS.md .agents/skills/motion-director scripts 2>/dev/null; then
+    elif git checkout -q origin/main -- AGENTS.md .agents/skills/motion-director .agents/skills/voice-sync .agents/skills/gemini-tts scripts 2>/dev/null; then
       note="kurallar/scriptler origin/main surumuyle guncellendi"
     else
       note="UYARI: git guncellemesi yapilamadi, mevcut dosyalarla devam"

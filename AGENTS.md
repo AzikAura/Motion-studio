@@ -48,7 +48,10 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
 - Stil: bol animasyon, güçlü motion, bol ses efekti; statik/slayt sahne
   yasak. Kinetik tipografi, kelime vurgusu, whip-pan, RGB split, sayaç,
   3D kart dönüşleri.
-- Seslendirme: hızlandırma, kelime kelime senkronla (`voice-sync`).
+- Seslendirme: Aura kayıt verdiyse hızlandırma, kelime kelime senkronla
+  (`voice-sync`). Kayıt vermediyse seslendirmeyi kendin üret
+  (`gemini-tts`, ücretsiz kota; anahtar ortamda yoksa Aura'ya tek adım
+  olarak AI Studio anahtarını söyle, sohbette anahtar isteme).
   Müzik altta kısık; geçişlerde whoosh/pop, sayılarda ding, finalde riser.
 - Türkçe/Özbekçe karakterleri birebir koru; logo/marka yazısı uydurma.
 - KAMOLON OSH: "5 xil osh — bir laganda", "OSH BIRLASHTIRADI".

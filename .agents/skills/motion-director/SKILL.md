@@ -26,7 +26,8 @@ işe uyan en fazla 2-3 skilli seç, sadece onların SKILL.md'sini aç.
 | lower-thirds | İsim/başlık alt bantları |
 | vertical-shorts | Dikey shorts format kuralları |
 | captions-subtitles | Altyazı üretimi/stili |
-| voice-sync | Referans seslendirmeye kelime kelime senkron |
+| voice-sync | Referans seslendirmeye kelime kelime senkron (Aura kayıt verdiyse) |
+| gemini-tts | Aura kayıt VERMEDİYSE seslendirmeyi kendisi üretir (Gemini TTS, ücretsiz kota) |
 | audio-mixing | Ses miksajı, ducking, LUFS |
 | tonejs-programmatic-audio | Kodla müzik/SFX sentezi |
 | ffmpeg-essentials | ffmpeg komutları/encode |
