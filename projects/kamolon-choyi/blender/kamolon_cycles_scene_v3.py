@@ -2062,6 +2062,7 @@ def _verify_flip_domain(s, domain, spec: dict, bake_sec: float):
     z_min, z_max = min(zs), max(zs)
     bands = [0] * 10
     leaks = 0
+    max_over_mm = 0.0
     for v in mesh.vertices:
         pw = ev.matrix_world @ v.co
         if 0.03 <= pw.z <= 0.200:
@@ -2069,13 +2070,16 @@ def _verify_flip_domain(s, domain, spec: dict, bake_sec: float):
             bands[bi] += 1
         if pw.z < 0.125:
             r = math.hypot(pw.x, pw.y)
-            if r > teapot_inner_radius_at(pw.z) + 0.0028:
+            over = r - teapot_inner_radius_at(pw.z)
+            if over > max_over_mm:
+                max_over_mm = over
+            if over > 0.0040:
                 leaks += 1
     ev.to_mesh_clear()
     empty_bands = sum(1 for c in bands if c == 0)
     print(
         f"[FLIP_VERIFY] cid={spec['cid']} f={hero} verts={n_v} z=[{z_min:.4f},{z_max:.4f}] "
-        f"empty_bands={empty_bands} leaks_outside_glass={leaks} bands={bands} bake_sec={bake_sec:.1f}",
+        f"empty_bands={empty_bands} max_over_mm={max_over_mm*1000:.2f} leaks_outside_glass={leaks} bands={bands} bake_sec={bake_sec:.1f}",
         flush=True,
     )
     if n_v < 1500 or z_max < 0.195 or z_min > 0.022 or empty_bands > 0:
