@@ -31,6 +31,10 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
   - Marka yazılmamışsa hiçbir marka varsayımı yapılmaz: haqiqat,
     azik_aura, Kamolon veya müşteri kimliği, logosu, sloganı, kitle
     verisi içeriğe taşınmaz. Kamolon/müşteri işi kendi brief'iyle yürür.
+- Aura "figma blender stili" derse `.agents/skills/figma-blender-style/`
+  dilini uygula (Figma layout + Blender tek hero + motion ritmi;
+  ilham, kopya yok) ve figma + blender skill'lerini kendin seç.
+  Photoreal ürün işinde bu stil poster yasağını ezmez.
 - Belirsizlik markayı değiştirecekse (ör. hangi hesaba yayınlanacak)
   üretimden önce tek soru sorulur; skill seçimi için soru sorulmaz.
 

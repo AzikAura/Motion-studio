@@ -92,6 +92,7 @@ fotogerçekçi mod + blender-photoreal-product. Modu brief belirler.
 | pro-3d-animator | 3B storyboard/kamera/ses yonetmenligi |
 | make-the-film | Senaryo->film akisi, goruntu-ses senkron kurgu |
 | studio-script | 30-60sn reel senaryosu |
+| figma-blender-style | Aura "figma blender stili" derse veya premium vitrin/soyut 3D hero isi: Figma layout + Blender hero + motion dili (ilham, kopya yok) |
 | haqiqat-content-system | SADECE promptta @haqiqat.loyihasi / @azik_aura / AI Barista acikca gecerse: konu/hook/senaryo/CTA kurallari. Diger hicbir video isinde acma |
 | ffmpeg-skill | Kurgu/renk tek komut (kes, birlestir, LUT, LUFS) |
 | colab-operator | Agir/fotogercekci render (Blender Cycles) Google Colab GPU'da; resmi plugin ile ajan notebooku kendisi baslatir/izler/indirir, bitince colab stop. Drive mount yok (AGENTS.md) |
