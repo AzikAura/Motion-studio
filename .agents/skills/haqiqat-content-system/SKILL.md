@@ -27,8 +27,9 @@ bazen etiket/collab. Her görevde önce `references/account-profile.md` oku
 5. **Ücretsiz + ticari:** Sadece MIT/Apache/BSD skill/araç. Ücretli API,
    kredi, Pro plan, scraping servisi gerektiren adım reddedilir veya
    ücretsiz yolla değiştirilir.
-6. **Token disiplini:** Görev başına en fazla 2-3 skill aç. Bu SKILL.md +
-   ilgili tek reference + gerekirse tek vendor skill yeter.
+6. **Token disiplini:** Skill sayısında sert sınır yok (Aura kararı
+   2026-12-31); aşamalı aç. Bu SKILL.md + ilgili reference ile başla,
+   vendor skill sadece o aşamada gerekirse.
 7. **Dil:** İzleyiciye dönük her şey Özbekçe (hook, senaryo, caption, kapak).
    Aura ile sohbet Türkçe. Rusça altyazı opsiyonu (%18,1 Rusça kitle)
    sadece Aura isterse.

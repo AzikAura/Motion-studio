@@ -45,10 +45,8 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
 
 ## Token bütçesi (zorunlu, kaliteyi düşürmeden)
 
-- Önce `motion-director` skillindeki yönlendirme tablosuna bak; gereken
-  kadar skill aç ama aşamalı aç: o adımda lazım olanı oku, bitince
-  sonrakine geç. Sayı sınırı yok; gereksiz skill açmak token israfı.
-- Bütün skilleri tarama/listeleme, başlangıçta hepsini okuma yasak.
+- Skill seçimi/aşamalı açma kuralı yukarıda (Skill yönlendirme);
+  bütün skilleri tarama/listeleme, başlangıçta hepsini okuma yasak.
 - Dosyanın tamamını basma; `grep`/`head`/`sed -n` ile gereken kısmı al.
 - Komut çıktısı disiplini: çıktıyı `| tail -20` / `| head` ile kıs,
   `-q` bayrakları kullan, uzun logları bağlama sokma (dosyaya yaz).
@@ -84,10 +82,10 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
   `templates/handover.md`). Yeni sohbet önce handover'ı okur;
   her iş bitiminde handover güncellenir, sonra commit'lenir.
   Sohbette anlatılan ama handover'a yazılmayan durum kaybolur.
-- **Önce plan:** üretime başlamadan `templates/plan.md`
-  (PRD-lite: hedef, sahneler/görevler, kabul kriteri, sıra)
-  doldurulur, özet Aura'ya gösterilir, onay beklenir.
-  Plansız üretim ve deneme-yanılma döngüsü kota yakar.
+- **Önce plan, tek onay:** kurgucu öneri kartı plan onayıdır;
+  `templates/plan.md` (PRD-lite) onaylanan varyantın eki olarak
+  doldurulur, ikinci onay istenmez. Kart atlanan küçük işte plan
+  özeti gösterilir, onay beklenir. Plansız üretim kota yakar.
 - **Bağımsız işler paralel:** birbirine bağlı olmayan görevler
   (ör. görsel üretimi + sahne kodu) ayrı sohbet/agentlara bölünür;
   bağımlı işler sırayla, tek sohbette şişirilmeden.
@@ -119,11 +117,7 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
   Müzik altta kısık; geçişlerde whoosh/pop, sayılarda ding, finalde riser.
 - Türkçe/Özbekçe karakterleri birebir koru; logo/marka yazısı uydurma.
 - KAMOLON OSH: "5 xil osh — bir laganda", "OSH BIRLASHTIRADI".
-- Sadece promptta açıkça @haqiqat.loyihasi, @azik_aura veya AI Barista
-  serisi geçiyorsa `.agents/skills/haqiqat-content-system/SKILL.md` +
-  ilgili reference'ı oku (haqiqat=bilim/koinot, azik_aura=AI Barista,
-  Kamolon sadece bazen etiket/collab). Kamolon, müşteri veya başka
-  hiçbir video işinde bu skill'i açma; genel reel/hook isteği tetiklemez.
+- Marka skill'i kuralı yukarıda (Skill yönlendirme); burada tekrarlanmaz.
 - Eksik görsel/karakteri önce yerleşik görsel alt ajanıyla (Nano Banana)
   kendin üret, `assets/` altına koy; logo yine Aura'dan gelir.
 - Ağır/fotogerçekçi render (Blender Cycles): yerelde CPU ile
@@ -175,13 +169,13 @@ Bootstrap, Google'ın resmi `google-colab-cli` pluginini otomatik kurar
    Aura'ya bildirir, onayı Aura bir kez verir. Token asla repo'ya,
    sohbete veya loga yazılmaz. Onay yoksa/CLI çalışmazsa yedek yol:
    Aura notebook'u açar, T4 seçer, Run all yapar.
-3. Notebook'ta Drive mount YOK (bağlanma aşamasında takılıyor):
+4. Notebook'ta Drive mount YOK (bağlanma aşamasında takılıyor):
    çıktı Colab yerel diskine (`/content/...`) kare kare checkpoint
    ile yazılır, koparsa biten kareler atlanıp resume edilir.
-4. Sonda indirme: kareler tar/zip + contact sheet + özet dosyaları
+5. Sonda indirme: kareler tar/zip + contact sheet + özet dosyaları
    ajan tarafından `colab download` ile alınır (yedek yolda
    `files.download` hücresi de kalır).
-5. Uzun renderdan önce test karesi/Gate onayı Aura'dan alınır;
+6. Uzun renderdan önce test karesi/Gate onayı Aura'dan alınır;
    onay olmadan tam render başlatılmaz.
 
 ## Çalışma sırası

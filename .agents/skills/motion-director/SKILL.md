@@ -32,6 +32,7 @@ fotogerçekçi mod + blender-photoreal-product. Modu brief belirler.
 
 | Skill | Kullan |
 |---|---|
+| reels-factory | Ham konuşma/seslendirme+metin/ürün briefi -> reels hattı (transkript/hook/kurgu/kinetik altyazı/ses/kapak/QA/master). 3B renderde factory değil fotogerçekçi mod |
 | kurgucu | Planlama/öneri katmanı: yeni brief'te önce öneri kartı (varyant+harmoni+maliyet), onay sonrası bu tabloyla üretim. Kucuk duzeltmede atlanir |
 | bang-motion | Ana üretim: kinetik tipografi, seslendirme senkronu, tek HTML |
 | motion-art-direction | Sahne/stil yönü, görsel dil kararı |
@@ -99,7 +100,7 @@ fotogerçekçi mod + blender-photoreal-product. Modu brief belirler.
 | ffmpeg-skill | Kurgu/renk tek komut (kes, birlestir, LUT, LUFS) |
 | colab-operator | Agir/fotogercekci render (Blender Cycles) Google Colab GPU'da; resmi plugin ile ajan notebooku kendisi baslatir/izler/indirir, bitince colab stop. Drive mount yok (AGENTS.md) |
 | scroll-3d-video | 3B web sahnesi -> deterministik timeline -> kare yakalama -> 9:16 video |
-| threejs-fundamentals/materials/lighting/animation | Three.js sahne/materyal/isik/animasyon (scroll-3d-video ile) |
+| threejs-fundamentals, threejs-geometry, threejs-materials, threejs-lighting, threejs-textures, threejs-animation, threejs-postprocessing, threejs-shaders | Three.js sahne/geometri/materyal/isik/doku/animasyon/post/shader; sadece gereken alt skill acilir (scroll-3d-video ile) |
 | caveman | Rapor/storyboard kısaltma (sadece LITE mod) |
 | planning-with-files | Uzun işte plan/ilerlemeyi dosyada tutma |
 
@@ -127,36 +128,14 @@ uzun çıktılı komutları onunla çalıştır (AGENTS.md token bütçesi).
 6. İş bitiminde `handover.md` güncelle (şablon: `templates/handover.md`)
    ve commit'le; yeni görev yeni sohbette başlar.
 
-## 3B icecek videosu notu (mevsim caylari serisi)
+## Mod notlari (tek kaynak AGENTS.md)
 
-IKI MOD VAR, karistirma:
-- FOTOGERCEKCI mod (Aura fotogercekci derse / poster renderi reddederse):
-  blender-photoreal-product skilli yonetir. Dev tipografi, olcu yazisi,
-  duz renk fon YASAK. Gercek kafe seti, urun kadrajin %75-85'i, PBR,
-  softbox rig, hero kare onayi olmadan Gate/tam render yok.
-- STILIZE mod (sadece Aura acikca bu dili isterse): kaydirma hissi veren
-  sinematik 3B sahne gecisleri, dev tipografi + tek odak nesne, adim adim
-  olcu yazisi (orn. 50g, 30ml), zengin renkler; stil dili ilham, baska
-  markanin adi/sahnesi kopyalanmaz.
-Ucretsiz arac sarti: Blender/Cycles + Three.js; Redshift/ucretli yok.
-unrender'daki Codex oturumu adimini atla; ayni asamalar bu ajan icinde
-sirayla uygulanir. Blender yoksa ucretsiz resmi tarball ile kur.
-
-
-## 3B web sahnesi -> video (Aura, 2026-12-30)
-Referans-reel stili (scroll-driven sinematik 3B, dev tipografi, tek odak
-nesne, buyuk olcu yazisi) istenirse Blender/Cycles yerine Three.js/WebGL
-sahnesi kur: `scroll-3d-video` + `threejs-*` skilleri (fundamentals/
-materials/lighting/animation/postprocessing). Scroll yerine deterministik
-timeline (p 0..1, seslendirme cumlelerine bagli), headless Chromium ile
-kare kare yakala, ffmpeg ile 1080x1920 30fps master. Cam transmission
-headless'ta opak cikar; seffaf materyal kullan, once tek kare test et.
-
-## GPU render: Colab (Kaggle devre disi, Aura 2026-12-31)
-Agir Cycles render tek yolu Google Colab'dir; resmi colab-operator
-plugini bootstrap ile otomatik kurulur, ajan notebooku kendisi
-baslatir/izler/indirir ve bitince colab stop yapar. Ilk OAuth
-onayini Aura bir kez verir; token repo/sohbete yazilmaz. Akis
-AGENTS.md "GPU render yolu" bolumunde. Kaggle kuyrugu terk edildi:
-kaggle-gpu-render skillini secme/okuma/calistirma, Kaggle'i
-alternatif olarak onerme. Aura acikca geri almadikca bu kural gecerli.
+- Fotogercekci mod ve Colab GPU yolu: AGENTS.md ilgili bolumler;
+  burada tekrarlanmaz. Kaggle devre disi, secme/onerme.
+- STILIZE 3B icecek dili (sadece Aura acikca isterse): sinematik 3B
+  sahne gecisleri, dev tipografi + tek odak nesne, adim adim olcu
+  yazisi, zengin renkler; ilham, baska markanin sahnesi kopyalanmaz.
+  Ucretsiz arac: Blender/Cycles + Three.js; ucretli render yok.
+- 3B web sahnesi istenirse: scroll-3d-video + gereken threejs-*
+  alt skilleri; deterministik timeline, headless kare yakalama,
+  once tek kare test (cam transmission headless'ta opak cikar).
