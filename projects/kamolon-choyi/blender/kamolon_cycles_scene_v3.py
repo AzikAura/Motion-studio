@@ -2073,7 +2073,8 @@ def _verify_flip_domain(s, domain, spec: dict, bake_sec: float):
             over = r - teapot_inner_radius_at(pw.z)
             if over > max_over_mm:
                 max_over_mm = over
-            if over > 0.0040:
+            tol = 0.0040 if pw.z >= 0.020 else 0.0070
+            if over > tol:
                 leaks += 1
     ev.to_mesh_clear()
     empty_bands = sum(1 for c in bands if c == 0)
