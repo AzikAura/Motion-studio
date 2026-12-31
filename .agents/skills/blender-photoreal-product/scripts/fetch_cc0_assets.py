@@ -120,10 +120,11 @@ def main():
         elif kind == "model":
             entry = files["blend"][args.res]["blend"]
             wanted.append((f"{slug}/{slug}_{args.res}.blend", entry))
-            for m in ("Diffuse", "Rough", "nor_gl"):
+            for m, stem in (("Diffuse", "diff"), ("Rough", "rough"),
+                            ("nor_gl", "nor_gl"), ("Metal", "metal")):
                 if m in files:
-                    e = files[m]["1k"]["jpg"]
-                    wanted.append((f"{slug}/{slug}_{m.lower()}_1k.jpg", e))
+                    e = files[m][args.res]["jpg"]
+                    wanted.append((f"{slug}/textures/{slug}_{stem}_{args.res}.jpg", e))
         for rel, entry in wanted:
             dest = os.path.join(args.dest, rel)
             status = download(entry["url"], dest, entry.get("size"))

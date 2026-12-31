@@ -426,30 +426,30 @@ def append_model(blend_path, object_names=None, loc=(0, 0, 0), scale=1.0,
 
 
 def relink_missing_textures(search_dirs):
-    """Find missing image textures by basename in library folders.
+    """Find missing image textures in library folders by stem.
 
-    Appended Poly Haven models reference texture paths from the author's
-    machine; without relink they render magenta. Returns relinked count.
+    Appended Poly Haven models reference textures/<slug>_diff_2k.jpg etc.
+    Match ignoring extension and diff/diffuse naming. Returns count.
     """
     import os
+    import re
+
+    def stem(name):
+        s = os.path.splitext(os.path.basename(name).lower())[0]
+        s = re.sub(r"_(1k|2k|4k|8k)$", "", s)
+        return s.replace("_diffuse", "_diff")
+
     index = {}
     for d in search_dirs:
         for root, _dirs, files in os.walk(d):
             for f in files:
-                index.setdefault(f.lower(), os.path.join(root, f))
+                index.setdefault(stem(f), os.path.join(root, f))
     fixed = 0
     for img in bpy.data.images:
         path = bpy.path.abspath(img.filepath) if img.filepath else ""
         if path and os.path.exists(path):
             continue
-        base = os.path.basename(img.filepath or img.name).lower()
-        # author names differ; match by map type + asset slug fragments
-        cand = index.get(base)
-        if cand is None:
-            for key, val in index.items():
-                if base.split('.')[0] in key or key.split('.')[0] in base:
-                    cand = val
-                    break
+        cand = index.get(stem(img.filepath or img.name))
         if cand:
             img.filepath = cand
             try:
