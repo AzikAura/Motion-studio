@@ -32,15 +32,15 @@ TEX_DIR = Path("/tmp/kamolon_textures")
 
 # Silencedetect-verified chapter boundaries (matching plan.md & continuous 37.85s voiceover)
 CHAPTER_DEFS = [
-    ("ch0",  1,   106, "#EDE4D5", "#F7F1E6", 0.72, 16.0, 20.0,  6.0, 0.215, 0.43),
+    ("ch0",  1,   106, "#E0D3BF", "#F2E9DB", 0.50, 15.0, 20.0,  6.0, 0.215, 0.43),
     ("ch1",  107, 185, "#3A101A", "#621D2D", 0.34, 24.0, 28.0, 12.0, 0.215, 0.43),
-    ("ch2",  186, 257, "#DDD0BC", "#EDE2D0", 0.68, 17.0, 21.0,  6.0, 0.215, 0.43),
+    ("ch2",  186, 257, "#C8B59B", "#E2D2BA", 0.38, 15.0, 20.0,  6.0, 0.215, 0.43),
     ("ch3",  258, 338, "#0F291E", "#1D4937", 0.34, 26.0, 30.0, 12.0, 0.215, 0.43),
     ("ch4a", 339, 399, "#8A581B", "#C68530", 0.40, 24.0, 29.0, 15.0, 0.215, 0.43),
     ("ch4b", 400, 453, "#784918", "#AD6E28", 0.38, 24.0, 29.0, 15.0, 0.215, 0.43),
     ("ch4c", 454, 508, "#7E3812", "#BC5722", 0.38, 24.0, 30.0, 16.0, 0.215, 0.43),
     ("ch4d", 509, 562, "#4D121D", "#7E2232", 0.34, 25.0, 30.0, 18.0, 0.215, 0.43),
-    ("ch5",  563, 633, "#E2D4BE", "#F1E6D6", 0.68, 17.0, 22.0,  8.0, 0.215, 0.43),
+    ("ch5",  563, 633, "#D2C0A6", "#E8DAC5", 0.44, 15.0, 21.0,  8.0, 0.215, 0.43),
     ("ch6",  634, 696, "#132B21", "#234B3A", 0.34, 25.0, 30.0, 14.0, 0.215, 0.43),
     ("ch7",  697, 742, "#3C1018", "#681E2B", 0.34, 25.0, 31.0, 18.0, 0.215, 0.43),
     ("ch8",  743, 813, "#2E1409", "#5E2D15", 0.36, 26.0, 32.0, 16.0, 0.215, 0.43),
@@ -684,11 +684,11 @@ def mat_orange_flesh(name="Mat_OrangeFlesh"):
     bsdf = nt.nodes["Principled BSDF"]
     set_input(bsdf, "IOR", 1.36)
     set_input(bsdf, ("Coat Weight", "Clearcoat"), 0.0)
-    set_input(bsdf, ("Specular IOR Level", "Specular"), 0.14)
-    set_input(bsdf, ("Subsurface Weight", "Subsurface"), 0.30)
+    set_input(bsdf, ("Specular IOR Level", "Specular"), 0.07)
+    set_input(bsdf, ("Subsurface Weight", "Subsurface"), 0.34)
     set_input(bsdf, "Subsurface Scale", 0.006)
     set_input(bsdf, ("Transmission Weight", "Transmission"), 0.14)
-    set_input(bsdf, "Roughness", 0.42)
+    set_input(bsdf, "Roughness", 0.56)
     for key, fn, cs in (("Base Color", "orange_flesh_albedo.png", "sRGB"), ("Roughness", "orange_flesh_rough.png", "Non-Color")):
         p = TEX_DIR / fn
         if p.exists():
@@ -714,9 +714,9 @@ def mat_orange_peel(name="Mat_OrangePeel"):
     m.use_nodes = True
     nt = m.node_tree
     bsdf = nt.nodes["Principled BSDF"]
-    set_input(bsdf, "Roughness", 0.50)
+    set_input(bsdf, "Roughness", 0.62)
     set_input(bsdf, ("Coat Weight", "Clearcoat"), 0.0)
-    set_input(bsdf, ("Specular IOR Level", "Specular"), 0.14)
+    set_input(bsdf, ("Specular IOR Level", "Specular"), 0.08)
     set_input(bsdf, ("Subsurface Weight", "Subsurface"), 0.18)
     set_input(bsdf, "Subsurface Scale", 0.003)
     ap_p = TEX_DIR / "orange_peel_albedo.png"
@@ -743,11 +743,11 @@ def mat_mint_leaf(name="Mat_MintLeaf"):
     m.use_nodes = True
     nt = m.node_tree
     bsdf = nt.nodes["Principled BSDF"]
-    set_input(bsdf, "Roughness", 0.46)
+    set_input(bsdf, "Roughness", 0.48)
     set_input(bsdf, ("Coat Weight", "Clearcoat"), 0.0)
-    set_input(bsdf, ("Specular IOR Level", "Specular"), 0.18)
-    set_input(bsdf, ("Subsurface Weight", "Subsurface"), 0.26)
-    set_input(bsdf, "Subsurface Scale", 0.004)
+    set_input(bsdf, ("Specular IOR Level", "Specular"), 0.12)
+    set_input(bsdf, ("Subsurface Weight", "Subsurface"), 0.36)
+    set_input(bsdf, "Subsurface Scale", 0.005)
     ap_p = TEX_DIR / "mint_leaf_albedo.png"
     if ap_p.exists():
         t = nt.nodes.new("ShaderNodeTexImage")
@@ -882,8 +882,8 @@ def mat_volumetric_steam(name="Mat_VolumetricSteam", height=0.255):
     return m
 
 
-def mat_typo_plate(png_path: Path, emission_strength: float = 1.02):
-    m = bpy.data.materials.new(f"Mat_{png_path.stem}")
+def mat_typo_plate(png_path: Path, emission_strength: float = 1.02, is_front: bool = False):
+    m = bpy.data.materials.new(f"Mat_{png_path.stem}{'_FG' if is_front else ''}")
     m.use_nodes = True
     nt = m.node_tree
     nt.nodes.clear()
@@ -892,8 +892,6 @@ def mat_typo_plate(png_path: Path, emission_strength: float = 1.02):
     tex.image = load_image(png_path, "sRGB")
     tex.extension = "CLIP"
     lp = nt.nodes.new("ShaderNodeLightPath")
-    ray_or = nt.nodes.new("ShaderNodeMath")
-    ray_or.operation = "MAXIMUM"
     alpha_val = nt.nodes.new("ShaderNodeValue")
     alpha_val.name = "AlphaMul"
     alpha_val.outputs[0].default_value = 1.0
@@ -907,10 +905,16 @@ def mat_typo_plate(png_path: Path, emission_strength: float = 1.02):
     trans.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0)
     mix = nt.nodes.new("ShaderNodeMixShader")
 
-    nt.links.new(lp.outputs["Is Camera Ray"], ray_or.inputs[0])
-    nt.links.new(lp.outputs["Is Transmission Ray"], ray_or.inputs[1])
     nt.links.new(tex.outputs["Alpha"], fac_mul1.inputs[0])
-    nt.links.new(ray_or.outputs["Value"], fac_mul1.inputs[1])
+    if is_front:
+        # Foreground plates are strictly camera-ray only (zero shadow/reflection interference!)
+        nt.links.new(lp.outputs["Is Camera Ray"], fac_mul1.inputs[1])
+    else:
+        ray_or = nt.nodes.new("ShaderNodeMath")
+        ray_or.operation = "MAXIMUM"
+        nt.links.new(lp.outputs["Is Camera Ray"], ray_or.inputs[0])
+        nt.links.new(lp.outputs["Is Transmission Ray"], ray_or.inputs[1])
+        nt.links.new(ray_or.outputs["Value"], fac_mul1.inputs[1])
     nt.links.new(fac_mul1.outputs["Value"], fac_mul2.inputs[0])
     nt.links.new(alpha_val.outputs[0], fac_mul2.inputs[1])
     nt.links.new(tex.outputs["Color"], em.inputs["Color"])
@@ -930,11 +934,11 @@ def mat_matte_studio(name="Mat_MatteStudio", base_hex="#2E1409", glow_hex="#5E2D
     tc = nt.nodes.new("ShaderNodeTexCoord")
     dist = nt.nodes.new("ShaderNodeVectorMath")
     dist.operation = "DISTANCE"
-    dist.inputs[1].default_value = (0.0, 0.44, 0.19)
+    dist.inputs[1].default_value = (0.0, 0.0, 0.15)
     gmap = nt.nodes.new("ShaderNodeMapRange")
     gmap.interpolation_type = "SMOOTHSTEP"
-    gmap.inputs["From Min"].default_value = 0.06
-    gmap.inputs["From Max"].default_value = 0.72
+    gmap.inputs["From Min"].default_value = 0.10
+    gmap.inputs["From Max"].default_value = 1.05
     gmap.inputs["To Min"].default_value = 1.0
     gmap.inputs["To Max"].default_value = 0.0
 
@@ -1694,6 +1698,46 @@ def _area_light(name, loc, size, size_y, energy, hex_col, target=(0, 0, 0.095), 
     return link_obj(obj, col)
 
 
+SHOT_SPECS = {
+    # cid: (f0, f1, lens_mm, fstop, roll_deg, cam_start, cam_end, tgt_start, tgt_end)
+    "ch0":  (1,   106, 38.0, 16.0, 0.0, (-0.100, -0.450, 0.058), ( 0.050, -0.360, 0.068), ( 0.000,  0.000, 0.118), ( 0.000,  0.000, 0.122)),
+    "ch1":  (107, 185, 64.0, 16.0, 0.0, (-0.220, -0.330, 0.145), (-0.170, -0.290, 0.135), (-0.052,  0.000, 0.122), (-0.048,  0.000, 0.120)),
+    "ch2":  (186, 257, 46.0, 16.0, 0.0, ( 0.030, -0.135, 0.455), (-0.020, -0.115, 0.415), ( 0.000,  0.000, 0.055), ( 0.000,  0.000, 0.055)),
+    "ch3":  (258, 338, 82.0, 22.0, 0.0, (-0.095, -0.300, 0.102), (-0.045, -0.275, 0.095), (-0.014, -0.012, 0.054), (-0.012, -0.010, 0.054)),
+    "ch4a": (339, 399, 56.0, 16.0, 0.0, ( 0.220, -0.350, 0.225), ( 0.160, -0.330, 0.205), ( 0.048,  0.000, 0.135), ( 0.042,  0.000, 0.132)),
+    "ch4b": (400, 453, 44.0, 16.0, 0.0, (-0.180, -0.340, 0.068), (-0.120, -0.310, 0.074), ( 0.018,  0.000, 0.145), ( 0.016,  0.000, 0.142)),
+    "ch4c": (454, 508, 60.0, 16.0, 0.0, ( 0.280, -0.310, 0.168), (-0.100, -0.400, 0.155), (-0.015,  0.000, 0.115), (-0.010,  0.000, 0.118)),
+    "ch4d": (509, 562, 76.0, 22.0, 0.0, (-0.150, -0.290, 0.092), (-0.110, -0.265, 0.086), ( 0.016,  0.000, 0.066), ( 0.014,  0.000, 0.064)),
+    "ch5":  (563, 633, 48.0, 16.0, 0.0, ( 0.140, -0.210, 0.390), (-0.120, -0.220, 0.375), ( 0.000,  0.000, 0.072), ( 0.000,  0.000, 0.072)),
+    "ch6":  (634, 696, 50.0, 16.0, 0.0, (-0.340, -0.250, 0.185), (-0.280, -0.280, 0.175), ( 0.010,  0.000, 0.155), ( 0.008,  0.000, 0.152)),
+    "ch7":  (697, 742, 42.0, 16.0, 6.0, ( 0.240, -0.330, 0.098), ( 0.170, -0.290, 0.108), (-0.018,  0.000, 0.128), (-0.014,  0.000, 0.126)),
+    "ch8":  (743, 813, 54.0, 16.0, 0.0, ( 0.250, -0.390, 0.195), (-0.230, -0.365, 0.128), ( 0.005,  0.000, 0.126), ( 0.005,  0.000, 0.126)),
+    "ch9a": (814, 875, 45.0, 16.0, 0.0, (-0.160, -0.450, 0.095), (-0.080, -0.440, 0.108), ( 0.000,  0.000, 0.135), ( 0.000,  0.000, 0.138)),
+    "ch9b": (876, 1000, 50.0, 16.0, 0.0, ( 0.140, -0.530, 0.172), (-0.110, -0.600, 0.190), ( 0.000,  0.000, 0.138), ( 0.000,  0.000, 0.136)),
+}
+
+# Camera-space multi-plane typography layout: mode = "back" | "front" | "split"
+# Entries: (distance_m, width_fraction, off_x, off_y, enter_motion)
+TYPO_PLACEMENTS = {
+    "ch0":  {"mode": "back",  "back":  (0.62, 0.98, 0.00,  0.22, "scale_pop")},
+    "ch1":  {"mode": "front", "front": (0.21, 0.94, 0.00,  0.08, "slide_right")},
+    "ch2":  {"mode": "front", "front": (0.20, 0.96, 0.00,  0.20, "drop_down")},
+    "ch3":  {"mode": "split", "back":  (0.48, 0.88, 0.00,  0.32, "scale_pop"),
+                              "front": (0.165, 0.96, 0.00, -0.09, "slide_left")},
+    "ch4a": {"mode": "back",  "back":  (0.60, 0.98, 0.00,  0.24, "slide_right")},
+    "ch4b": {"mode": "front", "front": (0.20, 0.96, 0.00,  0.22, "rise_up")},
+    "ch4c": {"mode": "back",  "back":  (0.58, 0.98, 0.00,  0.23, "slide_left")},
+    "ch4d": {"mode": "front", "front": (0.175, 0.95, 0.00, -0.06, "drop_down")},
+    "ch5":  {"mode": "split", "back":  (0.44, 0.92, 0.00,  0.29, "rise_up"),
+                              "front": (0.195, 0.96, 0.00, -0.06, "slide_left")},
+    "ch6":  {"mode": "front", "front": (0.225, 0.96, 0.00,  0.24, "drop_down")},
+    "ch7":  {"mode": "back",  "back":  (0.58, 0.98, 0.00,  0.23, "slide_right")},
+    "ch8":  {"mode": "split", "back":  (0.64, 1.00, 0.00,  0.26, "parallax_r2l"),
+                              "front": (0.245, 0.96, 0.00, -0.19, "parallax_l2r")},
+    "ch9a": {"mode": "back",  "back":  (0.68, 1.00, 0.00,  0.24, "rise_up")},
+}
+
+
 def setup_stage():
     col = get_or_make_col("Stage")
     w = bpy.data.worlds.new("StudioWorld")
@@ -1701,34 +1745,31 @@ def setup_stage():
     w.use_nodes = True
     bg = w.node_tree.nodes["Background"]
 
-    bm = bmesh.new()
-    half_w = 1.8
-    profile = [(-0.90 + (i / 9.0) * 1.18, 0.0) for i in range(10)]
-    rad = 0.44
-    for i in range(1, 13):
-        ang = -math.pi * 0.5 + (math.pi * 0.5) * (i / 12.0)
-        profile.append((0.28 + rad * math.cos(ang), rad + rad * math.sin(ang)))
-    for i in range(1, 8):
-        profile.append((0.28 + rad, rad + i * 0.14))
-    rows = [(bm.verts.new((-half_w, y, z)), bm.verts.new((half_w, y, z))) for y, z in profile]
-    for r0, r1 in zip(rows[:-1], rows[1:]):
-        bm.faces.new((r0[0], r0[1], r1[1], r1[0]))
-    recalc_normals(bm)
-    cmesh = bpy.data.meshes.new("Cyclorama")
-    bm.to_mesh(cmesh)
-    bm.free()
-    cyc = bpy.data.objects.new("Cyclorama", cmesh)
+    # Seamless 360-degree revolved cyclorama dome (zero seams from top-down, low-angle, or wide orbit!)
+    profile_rz: list[tuple[float, float]] = [(0.0, 0.0), (0.20, 0.0), (0.42, 0.0), (0.55, 0.0)]
+    cove_r = 0.60
+    for i in range(1, 11):
+        ang = -math.pi * 0.5 + (math.pi * 0.5) * (i / 10.0)
+        profile_rz.append((0.55 + cove_r * math.cos(ang), cove_r + cove_r * math.sin(ang)))
+    for i in range(1, 7):
+        t = i / 6.0
+        profile_rz.append((1.15 + 0.07 * math.sin(t * math.pi * 0.5), 0.60 + t * 2.00))
+    for i in range(1, 9):
+        ang = (math.pi * 0.5) * (i / 8.0)
+        profile_rz.append((1.22 * math.cos(ang), 2.60 + 0.50 * math.sin(ang)))
+    cyc = screw_lathe("Cyclorama", profile_rz, steps=96, subsurf=1, col=col)
     cyc_mat = mat_matte_studio()
     cyc.data.materials.append(cyc_mat)
     shade_smooth(cyc)
-    link_obj(cyc, col)
 
-    # Polish #2: Narrow sleek vertical SoftKey_L strip softbox (no wide white patch on orange slice!)
-    key_l = _area_light("SoftKey_L", (-0.54, -0.38, 0.34), 0.20, 0.72, 26.0, "#FFF8EE", (0, 0, 0.095), "RECTANGLE", 96.0, col)
-    rim_r = _area_light("RimEdge_R", (0.48, 0.16, 0.24), 0.14, 0.76, 32.0, "#FFD794", (0, 0, 0.12), "RECTANGLE", 85.0, col)
-    rim_l = _area_light("RimEdge_L", (-0.46, 0.20, 0.22), 0.10, 0.62, 14.0, "#FFF1D8", (0, 0, 0.11), "RECTANGLE", 85.0, col)
-    top_b = _area_light("GoldBounce_Top", (0.0, -0.06, 0.66), 0.72, 0.60, 8.5, "#FFF6E8", (0, 0, 0.11), "ELLIPSE", 115.0, col)
-    back = _area_light("TeaBackGlow", (0.0, 0.26, 0.068), 0.22, 0.15, 16.0, "#FFAC42", (0, 0, 0.065), "ELLIPSE", 68.0, col)
+    # Studio softboxes positioned safely outside camera envelope & hidden from camera rays
+    key_l = _area_light("SoftKey_L", (-0.66, -0.34, 0.44), 0.22, 0.78, 28.0, "#FFF8EE", (0, 0, 0.10), "RECTANGLE", 96.0, col)
+    rim_r = _area_light("RimEdge_R", (0.62, 0.24, 0.32), 0.16, 0.80, 34.0, "#FFD794", (0, 0, 0.12), "RECTANGLE", 85.0, col)
+    rim_l = _area_light("RimEdge_L", (-0.60, 0.28, 0.30), 0.12, 0.68, 16.0, "#FFF1D8", (0, 0, 0.11), "RECTANGLE", 85.0, col)
+    top_b = _area_light("GoldBounce_Top", (0.0, -0.04, 0.82), 0.76, 0.64, 9.5, "#FFF6E8", (0, 0, 0.11), "ELLIPSE", 115.0, col)
+    back = _area_light("TeaBackGlow", (0.0, 0.30, 0.085), 0.24, 0.16, 18.0, "#FFAC42", (0, 0, 0.068), "ELLIPSE", 68.0, col)
+    for lt in (key_l, rim_r, rim_l, top_b, back):
+        lt.visible_camera = False
     back.visible_glossy = False
     back.visible_transmission = False
 
@@ -1750,108 +1791,176 @@ def setup_stage():
     return {"cyc": cyc, "key_l": key_l, "rim_r": rim_r, "rim_l": rim_l, "top_b": top_b, "back": back}
 
 
-def build_typo_plates():
+def _make_cam_typo_plate(name: str, png_path: Path, cam, lens_mm: float, d: float, width_frac: float, off_x: float, off_y: float,
+                         f0: int, f1: int, enter: str, is_front: bool, col):
+    w_vis = d * 36.0 / lens_mm
+    h_vis = w_vis * (RES_Y / RES_X)
+    sz = w_vis * width_frac
+    hw = sz * 0.5
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+    # Quad in camera-local XY facing +Z (toward camera at origin looking along -Z)
+    f = bm.faces.new((
+        bm.verts.new((-hw, -hw, 0.0)),
+        bm.verts.new(( hw, -hw, 0.0)),
+        bm.verts.new(( hw,  hw, 0.0)),
+        bm.verts.new((-hw,  hw, 0.0)),
+    ))
+    for loop, uv in zip(f.loops, [(0, 0), (1, 0), (1, 1), (0, 1)]):
+        loop[uv_layer].uv = uv
+    recalc_normals(bm)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+
+    obj = bpy.data.objects.new(name, mesh)
+    mat = mat_typo_plate(png_path, emission_strength=1.02, is_front=is_front)
+    obj.data.materials.append(mat)
+    obj.visible_shadow = False
+    obj.visible_diffuse = False
+    obj.visible_glossy = False
+    obj.visible_volume_scatter = False
+    if is_front:
+        obj.visible_transmission = False
+    link_obj(obj, col)
+    obj.parent = cam
+
+    bx = off_x * w_vis
+    by = off_y * h_vis
+    bz = -d
+    fade_in = min(5, max(2, (f1 - f0) // 6))
+    fade_out = min(5, max(2, (f1 - f0) // 6))
+    ent_end = min(f1 - fade_out, f0 + 10)
+
+    obj.scale = (1.0, 1.0, 1.0)
+    if enter == "slide_right":
+        obj.location = (bx + 0.14 * w_vis, by, bz); key_prop(obj, "location", f0)
+        obj.location = (bx, by, bz); key_prop(obj, "location", ent_end)
+        obj.location = (bx - 0.02 * w_vis, by, bz); key_prop(obj, "location", f1)
+    elif enter == "slide_left":
+        obj.location = (bx - 0.14 * w_vis, by, bz); key_prop(obj, "location", f0)
+        obj.location = (bx, by, bz); key_prop(obj, "location", ent_end)
+        obj.location = (bx + 0.02 * w_vis, by, bz); key_prop(obj, "location", f1)
+    elif enter == "drop_down":
+        obj.location = (bx, by + 0.08 * h_vis, bz); key_prop(obj, "location", f0)
+        obj.location = (bx, by, bz); key_prop(obj, "location", ent_end)
+        obj.location = (bx, by - 0.012 * h_vis, bz); key_prop(obj, "location", f1)
+    elif enter == "rise_up":
+        obj.location = (bx, by - 0.07 * h_vis, bz); key_prop(obj, "location", f0)
+        obj.location = (bx, by, bz); key_prop(obj, "location", ent_end)
+        obj.location = (bx, by + 0.012 * h_vis, bz); key_prop(obj, "location", f1)
+    elif enter == "scale_pop":
+        obj.location = (bx, by, bz); key_prop(obj, "location", f0); key_prop(obj, "location", f1)
+        obj.scale = (0.76, 0.76, 1.0); key_prop(obj, "scale", f0)
+        obj.scale = (1.04, 1.04, 1.0); key_prop(obj, "scale", f0 + 7)
+        obj.scale = (1.0, 1.0, 1.0); key_prop(obj, "scale", ent_end + 2)
+        key_prop(obj, "scale", f1)
+    elif enter == "parallax_r2l":
+        obj.location = (bx + 0.055 * w_vis, by, bz); key_prop(obj, "location", f0)
+        obj.location = (bx - 0.055 * w_vis, by, bz); key_prop(obj, "location", f1)
+    elif enter == "parallax_l2r":
+        obj.location = (bx - 0.032 * w_vis, by, bz); key_prop(obj, "location", f0)
+        obj.location = (bx + 0.032 * w_vis, by, bz); key_prop(obj, "location", f1)
+    else:
+        obj.location = (bx, by, bz); key_prop(obj, "location", f0); key_prop(obj, "location", f1)
+
+    alpha_node = mat.node_tree.nodes["AlphaMul"]
+    if f0 == 1:
+        key_socket(alpha_node.outputs[0], 1, 1.0)
+    else:
+        key_socket(alpha_node.outputs[0], f0, 0.0)
+        key_socket(alpha_node.outputs[0], f0 + fade_in, 1.0)
+    key_socket(alpha_node.outputs[0], f1 - fade_out, 1.0)
+    key_socket(alpha_node.outputs[0], f1, 0.0)
+    key_vis_hierarchy(obj, [(f0, f1)])
+    return obj
+
+
+def build_typo_plates(cam):
     col = get_or_make_col("Stage")
-    plates = {}
-    for cid, f0, f1, _, _, _, _, _, _, z_loc, sz in CHAPTER_DEFS:
-        if cid == "ch9b":
+    plates = {"back": {}, "front": {}}
+    for cid, f0, f1, *_ in CHAPTER_DEFS:
+        if cid == "ch9b" or cid not in TYPO_PLACEMENTS:
             continue
-        png_path = TEX_DIR / f"typo_{cid}.png"
-        if not png_path.exists():
-            continue
-        bm = bmesh.new()
-        uv_layer = bm.loops.layers.uv.new("UVMap")
-        hw = sz * 0.5
-        f = bm.faces.new((bm.verts.new((-hw, 0.0, -hw)), bm.verts.new((hw, 0.0, -hw)), bm.verts.new((hw, 0.0, hw)), bm.verts.new((-hw, 0.0, hw))))
-        for loop, uv in zip(f.loops, [(0, 0), (1, 0), (1, 1), (0, 1)]):
-            loop[uv_layer].uv = uv
-        recalc_normals(bm)
-        mesh = bpy.data.meshes.new(f"Typo_{cid}")
-        bm.to_mesh(mesh)
-        bm.free()
-        obj = bpy.data.objects.new(f"Typo_{cid}", mesh)
-        mat = mat_typo_plate(png_path, emission_strength=1.02)
-        obj.data.materials.append(mat)
-        obj.visible_shadow = False
-        link_obj(obj, col)
-
-        y_pos = 0.22 if cid == "ch9a" else 0.20
-        alpha_node = mat.node_tree.nodes["AlphaMul"]
-        # Subtle scroll slide + clean 6-frame fade in/out
-        fade_in = min(6, (f1 - f0) // 4)
-        fade_out = min(6, (f1 - f0) // 4)
-        obj.location = (0.0, y_pos, z_loc - 0.025 if f0 > 1 else z_loc)
-        key_prop(obj, "location", f0)
-        obj.location = (0.0, y_pos, z_loc)
-        key_prop(obj, "location", f0 + fade_in)
-        obj.location = (0.0, y_pos, z_loc + (0.008 if cid != "ch9a" else 0.0))
-        key_prop(obj, "location", f1 - fade_out)
-        obj.location = (0.0, y_pos, z_loc + 0.030)
-        key_prop(obj, "location", f1)
-
-        if f0 == 1:
-            key_socket(alpha_node.outputs[0], 1, 1.0)
-        else:
-            key_socket(alpha_node.outputs[0], f0, 0.0)
-            key_socket(alpha_node.outputs[0], f0 + fade_in, 1.0)
-        key_socket(alpha_node.outputs[0], f1 - fade_out, 1.0)
-        key_socket(alpha_node.outputs[0], f1, 0.0)
-        key_vis_hierarchy(obj, [(f0, f1)])
-        plates[cid] = obj
+        spec = TYPO_PLACEMENTS[cid]
+        lens_mm = SHOT_SPECS[cid][2]
+        if "back" in spec:
+            png_path = TEX_DIR / f"typo_{cid}.png"
+            if png_path.exists():
+                d, wf, ox, oy, ent = spec["back"]
+                plates["back"][cid] = _make_cam_typo_plate(f"TypoBack_{cid}", png_path, cam, lens_mm, d, wf, ox, oy, f0, f1, ent, False, col)
+        if "front" in spec:
+            fg_path = TEX_DIR / f"typo_{cid}_fg.png"
+            src_path = fg_path if fg_path.exists() else (TEX_DIR / f"typo_{cid}.png")
+            if src_path.exists():
+                d, wf, ox, oy, ent = spec["front"]
+                plates["front"][cid] = _make_cam_typo_plate(f"TypoFront_{cid}", src_path, cam, lens_mm, d, wf, ox, oy, f0, f1, ent, True, col)
     return plates
 
 
 def build_camera():
+    col = get_or_make_col("Stage")
     cd = bpy.data.cameras.new("HeroCam")
-    cd.lens = 54.0
+    cd.lens = 38.0
     cd.sensor_width = 36.0
     cd.sensor_fit = "HORIZONTAL"
     cd.clip_start = 0.02
     cd.clip_end = 15.0
-    cd.dof.use_dof = True
-    # Polish #1: f/16.0 keeps BOTH teapot/ingredients AND Playfair Display eyebrow/sub-labels razor-sharp!
+    # Infinite commercial sharpness: zero DOF blur on foreground badges & background Playfair headlines
+    cd.dof.use_dof = False
     cd.dof.aperture_fstop = 16.0
-    cam = bpy.data.objects.new("HeroCam", cd)
-    tgt = make_empty("HeroCam_Target", (0.005, 0.0, 0.126), get_or_make_col("Stage"))
-    aim_at(cam, tgt)
+
+    # CamRig carries TRACK_TO; HeroCam is parented to CamRig so local Z Dutch roll animates cleanly!
+    cam_rig = make_empty("CamRig", (-0.100, -0.450, 0.058), col)
+    tgt = make_empty("HeroCam_Target", (0.000, 0.000, 0.118), col)
+    aim_at(cam_rig, tgt)
     cd.dof.focus_object = tgt
-    link_obj(cam, get_or_make_col("Stage"))
+
+    cam = bpy.data.objects.new("HeroCam", cd)
+    cam.location = (0.0, 0.0, 0.0)
+    cam.rotation_euler = (0.0, 0.0, 0.0)
+    link_obj(cam, col)
+    cam.parent = cam_rig
     bpy.context.scene.camera = cam
 
-    # Continuous scroll-feeling orbit + push-in across all 14 chapters
-    cam_keys = [
-        (1,    (-0.085, -0.495, 0.140), (0.000, 0.0, 0.122)),
-        (106,  ( 0.055, -0.450, 0.148), (0.002, 0.0, 0.126)),
-        (150,  ( 0.032, -0.435, 0.150), (0.005, 0.0, 0.126)),
-        (185,  (-0.055, -0.448, 0.155), (0.000, 0.0, 0.126)),
-        (222,  (-0.042, -0.460, 0.168), (0.000, 0.0, 0.122)),
-        (257,  ( 0.045, -0.455, 0.152), (0.004, 0.0, 0.120)),
-        (302,  ( 0.068, -0.450, 0.162), (0.004, 0.0, 0.122)),
-        (338,  (-0.030, -0.448, 0.168), (0.004, 0.0, 0.128)),
-        (372,  ( 0.080, -0.465, 0.175), (0.008, 0.0, 0.132)),
-        (428,  (-0.072, -0.465, 0.170), (0.000, 0.0, 0.132)),
-        (482,  ( 0.076, -0.458, 0.168), (0.006, 0.0, 0.130)),
-        (536,  (-0.068, -0.452, 0.164), (0.000, 0.0, 0.128)),
-        (562,  (-0.025, -0.455, 0.178), (0.000, 0.0, 0.126)),
-        (598,  ( 0.092, -0.458, 0.192), (0.004, 0.0, 0.124)),
-        (633,  (-0.035, -0.455, 0.174), (0.000, 0.0, 0.124)),
-        (666,  ( 0.042, -0.468, 0.190), (0.002, 0.0, 0.132)),
-        (696,  (-0.042, -0.455, 0.170), (0.000, 0.0, 0.126)),
-        (720,  (-0.052, -0.470, 0.166), (0.005, 0.0, 0.128)),
-        (742,  ( 0.052, -0.452, 0.150), (0.006, 0.0, 0.126)),
-        (778,  ( 0.030, -0.440, 0.142), (0.005, 0.0, 0.126)),
-        (813,  (-0.045, -0.452, 0.150), (0.002, 0.0, 0.132)),
-        (848,  ( 0.038, -0.525, 0.168), (0.004, 0.0, 0.148)),
-        (885,  ( 0.052, -0.560, 0.175), (0.004, 0.0, 0.145)),
-        (955,  (-0.025, -0.580, 0.178), (0.002, 0.0, 0.140)),
-        (1000, (-0.062, -0.590, 0.180), (0.000, 0.0, 0.138)),
-    ]
-    for f, cloc, tloc in cam_keys:
-        cam.location = cloc
-        tgt.location = tloc
-        key_prop(cam, "location", f)
-        key_prop(tgt, "location", f)
-    return cam, tgt
+    for cid, (f0, f1, lens, fstop, roll_deg, cam_s, cam_e, tgt_s, tgt_e) in SHOT_SPECS.items():
+        if cid == "ch8":
+            # Silky continuous 60-degree hero orbit across f743..813 (2s motion test f750..799)
+            ch8_keys = [
+                (743, ( 0.250, -0.390, 0.195), (0.005, 0.0, 0.126)),
+                (750, ( 0.220, -0.395, 0.185), (0.005, 0.0, 0.126)),
+                (778, ( 0.030, -0.425, 0.142), (0.005, 0.0, 0.126)),
+                (799, (-0.190, -0.375, 0.128), (0.005, 0.0, 0.126)),
+                (813, (-0.230, -0.365, 0.128), (0.005, 0.0, 0.126)),
+            ]
+            for f, cloc, tloc in ch8_keys:
+                cam_rig.location = cloc; tgt.location = tloc
+                key_prop(cam_rig, "location", f)
+                key_prop(tgt, "location", f)
+                cd.lens = lens; cd.keyframe_insert("lens", frame=f)
+                cd.dof.aperture_fstop = fstop; cd.dof.keyframe_insert("aperture_fstop", frame=f)
+                cam.rotation_euler = (0.0, 0.0, math.radians(roll_deg))
+                key_prop(cam, "rotation_euler", f)
+        else:
+            # Snappy cut-in at f0 (CONSTANT so chapters switch boldly!) then smooth drift to f1
+            interp_start = "BEZIER" if f0 == 1 else "CONSTANT"
+            for f, cloc, tloc, ip in ((f0, cam_s, tgt_s, interp_start), (f1, cam_e, tgt_e, "BEZIER")):
+                cam_rig.location = cloc; tgt.location = tloc
+                key_prop(cam_rig, "location", f, interp=ip)
+                key_prop(tgt, "location", f, interp=ip)
+                cd.lens = lens; cd.keyframe_insert("lens", frame=f)
+                cd.dof.aperture_fstop = fstop; cd.dof.keyframe_insert("aperture_fstop", frame=f)
+                cam.rotation_euler = (0.0, 0.0, math.radians(roll_deg))
+                key_prop(cam, "rotation_euler", f, interp=ip)
+            # Keep lens/fstop CONSTANT across chapter starts so focal length snaps cleanly per shot
+            if f0 > 1 and cd.animation_data and cd.animation_data.action:
+                for fc in cd.animation_data.action.fcurves:
+                    if fc.data_path in ("lens", "dof.aperture_fstop"):
+                        for kp in fc.keyframe_points:
+                            if int(round(kp.co.x)) in (f0, f1):
+                                kp.interpolation = "CONSTANT"
+
+    return cam, cam_rig, tgt
 
 
 # ---------------------------------------------------------------------------
@@ -1860,8 +1969,8 @@ def build_camera():
 
 def build_full_scene():
     setup_stage()
-    build_typo_plates()
-    build_camera()
+    cam, _cam_rig, _tgt = build_camera()
+    build_typo_plates(cam)
 
     col = get_or_make_col("Hero")
     tp = build_teapot(col=col)
@@ -1875,26 +1984,78 @@ def build_full_scene():
     sh_trans = liq_nt.nodes["ShadowTrans"]
     ripple_mp = liq_nt.nodes["RippleScroll"]
 
-    # VortexRig parented to TeapotRig so ALL ingredients lift onto candle warmer in ch9!
+    # VortexRig + PropsRig parented to TeapotRig so ALL ingredients & tools follow chapter entrances & warmer lift!
     vortex = make_empty("VortexRig", (0, 0, 0), col)
     vortex.parent = tp_rig
+    props_rig = make_empty("PropsRig", (0, 0, 0), col)
+    props_rig.parent = tp_rig
 
-    # 1. TeapotRig vertical placement: table (0.0) through ch8, elevated onto candle warmer (0.060) in ch9
-    tp_rig.location = (0.0, 0.0, 0.0)
-    key_prop(tp_rig, "location", 1)
-    key_prop(tp_rig, "location", 813)
-    tp_rig.location = (0.0, 0.0, 0.060)
-    key_prop(tp_rig, "location", 832)
-    key_prop(tp_rig, "location", 1000)
+    # 1. Distinct per-chapter entrance animations on TeapotRig (settled cleanly before every Gate 2 mid-frame!)
+    def _tp_key(f: int, loc, rot_deg=(0.0, 0.0, 0.0), scale=(1.0, 1.0, 1.0), interp: str = "BEZIER"):
+        tp_rig.location = loc
+        tp_rig.rotation_euler = tuple(math.radians(a) for a in rot_deg)
+        tp_rig.scale = scale
+        key_prop(tp_rig, "location", f, interp=interp)
+        key_prop(tp_rig, "rotation_euler", f, interp=interp)
+        key_prop(tp_rig, "scale", f, interp=interp)
 
-    # Gentle hero yaw on final orbit
-    tp_rig.rotation_euler = (0.0, 0.0, 0.0)
-    key_prop(tp_rig, "rotation_euler", 1)
-    key_prop(tp_rig, "rotation_euler", 813)
-    tp_rig.rotation_euler = (0.0, 0.0, math.radians(-8))
-    key_prop(tp_rig, "rotation_euler", 875)
-    tp_rig.rotation_euler = (0.0, 0.0, math.radians(10))
-    key_prop(tp_rig, "rotation_euler", 1000)
+    # ch0 (1..106): scale-up pop + yaw
+    _tp_key(1, (0.0, 0.0, 0.0), (0, 0, -28), (0.35, 0.35, 0.35))
+    _tp_key(11, (0.0, 0.0, 0.0), (0, 0, -6), (1.03, 1.03, 1.03))
+    _tp_key(18, (0.0, 0.0, 0.0), (0, 0, -2), (1.0, 1.0, 1.0))
+    _tp_key(106, (0.0, 0.0, 0.0), (0, 0, 8), (1.0, 1.0, 1.0))
+    # ch1 (107..185): slide-in from right
+    _tp_key(107, (0.24, 0.0, 0.0), (0, 0, 12), (1.0, 1.0, 1.0), interp="CONSTANT")
+    _tp_key(121, (0.0, 0.0, 0.0), (0, 0, 0), (1.0, 1.0, 1.0))
+    _tp_key(185, (0.0, 0.0, 0.0), (0, 0, -5), (1.0, 1.0, 1.0))
+    # ch2 (186..257): drop-bounce from above
+    _tp_key(186, (0.0, 0.0, 0.10), (0, 0, 0), (1.0, 1.0, 1.0), interp="CONSTANT")
+    _tp_key(195, (0.0, 0.0, 0.0), (0, 0, 0), (1.0, 1.0, 1.0))
+    _tp_key(199, (0.0, 0.0, 0.012), (0, 0, 0), (1.0, 1.0, 1.0))
+    _tp_key(204, (0.0, 0.0, 0.0), (0, 0, 0), (1.0, 1.0, 1.0))
+    _tp_key(257, (0.0, 0.0, 0.0), (0, 0, 10), (1.0, 1.0, 1.0))
+    # ch3 (258..338): dramatic spin-in into macro
+    _tp_key(258, (0.0, 0.0, 0.0), (0, 0, -115), (1.0, 1.0, 1.0), interp="CONSTANT")
+    _tp_key(274, (0.0, 0.0, 0.0), (0, 0, -18), (1.0, 1.0, 1.0))
+    _tp_key(338, (0.0, 0.0, 0.0), (0, 0, -10), (1.0, 1.0, 1.0))
+    # ch4a (339..399): slide-in from left
+    _tp_key(339, (-0.22, 0.0, 0.0), (0, 0, -8), (1.0, 1.0, 1.0), interp="CONSTANT")
+    _tp_key(352, (0.0, 0.0, 0.0), (0, 0, 4), (1.0, 1.0, 1.0))
+    _tp_key(399, (0.0, 0.0, 0.0), (0, 0, 10), (1.0, 1.0, 1.0))
+    # ch4b (400..453): elastic scale-pop + yaw
+    _tp_key(400, (0.0, 0.0, 0.0), (0, 0, 25), (0.78, 0.78, 0.78), interp="CONSTANT")
+    _tp_key(409, (0.0, 0.0, 0.0), (0, 0, -6), (1.02, 1.02, 1.02))
+    _tp_key(414, (0.0, 0.0, 0.0), (0, 0, -12), (1.0, 1.0, 1.0))
+    _tp_key(453, (0.0, 0.0, 0.0), (0, 0, -18), (1.0, 1.0, 1.0))
+    # ch4c (454..508): counter-spin
+    _tp_key(454, (0.0, 0.0, 0.0), (0, 0, 55), (1.0, 1.0, 1.0), interp="CONSTANT")
+    _tp_key(467, (0.0, 0.0, 0.0), (0, 0, 14), (1.0, 1.0, 1.0))
+    _tp_key(508, (0.0, 0.0, 0.0), (0, 0, 8), (1.0, 1.0, 1.0))
+    # ch4d (509..562): drop-settle into ruby macro
+    _tp_key(509, (0.0, 0.0, 0.045), (0, 0, 0), (1.0, 1.0, 1.0), interp="CONSTANT")
+    _tp_key(520, (0.0, 0.0, 0.0), (0, 0, 0), (1.0, 1.0, 1.0))
+    _tp_key(562, (0.0, 0.0, 0.0), (0, 0, -6), (1.0, 1.0, 1.0))
+    # ch5 (563..633): vortex launch spin
+    _tp_key(563, (0.0, 0.0, 0.0), (0, 0, -45), (1.0, 1.0, 1.0), interp="CONSTANT")
+    _tp_key(576, (0.0, 0.0, 0.0), (0, 0, 0), (1.0, 1.0, 1.0))
+    _tp_key(633, (0.0, 0.0, 0.0), (0, 0, 6), (1.0, 1.0, 1.0))
+    # ch6 (634..696): lateral glide from right
+    _tp_key(634, (0.18, 0.0, 0.0), (0, 0, 10), (1.0, 1.0, 1.0), interp="CONSTANT")
+    _tp_key(648, (0.0, 0.0, 0.0), (0, 0, 0), (1.0, 1.0, 1.0))
+    _tp_key(696, (0.0, 0.0, 0.0), (0, 0, -4), (1.0, 1.0, 1.0))
+    # ch7 (697..742): dynamic yaw turn
+    _tp_key(697, (0.0, 0.0, 0.0), (0, 0, -24), (1.0, 1.0, 1.0), interp="CONSTANT")
+    _tp_key(710, (0.0, 0.0, 0.0), (0, 0, 6), (1.0, 1.0, 1.0))
+    _tp_key(742, (0.0, 0.0, 0.0), (0, 0, 14), (1.0, 1.0, 1.0))
+    # ch8 (743..813): steady hero yaw while camera sweeps 60° orbit
+    _tp_key(743, (0.0, 0.0, 0.0), (0, 0, 6), (1.0, 1.0, 1.0), interp="CONSTANT")
+    _tp_key(813, (0.0, 0.0, 0.0), (0, 0, -6), (1.0, 1.0, 1.0))
+    # ch9a (814..875): vertical lift onto candle warmer
+    _tp_key(814, (0.0, 0.0, 0.0), (0, 0, -6), (1.0, 1.0, 1.0))
+    _tp_key(832, (0.0, 0.0, 0.060), (0, 0, -8), (1.0, 1.0, 1.0))
+    _tp_key(875, (0.0, 0.0, 0.060), (0, 0, -8), (1.0, 1.0, 1.0))
+    # ch9b (876..1000): graceful hero yaw
+    _tp_key(1000, (0.0, 0.0, 0.060), (0, 0, 12), (1.0, 1.0, 1.0))
 
     # 2. LidRig: seated (ch0 1..84) -> lifts out (84..106) -> hidden (107..742) -> hovering tilted left (ch8 743..813) -> glides down flush (ch9a 814..855)
     key_vis_hierarchy(lid, [(1, 106), (743, 1000)])
@@ -1909,7 +2070,6 @@ def build_full_scene():
     lid.location, lid.rotation_euler = (0.014, 0.008, 0.048), (math.radians(5), math.radians(-15), math.radians(-4))
     key_prop(lid, "location", 743); key_prop(lid, "rotation_euler", 743)
     key_prop(lid, "location", 813); key_prop(lid, "rotation_euler", 813)
-    # ch9a: graceful lid descent + crisp settle click (at f=848 lid is ~4mm above sealing flush!)
     lid.location, lid.rotation_euler = (0.0, 0.0, 0.006), (0.0, 0.0, math.radians(-1))
     key_prop(lid, "location", 848); key_prop(lid, "rotation_euler", 848)
     lid.location, lid.rotation_euler = (0.0, 0.0, 0.0), (0.0, 0.0, 0.0)
@@ -1935,7 +2095,6 @@ def build_full_scene():
         k.value = 1.0; k.keyframe_insert("value", frame=fe)
         k.value = 1.0; k.keyframe_insert("value", frame=1000)
 
-    # Animate liquid color & density across pours -> ruby base -> boiling water -> pure golden amber (Polish #3!)
     color_keys = [
         (347, "#D8C832", 4.6, 0.06, "#F0DE58"),  # 4a limon
         (398, "#D8C832", 4.8, 0.06, "#F0DE58"),
@@ -1953,7 +2112,6 @@ def build_full_scene():
         key_socket(vol_sc.inputs["Density"], f, s_dens)
         key_socket(sh_trans.inputs["Color"], f, (*srgb(sh_hex), 1.0))
 
-    # Smooth surface ripple scrolling (stirring ch5, boiling pour ch7, steam vortex ch8)
     key_socket(ripple_mp.inputs["Location"], 347, (0.0, 0.0, 0.0))
     key_socket(ripple_mp.inputs["Location"], 562, (0.2, 0.1, 0.0))
     key_socket(ripple_mp.inputs["Location"], 633, (2.4, 1.8, 0.8))
@@ -1961,24 +2119,28 @@ def build_full_scene():
     key_socket(ripple_mp.inputs["Location"], 813, (6.2, 4.4, 1.8))
     key_socket(ripple_mp.inputs["Location"], 1000, (6.6, 4.7, 2.0))
 
-    # 4. Orange half-slices (drop ch2: f190..252 -> rest ch3..ch6 -> float upward ch7 -> hero ch8..ch9!)
+    # 4. Orange half-slices (dynamic tumbling drop ch2 from z=0.34 -> rest ch3..ch6 -> float upward ch7 -> hero ch8..ch9!)
     orange_defs = [
         ("Orange_FrontHero", (-0.008, -0.052, 0.056), (math.radians(82), math.radians(-98), math.radians(14)), 1.02,
-         (-0.012, -0.036, 0.024), (math.radians(78), math.radians(-92), math.radians(20)), 190, 214),
+         (-0.012, -0.036, 0.024), (math.radians(78), math.radians(-92), math.radians(20)), (-0.04, -0.08, 0.34), 190, 214),
         ("Orange_FrontRight", (0.044, -0.041, 0.066), (math.radians(78), math.radians(-78), math.radians(-38)), 0.92,
-         (0.034, -0.028, 0.026), (math.radians(74), math.radians(-72), math.radians(-32)), 200, 224),
+         (0.034, -0.028, 0.026), (math.radians(74), math.radians(-72), math.radians(-32)), (0.06, -0.06, 0.33), 198, 222),
         ("Orange_TopLeft", (-0.028, 0.006, 0.088), (math.radians(16), math.radians(18), math.radians(42)), 0.92,
-         (-0.030, 0.012, 0.028), (math.radians(22), math.radians(14), math.radians(48)), 212, 236),
+         (-0.030, 0.012, 0.028), (math.radians(22), math.radians(14), math.radians(48)), (-0.06, 0.03, 0.35), 206, 232),
         ("Orange_BackRight", (0.022, 0.026, 0.085), (math.radians(-18), math.radians(-20), math.radians(-58)), 0.88,
-         (0.020, 0.026, 0.029), (math.radians(-16), math.radians(-18), math.radians(-54)), 222, 246),
+         (0.020, 0.026, 0.029), (math.radians(-16), math.radians(-18), math.radians(-54)), (0.05, 0.05, 0.34), 214, 240),
     ]
-    for name, h_loc, h_rot, sc, r_loc, r_rot, fs, fe in orange_defs:
+    for name, h_loc, h_rot, sc, r_loc, r_rot, drop_start, fs, fe in orange_defs:
         sl = build_orange_slice(name, radius=0.038 * sc, thickness=0.0076, col=col)
         sl.parent = vortex
         key_vis_hierarchy(sl, [(fs, 1000)])
-        sl.location = (r_loc[0] * 0.4, r_loc[1] * 0.4, 0.25)
-        sl.rotation_euler = (r_rot[0] + 1.2, r_rot[1] - 0.8, r_rot[2] + 1.5)
+        sl.location = drop_start
+        sl.rotation_euler = (r_rot[0] + 2.4, r_rot[1] - 1.6, r_rot[2] + 2.2)
         key_prop(sl, "location", fs); key_prop(sl, "rotation_euler", fs)
+        mid_f = (fs + fe) // 2
+        sl.location = ((drop_start[0] + r_loc[0]) * 0.45, (drop_start[1] + r_loc[1]) * 0.45, 0.165)
+        sl.rotation_euler = (r_rot[0] + 0.9, r_rot[1] - 0.7, r_rot[2] + 1.0)
+        key_prop(sl, "location", mid_f); key_prop(sl, "rotation_euler", mid_f)
         sl.location, sl.rotation_euler = r_loc, r_rot
         key_prop(sl, "location", fe); key_prop(sl, "rotation_euler", fe)
         key_prop(sl, "location", 700); key_prop(sl, "rotation_euler", 700)
@@ -1986,14 +2148,18 @@ def build_full_scene():
         key_prop(sl, "location", 738); key_prop(sl, "rotation_euler", 738)
         key_prop(sl, "location", 1000); key_prop(sl, "rotation_euler", 1000)
 
-    # 5. Mint sprigs (drop ch3: f260..286 -> muddled bounce f298..324 -> float upward ch7 -> hero ch8..ch9!)
+    # 5. Five lush botanical mint sprigs (prominent near front-left & front-center glass wall in ch3 AND ch8-ch9!)
     mint_defs = [
-        ("Mint_Front", (-0.036, -0.036, 0.081), (math.radians(22), math.radians(-10), math.radians(36)), 1.02,
-         (-0.022, -0.018, 0.044), (math.radians(18), math.radians(-8), math.radians(28)), 260, 282),
-        ("Mint_CenterTop", (0.002, -0.024, 0.092), (math.radians(12), math.radians(6), math.radians(-22)), 0.96,
-         (0.004, -0.006, 0.046), (math.radians(12), math.radians(4), math.radians(-18)), 266, 288),
-        ("Mint_Back", (0.024, 0.012, 0.089), (math.radians(-10), math.radians(14), math.radians(118)), 0.90,
-         (0.018, 0.014, 0.044), (math.radians(-8), math.radians(12), math.radians(110)), 272, 294),
+        ("Mint_FrontLeftWall", (-0.044, -0.042, 0.068), (math.radians(38), math.radians(-16), math.radians(28)), 1.30,
+         (-0.036, -0.036, 0.046), (math.radians(30), math.radians(-12), math.radians(22)), 258, 280),
+        ("Mint_FrontCenterWall", (0.006, -0.048, 0.072), (math.radians(34), math.radians(10), math.radians(-18)), 1.24,
+         (0.002, -0.034, 0.048), (math.radians(26), math.radians(6), math.radians(-14)), 262, 284),
+        ("Mint_FrontTop", (-0.018, -0.022, 0.092), (math.radians(14), math.radians(6), math.radians(52)), 1.18,
+         (-0.014, -0.012, 0.052), (math.radians(16), math.radians(4), math.radians(44)), 266, 288),
+        ("Mint_RightMid", (0.034, -0.020, 0.082), (math.radians(18), math.radians(-22), math.radians(-62)), 1.15,
+         (0.024, -0.014, 0.045), (math.radians(16), math.radians(-16), math.radians(-54)), 270, 292),
+        ("Mint_BackCrown", (0.018, 0.020, 0.090), (math.radians(-12), math.radians(14), math.radians(122)), 1.12,
+         (0.016, 0.016, 0.046), (math.radians(-8), math.radians(12), math.radians(114)), 274, 296),
     ]
     for name, h_loc, h_rot, sc, r_loc, r_rot, fs, fe in mint_defs:
         sp = build_mint_sprig(name, col=col, scale=sc)
@@ -2003,7 +2169,6 @@ def build_full_scene():
         key_prop(sp, "location", fs); key_prop(sp, "rotation_euler", fs)
         sp.location, sp.rotation_euler = r_loc, r_rot
         key_prop(sp, "location", fe); key_prop(sp, "rotation_euler", fe)
-        # Gentle muddling squash/rebound synced to muddler presses (f300, f316)
         sp.scale = (1.0, 1.0, 1.0); key_prop(sp, "scale", 295)
         sp.scale = (1.06, 1.06, 0.78); key_prop(sp, "scale", 302)
         sp.scale = (1.0, 1.0, 1.0); key_prop(sp, "scale", 309)
@@ -2014,16 +2179,18 @@ def build_full_scene():
         key_prop(sp, "location", 738); key_prop(sp, "rotation_euler", 738)
         key_prop(sp, "location", 1000); key_prop(sp, "rotation_euler", 1000)
 
-    # 6. Bar muddler (ch3: descends f282..298, presses gently twice, exits f324..338)
+    # 6. Bar muddler (parented to PropsRig)
     muddler = build_muddler(col=col)
+    muddler.parent = props_rig
     key_vis_hierarchy(muddler, [(282, 338)])
     muddler.rotation_euler = (math.radians(-6), math.radians(8), 0.0)
     for f, z in [(282, 0.27), (296, 0.056), (302, 0.042), (309, 0.068), (318, 0.043), (326, 0.088), (338, 0.28)]:
         muddler.location = (0.002, -0.004, z)
         key_prop(muddler, "location", f)
 
-    # 7. Japanese bell jigger + 4 curved glossy pour streams (ch4a..ch4d)
+    # 7. Japanese bell jigger + 4 curved glossy pour streams (parented to PropsRig)
     jigger = build_jigger(col=col)
+    jigger.parent = props_rig
     key_vis_hierarchy(jigger, [(339, 562)])
     pour_beats = [
         ("LimonStream",   "#ECE04A", 339, 347, 392, 399, math.radians(-118), 0.018),
@@ -2044,11 +2211,13 @@ def build_full_scene():
 
         st_mat = mat_pour_liquid(f"Mat_{pname}", hex_c, roughness=0.02, transmission=0.88 if pname != "StrawbStream" else 0.55, density=8.0 if pname != "SugarStream" else 1.2)
         stream = build_pour_stream(pname, st_mat, radius_top=0.0056, radius_bot=0.0036, height=0.205 - target_h, curve_x=side * 0.024, col=col)
+        stream.parent = props_rig
         stream.location = (side * 0.026, 0.0, target_h - 0.002)
         key_vis_hierarchy(stream, [(ps, pe)])
 
-    # 8. Helical gold bar spoon stirring vortex (ch5: f563..633)
+    # 8. Helical gold bar spoon stirring vortex (parented to PropsRig)
     spoon = build_bar_spoon(col=col)
+    spoon.parent = props_rig
     key_vis_hierarchy(spoon, [(564, 633)])
     for f in range(564, 634, 4):
         if f < 576:
@@ -2066,7 +2235,6 @@ def build_full_scene():
         key_prop(spoon, "location", f)
         key_prop(spoon, "rotation_euler", f)
 
-    # VortexRig spins during ch5 stir AND gently swirls during ch8 steam!
     vortex.rotation_euler = (0.0, 0.0, 0.0)
     key_prop(vortex, "rotation_euler", 1)
     key_prop(vortex, "rotation_euler", 574)
@@ -2102,9 +2270,10 @@ def build_full_scene():
         key_prop(lf, "location", 738)
         key_prop(lf, "location", 1000)
 
-    # 10. Boiling water pour stream (ch7: f700..738)
+    # 10. Boiling water pour stream (parented to PropsRig)
     bw_mat = mat_pour_liquid("Mat_BoilingWater", "#FAF8F4", roughness=0.016, transmission=0.98, ior=1.333, density=0.4)
     bw_stream = build_pour_stream("BoilingWaterStream", bw_mat, radius_top=0.0064, radius_bot=0.0044, height=0.22, curve_x=0.030, col=col)
+    bw_stream.parent = props_rig
     bw_stream.location = (0.036, 0.0, 0.072)
     key_vis_hierarchy(bw_stream, [(700, 738)])
 
@@ -2117,24 +2286,23 @@ def build_full_scene():
     dew.parent = tp_rig
     key_vis_hierarchy(dew, [(126, 1000)])
 
-    # 12. Slim espresso steam wand (ch1: f107..185 empty pre-heat; ch8: f743..813 submerged amber swirl, clear of apostrophe!)
+    # 12. Slim espresso steam wand (parented to PropsRig)
     wand = build_steam_wand(col=col)
+    wand.parent = props_rig
     key_vis_hierarchy(wand, [(107, 185), (743, 813)])
     wand.rotation_euler = (0.0, math.radians(12), math.radians(-4))
-    # ch1
     wand.location = (0.042, 0.0, 0.25); key_prop(wand, "location", 107)
     wand.location = (0.024, 0.0, 0.076); key_prop(wand, "location", 124)
     wand.location = (0.022, 0.0, 0.072); key_prop(wand, "location", 170)
     wand.location = (0.044, 0.0, 0.26); key_prop(wand, "location", 185)
-    # ch8 (Polish #4: nudged slightly right to x=0.030, completely clear of BUG' apostrophe!)
     wand.location = (0.048, -0.004, 0.24); key_prop(wand, "location", 743)
     wand.location = (0.030, -0.004, 0.068); key_prop(wand, "location", 750)
     wand.location = (0.028, -0.004, 0.066); key_prop(wand, "location", 802)
     wand.location = (0.048, -0.004, 0.25); key_prop(wand, "location", 813)
 
-    # 13. True 3D Volumetric cloudy steam (ch1, ch7, ch8, soft spout wisp ch9!)
-    # Polish #4: starts lower at z=0.104 emerging visibly from teapot mouth!
+    # 13. True 3D Volumetric cloudy steam (parented to PropsRig; local spout coords in ch9!)
     steam_dom, steam_mat = build_volumetric_steam(col=col, origin=(0.008, 0.0, 0.104), height=0.255)
+    steam_dom.parent = props_rig
     key_vis_hierarchy(steam_dom, [(118, 185), (702, 1000)])
     st_scroll = steam_mat.node_tree.nodes["SteamScroll"]
     st_dens = steam_mat.node_tree.nodes["DensityScale"]
@@ -2142,8 +2310,8 @@ def build_full_scene():
     steam_dom.location, steam_dom.scale = (0.008, 0.0, 0.104), (1.0, 1.0, 1.0)
     key_prop(steam_dom, "location", 118); key_prop(steam_dom, "scale", 118)
     key_prop(steam_dom, "location", 813); key_prop(steam_dom, "scale", 813)
-    # Shrink softly to spout tip for warm cozy ch9 wisp
-    steam_dom.location, steam_dom.scale = (-0.116, 0.0, 0.165), (0.45, 0.45, 0.62)
+    # Local offset relative to tp_rig (which lifts to z=0.060 in ch9): spout tip at z=0.105 local -> 0.165 world
+    steam_dom.location, steam_dom.scale = (-0.116, 0.0, 0.105), (0.45, 0.45, 0.62)
     key_prop(steam_dom, "location", 832); key_prop(steam_dom, "scale", 832)
     key_prop(steam_dom, "location", 1000); key_prop(steam_dom, "scale", 1000)
 
@@ -2155,7 +2323,7 @@ def build_full_scene():
         key_socket(st_dens.inputs[1], f, dens)
         key_socket(st_scroll.inputs["Location"], f, (0.0, 0.0, zoff))
 
-    # 14. Candle warmer rising smoothly into ch9 with flickering flame + warm point light!
+    # 14. Candle warmer in WORLD SPACE rising smoothly into ch9 with flickering flame + warm point light!
     warmer = build_candle_warmer(col=col)
     w_rig = warmer["rig"]
     key_vis_hierarchy(w_rig, [(814, 1000)])
@@ -2193,6 +2361,88 @@ def is_valid_png(p: Path) -> bool:
         return False
 
 
+def _verify_dry_build(s):
+    from bpy_extras.object_utils import world_to_camera_view
+
+    cam = s.camera
+    tp_rig = bpy.data.objects["TeapotRig"]
+    check_fs = GATE2_CHAPTER_FRAMES + [750, 775, 799]
+    frame_to_cid = {f: cid for cid, f0, f1, *_ in CHAPTER_DEFS for f in range(f0, f1 + 1)}
+
+    # Teapot local-space hero envelope (spout + belly + handle)
+    tp_corners_local = [
+        Vector((x, y, z))
+        for x in (-0.125, 0.115)
+        for y in (-0.078, 0.078)
+        for z in (0.000, 0.155)
+    ]
+
+    front_or_split_ch = set()
+    failures = []
+
+    for f in check_fs:
+        s.frame_set(f)
+        cid = frame_to_cid[f]
+        liq = bpy.data.objects["Teapot_Liquid"]
+        lid = bpy.data.objects["LidRig"]
+        st = bpy.data.objects["SteamVolumeDomain"]
+        wm = bpy.data.objects["CandleWarmerRig"]
+        sk_vals = {k.name: round(k.value, 2) for k in liq.data.shape_keys.key_blocks[1:] if k.value > 0.01}
+
+        # Camera pitch from forward axis (-Z in camera world matrix)
+        fwd = -(cam.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized()
+        pitch_deg = math.degrees(math.asin(max(-1.0, min(1.0, -fwd.z))))
+
+        # Project teapot envelope into normalized camera coordinates
+        tp_world = [tp_rig.matrix_world @ pt for pt in tp_corners_local]
+        ndc = [world_to_camera_view(s, cam, pw) for pw in tp_world]
+        u_min, u_max = min(p.x for p in ndc), max(p.x for p in ndc)
+        v_min, v_max = min(p.y for p in ndc), max(p.y for p in ndc)
+        u_ctr = 0.5 * (u_min + u_max)
+        ndc_w = u_max - u_min
+
+        # Check active typography planes (dome clearance + floor clearance)
+        typo_info = []
+        for pref in ("TypoBack_", "TypoFront_"):
+            nm = f"{pref}{cid}"
+            if nm in bpy.data.objects:
+                tobj = bpy.data.objects[nm]
+                if not tobj.hide_render:
+                    if pref == "TypoFront_":
+                        front_or_split_ch.add(cid)
+                    corners_w = [tobj.matrix_world @ Vector(c) for c in tobj.bound_box]
+                    r_max = max(math.hypot(c.x, c.y) for c in corners_w)
+                    z_ctr = sum(c.z for c in corners_w) / 8.0
+                    z_min = min(c.z for c in corners_w)
+                    typo_info.append(f"{pref[:-1]}(d={abs(tobj.location.z):.2f},r={r_max:.2f},zc={z_ctr:.2f},zmin={z_min:.2f})")
+                    if r_max >= 1.13:
+                        failures.append(f"{nm}@f{f} exceeds dome radius ({r_max:.2f}>=1.13)")
+                    if pref == "TypoBack_" and z_ctr <= 0.02:
+                        failures.append(f"{nm}@f{f} center sinks below floor ({z_ctr:.2f}<=0.02)")
+
+        if cid == "ch2" and pitch_deg <= 65.0:
+            failures.append(f"ch2@f{f} pitch {pitch_deg:.1f} <= 65 deg")
+        if cid in ("ch3", "ch4d") and ndc_w <= 1.05:
+            failures.append(f"{cid}@f{f} macro width {ndc_w:.2f} <= 1.05")
+        if cid == "ch1" and u_ctr <= 0.56:
+            failures.append(f"ch1@f{f} teapot not pushed right (u_ctr={u_ctr:.2f})")
+        if cid == "ch4a" and u_ctr >= 0.44:
+            failures.append(f"ch4a@f{f} teapot not pushed left (u_ctr={u_ctr:.2f})")
+
+        print(
+            f"[DRY] f={f:4d} ({cid:4s}) lens={cam.data.lens:4.0f}mm f/{cam.data.dof.aperture_fstop:4.1f} pitch={pitch_deg:4.1f}° "
+            f"tp_u=[{u_min:+.2f},{u_max:+.2f}](w={ndc_w:.2f},c={u_ctr:.2f}) liq={not liq.hide_render} lid={not lid.hide_render} "
+            f"st={not st.hide_render} wm={not wm.hide_render} sk={sk_vals} typo={typo_info}",
+            flush=True,
+        )
+
+    if len(front_or_split_ch) < 8:
+        failures.append(f"expected >=8 front/split chapters, got {len(front_or_split_ch)}: {sorted(front_or_split_ch)}")
+    if failures:
+        raise AssertionError("DRY_BUILD_ASSERT_FAILED:\n  - " + "\n  - ".join(failures))
+    print(f"[DRY_OK] objects={len(bpy.data.objects)} materials={len(bpy.data.materials)} front_or_split={len(front_or_split_ch)} frames=1..{TOTAL_FRAMES}", flush=True)
+
+
 def main():
     import os
     import shutil
@@ -2224,16 +2474,7 @@ def main():
     build_full_scene()
 
     if args.mode == "dry_build":
-        check_fs = GATE2_CHAPTER_FRAMES + [750, 775, 799]
-        for f in check_fs:
-            s.frame_set(f)
-            liq = bpy.data.objects["Teapot_Liquid"]
-            lid = bpy.data.objects["LidRig"]
-            st = bpy.data.objects["SteamVolumeDomain"]
-            wm = bpy.data.objects["CandleWarmerRig"]
-            sk_vals = {k.name: round(k.value, 2) for k in liq.data.shape_keys.key_blocks[1:] if k.value > 0.01}
-            print(f"[DRY] f={f:4d} liq_vis={not liq.hide_render} lid_vis={not lid.hide_render} steam_vis={not st.hide_render} warmer_vis={not wm.hide_render} sk={sk_vals}", flush=True)
-        print(f"[DRY_OK] objects={len(bpy.data.objects)} materials={len(bpy.data.materials)} frames=1..{TOTAL_FRAMES}", flush=True)
+        _verify_dry_build(s)
         return
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -2255,8 +2496,8 @@ def main():
             "gpu_devices": devs,
             "samples": args.samples,
             "adaptive_threshold": args.adaptive,
-            "fstop": 16.0,
-            "lens_mm": 54.0,
+            "fstop": "infinite (DOF off)",
+            "lens_mm": "38-82mm",
             "color_depth": "8-bit PNG",
             "res": f"{RES_X}x{RES_Y}",
             "total_requested": len(frames),
@@ -2271,13 +2512,15 @@ def main():
         fname = "s8_test.png" if args.mode == "single_s8" else f"frame_{f:04d}.png"
         out_png = out_dir / fname
         ckpt_png = (ckpt_dir / fname) if ckpt_dir else None
+        resume_target = ckpt_png or out_png
+        same_path = bool(ckpt_png and ckpt_png.resolve() == out_png.resolve())
 
-        if args.resume and ckpt_png and is_valid_png(ckpt_png):
-            if not is_valid_png(out_png):
+        if args.resume and is_valid_png(resume_target):
+            if ckpt_png and not same_path and not is_valid_png(out_png):
                 tmp_copy = out_dir / f".tmp_copy_{f:04d}.png"
                 shutil.copy2(ckpt_png, tmp_copy)
                 os.replace(tmp_copy, out_png)
-            sz = ckpt_png.stat().st_size
+            sz = resume_target.stat().st_size
             entry = {"frame": f, "sec": 0.0, "bytes": sz, "skipped": True}
             per_frame.append(entry)
             print(f"[SKIP] ({idx}/{len(frames)}) f={f:04d} already checkpointed ({sz / (1024*1024):.2f} MB)", flush=True)
@@ -2296,7 +2539,7 @@ def main():
                 os.replace(alt, tmp_png)
         os.replace(tmp_png, out_png)
 
-        if ckpt_png:
+        if ckpt_png and not same_path:
             tmp_ckpt = ckpt_dir / f".tmp_{f:04d}.png"
             shutil.copy2(out_png, tmp_ckpt)
             os.replace(tmp_ckpt, ckpt_png)

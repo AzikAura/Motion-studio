@@ -19,20 +19,20 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 CHAPTER_META = [
-    (56,  "00 Açılış (boş) · f56"),
-    (150, "01 Steam ısıtma · f150"),
-    (222, "02 50g Portakal · f222"),
-    (302, "03 3g Nane + tokmak · f302"),
-    (372, "04a 30ml Limon · f372"),
-    (428, "04b 30ml Şeker · f428"),
-    (482, "04c 45ml Portakal · f482"),
-    (536, "04d 30ml Çilek · f536"),
-    (598, "05 Kaşık girdap · f598"),
-    (666, "06 5g Earl Grey · f666"),
-    (720, "07 Kaynar su · f720"),
-    (778, "08 Steam Kahrabo · f778"),
-    (848, "09a Mumlu altlık · f848"),
-    (955, "09b Final + Logo · f955"),
+    (56,  "00 Açılış · Alçak 38mm · Arka · f56"),
+    (150, "01 Steam · Sağ Taşma · Ön · f150"),
+    (222, "02 50g · Üstten 71° · Ön · f222"),
+    (302, "03 3g Nane · Makro 82mm · Çift · f302"),
+    (372, "04a 30ml · Sol Taşma · Arka · f372"),
+    (428, "04b 30ml · Alçak Yukarı · Ön · f428"),
+    (482, "04c 45ml · Orbit 60mm · Arka · f482"),
+    (536, "04d 30ml · Makro 76mm · Ön · f536"),
+    (598, "05 TA'M · Üst-Açı 52° · Çift · f598"),
+    (666, "06 5g · Yan-3/4 · Ön · f666"),
+    (720, "07 QAYNOQ · Eğik+6° · Arka · f720"),
+    (778, "08 BUG' · 60° Orbit · Çift · f778"),
+    (848, "09a Mumlu · Alçak 45mm · Arka · f848"),
+    (955, "09b Final + Logo · Geniş · f955"),
 ]
 MOTION_FRAMES = list(range(750, 800))
 ALL_EXPECTED = sorted({f for f, _ in CHAPTER_META} | set(MOTION_FRAMES))

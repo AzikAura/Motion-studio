@@ -23,6 +23,7 @@ DMSANS_URL = "https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans/DMS
 
 TYPO_SPECS = {
     "ch0": {
+        "layout": "top_hero",
         "kicker": "QISH MAVSUMI",
         "kicker_color": "#8A561B",
         "sub": "MAXSUS RETSEPT",
@@ -34,127 +35,151 @@ TYPO_SPECS = {
         "orbit_alpha": 68,
     },
     "ch1": {
+        "layout": "lower_left_fg",
         "kicker": "01 · SHISHA CHOYNAK",
-        "kicker_color": "#F2DFC2",
+        "kicker_color": "#F8E7CA",
         "sub": "BUG' BILAN ISITISH",
-        "sub_color": "#E6CFAF",
+        "sub_color": "#F0D8B4",
         "accent": "#E6B458",
-        "lines": [("ISITMA", "#FAF0DF", 410)],
-        "y_center": 740,
+        "lines": [("ISITMA", "#FFF5E4", 390)],
+        "y_center": 1160,
         "orbit_color": "#E6B458",
-        "orbit_alpha": 68,
+        "orbit_alpha": 72,
     },
     "ch2": {
+        "layout": "top_front_bold",
         "kicker": "02 · APELSIN · 4 BO'LAK",
-        "kicker_color": "#3B2210",
+        "kicker_color": "#2E1A0C",
         "sub": "TOZA SITRUS",
         "sub_color": "#3B2210",
         "accent": "#C95D12",
-        "lines": [("50g", "#BE4E0C", 560)],
-        "y_center": 740,
+        "lines": [("50g", "#B84708", 620)],
+        "y_center": 880,
         "orbit_color": "#BE4E0C",
-        "orbit_alpha": 60,
+        "orbit_alpha": 70,
     },
     "ch3": {
+        "layout": "split_back",
         "kicker": "03 · YANGI YALPIZ",
         "kicker_color": "#E8C374",
         "sub": "YENGIL EZISH",
         "sub_color": "#E6EEE8",
         "accent": "#66C88B",
-        "lines": [("3g", "#EFF8F2", 580)],
-        "y_center": 740,
+        "lines": [("3g", "#EFF8F2", 620)],
+        "y_center": 820,
         "orbit_color": "#66C88B",
-        "orbit_alpha": 64,
+        "orbit_alpha": 72,
+        "fg_align": "left",
+        "fg_y": 1460,
+        "fg_accent": "#7ADFA0",
+        "fg_badge_bg": "#0B1E16",
     },
     "ch4a": {
+        "layout": "upper_right",
         "kicker": "04 · LIMON FRESH",
         "kicker_color": "#FFF0CE",
         "sub": "YANGI SHARBAT",
         "sub_color": "#FFE8B8",
         "accent": "#F2C962",
-        "lines": [("30ml", "#FFF6E2", 495)],
-        "y_center": 740,
+        "lines": [("30ml", "#FFF6E2", 470)],
+        "y_center": 780,
         "orbit_color": "#F2C962",
-        "orbit_alpha": 64,
+        "orbit_alpha": 68,
     },
     "ch4b": {
+        "layout": "top_left_fg",
         "kicker": "04 · SHAKAR SIROPI",
         "kicker_color": "#FFF0D6",
         "sub": "YUMSHOQ SHIRINLIK",
-        "sub_color": "#F4DAB4",
+        "sub_color": "#F8E0BC",
         "accent": "#EEB964",
-        "lines": [("30ml", "#FFF5E4", 495)],
-        "y_center": 740,
+        "lines": [("30ml", "#FFF6E6", 495)],
+        "y_center": 820,
         "orbit_color": "#EEB964",
-        "orbit_alpha": 64,
+        "orbit_alpha": 68,
     },
     "ch4c": {
+        "layout": "back_hero",
         "kicker": "04 · APELSIN SIROPI",
         "kicker_color": "#FFEAD0",
         "sub": "SITRUS MUATTARI",
         "sub_color": "#FFD8AE",
         "accent": "#F59E4A",
-        "lines": [("45ml", "#FFF3E0", 495)],
-        "y_center": 740,
+        "lines": [("45ml", "#FFF3E0", 515)],
+        "y_center": 780,
         "orbit_color": "#F59E4A",
-        "orbit_alpha": 64,
+        "orbit_alpha": 66,
     },
     "ch4d": {
+        "layout": "lower_left_fg",
         "kicker": "04 · QULUPNAY PYURESI",
-        "kicker_color": "#FFE2E6",
+        "kicker_color": "#FFE6EA",
         "sub": "YOQUT RANG",
-        "sub_color": "#F8CED5",
-        "accent": "#EC7A8A",
-        "lines": [("30ml", "#FFF1F4", 495)],
-        "y_center": 740,
+        "sub_color": "#FAD4DA",
+        "accent": "#F08496",
+        "lines": [("30ml", "#FFF4F6", 470)],
+        "y_center": 1140,
         "orbit_color": "#EC7A8A",
-        "orbit_alpha": 64,
+        "orbit_alpha": 70,
     },
     "ch5": {
+        "layout": "split_back",
         "kicker": "05 · ARALASHTIRISH",
-        "kicker_color": "#4A311C",
+        "kicker_color": "#F4E4CC",
         "sub": "BAR QOSHIG'I BILAN",
-        "sub_color": "#382414",
-        "accent": "#B67728",
-        "lines": [("TA'M", "#2A190E", 500)],
-        "y_center": 740,
+        "sub_color": "#EFE0C6",
+        "accent": "#C9892C",
+        "lines": [("TA'M", "#2A190E", 530)],
+        "y_center": 760,
         "orbit_color": "#B67728",
-        "orbit_alpha": 60,
+        "orbit_alpha": 68,
+        "fg_align": "left_arc",
+        "fg_y": 1460,
+        "fg_accent": "#DFAB52",
+        "fg_badge_bg": "#2B1C11",
     },
     "ch6": {
+        "layout": "upper_front_cascade",
         "kicker": "06 · EARL GREY",
-        "kicker_color": "#E6BE6E",
+        "kicker_color": "#F2CF82",
         "sub": "BERGAMOT CHOYI",
-        "sub_color": "#E6EFE8",
+        "sub_color": "#EBF4EE",
         "accent": "#D4A858",
-        "lines": [("5g", "#F4EFE4", 580)],
-        "y_center": 740,
+        "lines": [("5g", "#FAF5EA", 620)],
+        "y_center": 780,
         "orbit_color": "#D4A858",
-        "orbit_alpha": 64,
+        "orbit_alpha": 70,
     },
     "ch7": {
+        "layout": "back_hero",
         "kicker": "07 · QAYNOQ SUV",
         "kicker_color": "#FFE6C8",
         "sub": "TO'LIQ DAMLASH",
         "sub_color": "#F4D6B4",
         "accent": "#EEB056",
-        "lines": [("QAYNOQ", "#FFF4E2", 370)],
-        "y_center": 740,
+        "lines": [("QAYNOQ", "#FFF4E2", 385)],
+        "y_center": 760,
         "orbit_color": "#EEB056",
-        "orbit_alpha": 64,
+        "orbit_alpha": 68,
     },
     "ch8": {
+        "layout": "split_back",
         "kicker": "08 · BUG' BILAN ARALASHTIRISH",
-        "kicker_color": "#F6E2C4",
+        "kicker_color": "#F8E6CA",
         "sub": "KAHRABO AROMA",
-        "sub_color": "#EBC89A",
+        "sub_color": "#F5D2A0",
         "accent": "#E8B45E",
-        "lines": [("BUG'", "#FFF6E6", 620)],
-        "y_center": 720,
+        "lines": [("BUG'", "#FFF6E6", 640)],
+        "y_center": 760,
         "orbit_color": "#EBC274",
-        "orbit_alpha": 64,
+        "orbit_alpha": 72,
+        "fg_align": "center_float",
+        "fg_y": 1520,
+        "fg_accent": "#F0BE68",
+        "fg_badge_bg": "#241007",
     },
     "ch9a": {
+        "layout": "top_hero",
         "kicker": "09 · SHAMLI TAGLIKDA",
         "kicker_color": "#F4D498",
         "sub": "ISSIQ SERVIS",
@@ -231,25 +256,37 @@ def load_var_font(path: Path, size: int, weight: int, opsz: int | None = None) -
     return font
 
 
-def draw_tracked(draw: ImageDraw.ImageDraw, cx: float, cy: float, text: str, font, fill, tracking: float = 0.0):
+def draw_tracked(draw: ImageDraw.ImageDraw, cx: float, cy: float, text: str, font, fill, tracking: float = 0.0, align: str = "center"):
     if not text:
-        return
+        return 0.0
     advs = [draw.textlength(ch, font=font) for ch in text]
     total_w = sum(advs) + tracking * max(0, len(text) - 1)
     bbox = draw.textbbox((0, 0), text, font=font)
     h = bbox[3] - bbox[1]
-    x = cx - total_w * 0.5
+    if align == "left":
+        x = cx
+    elif align == "right":
+        x = cx - total_w
+    else:
+        x = cx - total_w * 0.5
     y = cy - h * 0.5 - bbox[1]
     for ch, adv in zip(text, advs):
         draw.text((x, y), ch, font=font, fill=fill)
         x += adv + tracking
+    return total_w
 
 
-def draw_centered_text(draw: ImageDraw.ImageDraw, cx: float, cy: float, text: str, font, fill):
+def draw_centered_text(draw: ImageDraw.ImageDraw, cx: float, cy: float, text: str, font, fill, align: str = "center"):
     bbox = draw.textbbox((0, 0), text, font=font)
     tw = bbox[2] - bbox[0]
     th = bbox[3] - bbox[1]
-    draw.text((cx - tw * 0.5 - bbox[0], cy - th * 0.5 - bbox[1]), text, font=font, fill=fill)
+    if align == "left":
+        x = cx - bbox[0]
+    elif align == "right":
+        x = cx - tw - bbox[0]
+    else:
+        x = cx - tw * 0.5 - bbox[0]
+    draw.text((x, cy - th * 0.5 - bbox[1]), text, font=font, fill=fill)
 
 
 def draw_orbital_ring(
@@ -262,14 +299,16 @@ def draw_orbital_ring(
     color_hex: str,
     alpha: int = 64,
     width: int = 3,
+    arc_deg: tuple[float, float] = (0.0, 360.0),
 ) -> Image.Image:
     overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
     pts = []
     rad = math.radians(angle_deg)
     ca, sa = math.cos(rad), math.sin(rad)
+    a0, a1 = math.radians(arc_deg[0]), math.radians(arc_deg[1])
     for i in range(241):
-        t = (i / 240.0) * 2.0 * math.pi
+        t = a0 + (i / 240.0) * (a1 - a0)
         px = rx * math.cos(t)
         py = ry * math.sin(t)
         pts.append((cx + px * ca - py * sa, cy + px * sa + py * ca))
@@ -277,54 +316,147 @@ def draw_orbital_ring(
     return Image.alpha_composite(img, overlay)
 
 
+def _draw_kicker_block(draw: ImageDraw.ImageDraw, x: float, y: float, spec: dict, fonts: dict[str, Path], align: str = "center", scale: float = 1.0):
+    fk = load_var_font(fonts["dmsans"], int(46 * scale), weight=700, opsz=36)
+    fs = load_var_font(fonts["dmsans"], int(40 * scale), weight=500, opsz=32)
+    draw_tracked(draw, x, y, spec["kicker"], fk, hex_rgba(spec["kicker_color"], 255), tracking=12 * scale, align=align)
+    line_y = y + int(58 * scale)
+    line_hw = int(96 * scale)
+    if align == "left":
+        draw.rectangle([x, line_y, x + line_hw * 2, line_y + max(3, int(4 * scale))], fill=hex_rgba(spec["accent"], 240))
+    elif align == "right":
+        draw.rectangle([x - line_hw * 2, line_y, x, line_y + max(3, int(4 * scale))], fill=hex_rgba(spec["accent"], 240))
+    else:
+        draw.rectangle([x - line_hw, line_y, x + line_hw, line_y + max(3, int(4 * scale))], fill=hex_rgba(spec["accent"], 240))
+    draw_tracked(draw, x, y + int(118 * scale), spec["sub"], fs, hex_rgba(spec["sub_color"], 245), tracking=16 * scale, align=align)
+
+
 def gen_typo_plate(out_dir: Path, chapter_id: str, fonts: dict[str, Path]) -> Path:
     spec = TYPO_SPECS[chapter_id]
+    layout = spec.get("layout", "top_hero")
     W = H = 2048
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    pf_path = fonts["playfair"]
 
-    # Ultra-fine golden editorial orbital lines behind giant serif headline
-    img = draw_orbital_ring(
-        img, W * 0.5, spec["y_center"] + 15, 860, 275, -11.5,
-        spec["orbit_color"], alpha=spec["orbit_alpha"], width=3,
-    )
-    img = draw_orbital_ring(
-        img, W * 0.5, spec["y_center"] + 30, 745, 205, 8.0,
-        spec["orbit_color"], alpha=int(spec["orbit_alpha"] * 0.55), width=2,
-    )
+    # Per-layout orbital ring choreography
+    if layout == "lower_left_fg":
+        img = draw_orbital_ring(img, W * 0.42, spec["y_center"] + 25, 820, 240, -16.0, spec["orbit_color"], alpha=spec["orbit_alpha"], width=3, arc_deg=(-160.0, 75.0))
+    elif layout == "top_front_bold":
+        img = draw_orbital_ring(img, W * 0.50, spec["y_center"] + 10, 880, 300, -7.0, spec["orbit_color"], alpha=spec["orbit_alpha"], width=4, arc_deg=(-170.0, 35.0))
+    elif layout == "upper_right":
+        img = draw_orbital_ring(img, W * 0.62, spec["y_center"] + 20, 760, 250, 14.0, spec["orbit_color"], alpha=spec["orbit_alpha"], width=3)
+    elif layout == "top_left_fg":
+        img = draw_orbital_ring(img, W * 0.36, spec["y_center"] + 20, 760, 225, -13.0, spec["orbit_color"], alpha=spec["orbit_alpha"], width=3, arc_deg=(-35.0, 215.0))
+    elif layout == "upper_front_cascade":
+        img = draw_orbital_ring(img, W * 0.52, spec["y_center"] + 15, 820, 240, 9.0, spec["orbit_color"], alpha=spec["orbit_alpha"], width=3)
+        img = draw_orbital_ring(img, W * 0.52, spec["y_center"] + 35, 680, 180, -14.0, spec["orbit_color"], alpha=int(spec["orbit_alpha"] * 0.55), width=2)
+    else:
+        img = draw_orbital_ring(img, W * 0.5, spec["y_center"] + 15, 860, 275, -11.5, spec["orbit_color"], alpha=spec["orbit_alpha"], width=3)
+        img = draw_orbital_ring(img, W * 0.5, spec["y_center"] + 30, 745, 205, 8.0, spec["orbit_color"], alpha=int(spec["orbit_alpha"] * 0.55), width=2)
 
     draw = ImageDraw.Draw(img)
     cx = W * 0.5
 
-    # Razor-sharp editorial eyebrow + hairline + KAHRABO AROMA (zero blur halo!)
-    fk = load_var_font(fonts["dmsans"], 46, weight=700, opsz=36)
-    draw_tracked(draw, cx, 260, spec["kicker"], fk, hex_rgba(spec["kicker_color"], 255), tracking=12)
-    draw.rectangle([cx - 88, 318, cx + 88, 322], fill=hex_rgba(spec["accent"], 235))
-    fs = load_var_font(fonts["dmsans"], 40, weight=500, opsz=32)
-    draw_tracked(draw, cx, 378, spec["sub"], fs, hex_rgba(spec["sub_color"], 240), tracking=16)
+    # Layout-specific anchor & alignment for kicker/sub (omitted on back plate for split chapters)
+    align = "center"
+    hl_x = cx
+    if layout == "split_back":
+        # Eyebrow + sub live on the companion foreground plate (typo_<cid>_fg.png)!
+        pass
+    elif layout == "lower_left_fg":
+        align = "left"
+        hl_x = 160
+        _draw_kicker_block(draw, 160, 760, spec, fonts, align="left", scale=1.08)
+    elif layout == "upper_right":
+        align = "right"
+        hl_x = W - 160
+        _draw_kicker_block(draw, W - 160, 290, spec, fonts, align="right", scale=1.02)
+    elif layout == "top_left_fg":
+        align = "left"
+        hl_x = 160
+        _draw_kicker_block(draw, 160, 290, spec, fonts, align="left", scale=1.04)
+    elif layout == "top_front_bold":
+        _draw_kicker_block(draw, cx, 290, spec, fonts, align="center", scale=1.08)
+    elif layout == "upper_front_cascade":
+        _draw_kicker_block(draw, cx, 265, spec, fonts, align="center", scale=1.04)
+    else:
+        _draw_kicker_block(draw, cx, 260, spec, fonts, align="center", scale=1.0)
 
-    # Giant high-contrast luxury Playfair Display Black headline behind teapot & lid
+    # Giant high-contrast luxury Playfair Display Black headline
     big_lines = spec["lines"]
     total_h = sum(sz * 0.88 for _, _, sz in big_lines)
     cur_y = spec["y_center"] - total_h * 0.5
-    pf_path = fonts["playfair"]
+    max_w = W * 0.82
 
     for txt, col_hex, sz in big_lines:
         f = load_var_font(pf_path, sz, weight=850)
         bbox = draw.textbbox((0, 0), txt, font=f)
         tw = bbox[2] - bbox[0]
-        if tw > W * 0.84:
-            sz = int(sz * (W * 0.84 / tw))
+        if tw > max_w:
+            sz = int(sz * (max_w / tw))
             f = load_var_font(pf_path, sz, weight=850)
         line_cy = cur_y + sz * 0.44
-        # Crisp clean solid editorial fill — zero fuzzy drop shadow
-        draw_centered_text(draw, cx, line_cy, txt, f, hex_rgba(col_hex, 255))
+        draw_centered_text(draw, hl_x, line_cy, txt, f, hex_rgba(col_hex, 255), align=align)
         cur_y += sz * 0.88
 
     axes = load_var_font(pf_path, 48, weight=850).get_variation_axes() if hasattr(ImageFont.FreeTypeFont, "get_variation_axes") else []
-    print(f"[TYPO] {chapter_id} -> PlayfairDisplay loaded={pf_path.name} axes={[a['name'] for a in axes]} sub='{spec['sub']}'", flush=True)
+    print(f"[TYPO] {chapter_id} ({layout}) -> PlayfairDisplay loaded={pf_path.name} axes={[a['name'] for a in axes]} sub='{spec['sub']}'", flush=True)
 
     out_path = out_dir / f"typo_{chapter_id}.png"
     img.save(out_path)
+    return out_path
+
+
+def gen_typo_fg_plate(out_dir: Path, chapter_id: str, fonts: dict[str, Path]) -> Path | None:
+    """Companion crisp foreground editorial depth plate for split chapters (ch3, ch5, ch8)."""
+    spec = TYPO_SPECS[chapter_id]
+    if spec.get("layout") != "split_back":
+        return None
+    W = H = 2048
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    fg_align = spec.get("fg_align", "left")
+    fg_y = spec.get("fg_y", 1460)
+    fg_accent = spec.get("fg_accent", spec["accent"])
+    badge_hex = spec.get("fg_badge_bg", "#140B07")
+
+    # Crisp thin editorial arc framing foreground depth plane
+    if fg_align == "left_arc":
+        img = draw_orbital_ring(img, W * 0.48, fg_y - 120, 860, 290, 14.0, fg_accent, alpha=145, width=4, arc_deg=(110.0, 235.0))
+    elif fg_align == "left":
+        img = draw_orbital_ring(img, W * 0.34, fg_y - 80, 680, 190, -12.0, fg_accent, alpha=135, width=4, arc_deg=(105.0, 240.0))
+    else:
+        img = draw_orbital_ring(img, W * 0.50, fg_y + 40, 760, 120, -4.0, fg_accent, alpha=120, width=3, arc_deg=(200.0, 340.0))
+
+    draw = ImageDraw.Draw(img)
+    fk = load_var_font(fonts["dmsans"], 50, weight=700, opsz=36)
+    fs = load_var_font(fonts["dmsans"], 46, weight=600, opsz=36)
+
+    if fg_align in ("left", "left_arc"):
+        x0 = 150
+        # Razor-sharp architectural dark translucent backing strip (zero blur!) for glass-edge legibility
+        kw = sum(draw.textlength(ch, font=fk) for ch in spec["kicker"]) + 12 * max(0, len(spec["kicker"]) - 1)
+        sw = sum(draw.textlength(ch, font=fs) for ch in spec["sub"]) + 16 * max(0, len(spec["sub"]) - 1)
+        bw = max(kw, sw) + 84
+        draw.rectangle([x0 - 28, fg_y - 54, x0 - 28 + bw, fg_y + 186], fill=hex_rgba(badge_hex, 205))
+        draw.rectangle([x0 - 28, fg_y - 54, x0 - 20, fg_y + 186], fill=hex_rgba(fg_accent, 255))
+        draw_tracked(draw, x0 + 12, fg_y, spec["kicker"], fk, hex_rgba(spec["kicker_color"], 255), tracking=12, align="left")
+        draw.rectangle([x0 + 12, fg_y + 60, x0 + 212, fg_y + 65], fill=hex_rgba(fg_accent, 255))
+        draw_tracked(draw, x0 + 12, fg_y + 126, spec["sub"], fs, hex_rgba(spec["sub_color"], 255), tracking=16, align="left")
+    else:
+        cx = W * 0.5
+        kw = sum(draw.textlength(ch, font=fk) for ch in spec["kicker"]) + 13 * max(0, len(spec["kicker"]) - 1)
+        sw = sum(draw.textlength(ch, font=fs) for ch in spec["sub"]) + 18 * max(0, len(spec["sub"]) - 1)
+        bw = max(kw, sw) + 120
+        draw.rectangle([cx - bw * 0.5, fg_y - 56, cx + bw * 0.5, fg_y + 188], fill=hex_rgba(badge_hex, 208))
+        draw.rectangle([cx - bw * 0.5, fg_y - 56, cx + bw * 0.5, fg_y - 51], fill=hex_rgba(fg_accent, 235))
+        draw.rectangle([cx - bw * 0.5, fg_y + 183, cx + bw * 0.5, fg_y + 188], fill=hex_rgba(fg_accent, 235))
+        draw_tracked(draw, cx, fg_y, spec["kicker"], fk, hex_rgba(spec["kicker_color"], 255), tracking=13, align="center")
+        draw.rectangle([cx - 108, fg_y + 60, cx + 108, fg_y + 65], fill=hex_rgba(fg_accent, 255))
+        draw_tracked(draw, cx, fg_y + 126, spec["sub"], fs, hex_rgba(spec["sub_color"], 255), tracking=18, align="center")
+
+    out_path = out_dir / f"typo_{chapter_id}_fg.png"
+    img.save(out_path)
+    print(f"[TYPO_FG] {chapter_id} ({fg_align}) -> saved {out_path.name} sub='{spec['sub']}'", flush=True)
     return out_path
 
 
@@ -427,8 +559,8 @@ def gen_orange_flesh(out_dir: Path, size: int = 2048) -> None:
     )
     Image.fromarray((bump * 255).astype(np.uint8), "L").save(out_dir / "orange_flesh_bump.png")
 
-    # Calibrated non-plastic roughness: moist pulp 0.38-0.46, spongy pith 0.68-0.76, rind 0.48
-    rough = np.clip(0.38 + 0.08 * (1.0 - vesicles) + 0.32 * pith_amt + 0.14 * mem_amt + 0.10 * rind_mask, 0.36, 0.80)
+    # Calibrated non-plastic roughness: pulp 0.52-0.60, spongy pith 0.78-0.86, rind ~0.62
+    rough = np.clip(0.52 + 0.08 * (1.0 - vesicles) + 0.28 * pith_amt + 0.14 * mem_amt + 0.10 * rind_mask, 0.50, 0.86)
     Image.fromarray((rough * 255).astype(np.uint8), "L").save(out_dir / "orange_flesh_rough.png")
 
 
@@ -475,10 +607,10 @@ def gen_mint_leaf(out_dir: Path, size: int = 1024) -> None:
     vein_amt = np.clip(midrib * 0.92 + side_veins * 0.55, 0.0, 1.0)
     edge_darken = np.clip(np.abs(du) * 1.65, 0.0, 1.0) * 0.08
 
-    # Rich realistic dark botanical steeped green (zero neon!)
-    r = 0.055 + 0.095 * vein_amt + 0.025 * macro + 0.015 * micro - edge_darken * 0.4
-    g = 0.245 + 0.145 * vein_amt + 0.055 * pillow + 0.040 * macro + 0.015 * micro - edge_darken
-    b = 0.070 + 0.055 * vein_amt + 0.015 * macro
+    # Fresh natural botanical emerald green with crisp lighter sage veins (readable through amber tea, zero neon!)
+    r = 0.078 + 0.125 * vein_amt + 0.025 * macro + 0.015 * micro - edge_darken * 0.4
+    g = 0.345 + 0.175 * vein_amt + 0.065 * pillow + 0.042 * macro + 0.016 * micro - edge_darken
+    b = 0.095 + 0.075 * vein_amt + 0.015 * macro
 
     albedo = np.clip(np.stack([r, g, b], axis=-1) * 255.0, 0, 255).astype(np.uint8)
     Image.fromarray(albedo, "RGB").save(out_dir / "mint_leaf_albedo.png")
@@ -518,6 +650,7 @@ def generate_all(out_dir: Path, chapters: list[str] | None = None, typo_only: bo
     for ch in targets:
         if ch in TYPO_SPECS:
             gen_typo_plate(out_dir, ch, fonts)
+            gen_typo_fg_plate(out_dir, ch, fonts)
     print(f"[TEX] done typo_only={typo_only} chapters={targets} in {out_dir}", flush=True)
 
 

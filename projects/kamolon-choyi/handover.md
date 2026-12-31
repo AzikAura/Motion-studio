@@ -1,54 +1,56 @@
 # Handover — Kamolon Choyi (mevsim çayları 3B serisi, ilk bölüm)
 
-Son güncelleme: 2026-12-31 · Durum: Gate 2 tamam, Aura onayı bekliyor
+Son güncelleme: 2026-12-31 · Durum: Gate 2 v2 hazır, Aura onayı bekliyor (tam render durduruldu)
 
 ## Durum
-- Sahne Neon tarafından kuruldu: 14 bölüm, 1000 kare, 25 fps, ~40 sn,
-  1080×1920. Çaydanlık boş başlar, malzemeler sırayla eklenir, sıvı
-  seviyesi adım adım yükselir; her eylem hareketli.
-- Gate 2 (14 bölüm karesi + 50 ardışık hareket karesi = 63 kare)
-  Google Colab T4 GPU ile tamamlandı: 63/63 kare geçerli, issues yok,
-  Cycles OPTIX, 48 sample, kare başına ort. 11.7 sn.
-  Notebook: `projects/kamolon-choyi/colab_gate2_render.ipynb`
-  (Drive mount kaldırıldı; çıktı yerel disk + indirme hücresi).
-- Contact sheet + 2 sn hareket testi Aura'ya sunuldu: modelleme,
-  buhar, yazı (Playfair, KAHRABO doğru), kademeli dolum iyi;
-  küçük kusurlar: portakal dilimleri biraz yapay parlak, nane az
-  görünür. Aura onayı bekleniyor; onay olmadan tam render yok.
-- Kaggle kuyruğu terk edildi (Aura kararı, 2026-12-31): render yolu
-  artık sadece Colab. Kaggle'a kernel gönderme/kuyruk bekleme yok;
-  `kaggle-gpu-render` skilli devre dışı (AGENTS.md "GPU render yolu").
-- Eski sürümler arşiv: v1 `output/kamolon-choyi-claude.mp4`
-  (Aura beğenmedi), v2 Three.js `output/kamolon-choyi-claude-v2.mp4`
-  (karar verilmedi). Güncel yol Blender Cycles + Colab.
+- Gate 2 v1 (63 kare, Colab T4, ort. 11.7 sn/kare) incelendi: modelleme,
+  buhar ve tipografi iyiydi fakat çaydanlık hep merkezde, kamera açıları/girişler
+  birbirine benzerdi; ayrıca portakal biraz parlak ve nane az görünürdü.
+- Tam render (1000 kare) Aura kararıyla **durduruldu**. Sahne ve dokular
+  referans stile göre revize edildi (`kamolon_cycles_scene.py`, `kamolon_textures.py`):
+  - **360° kesintisiz stüdyo kubbesi:** üstten, alçak açı ve geniş orbitte kenar/ek yok.
+  - **14 farklı kamera/lens (`38–82 mm`, sonsuz netlik / DOF kapalı):** alçak geniş,
+    sağ taşma (`ch1`), 71° üstten (`ch2`), 82mm/76mm makro taşma (`ch3`, `ch4d`),
+    sol taşma (`ch4a`), alçak yukarı (`ch4b`), 52° üst-açı (`ch5`), yan-3/4 (`ch6`),
+    6° eğik (`ch7`), 60° orbit (`ch8`), mumlu alçak (`ch9a`), geniş final (`ch9b`).
+  - **Farklı giriş animasyonları (`PropsRig` bağlı):** büyüme-pop, sağ/sol kayma,
+    düşüp sekme, dönerek gelme, karşı dönüş, yükselme (mumlu altlık).
+  - **Çok katmanlı tipografi derinliği:** 5 bölüm arka, 5 bölüm ön (`Is Camera Ray`
+    gölgesiz), 3 bölüm çift/split (`ch3`, `ch5`, `ch8` paralaks) + 16 Playfair plakası.
+  - **Malzeme düzeltmesi:** portakal roughness `0.50–0.86` / spec `0.07–0.08` (mat);
+    5 gür zümrüt nane dalı ön cam duvarında belirgin.
+- Doğrulama: `dry_build` tüm geometrik/kadraj testleri geçti (`front_or_split=8`),
+  4 açılık hızlı 2×2 görsel kontrolde netlik, krem pozlama ve split yerleşim doğrulandı.
+- Gate 2 v2 notebook güncellendi ve push'landı:
+  `projects/kamolon-choyi/colab_gate2_render.ipynb` (çıktı `/content/gate2_v2/`,
+  Drive mount yok, eski `gate2` kareleri karışmaz).
+- Kaggle kuyruğu terk edildi (Aura kararı, 2026-12-31): render yolu sadece Colab.
+- Eski sürümler arşiv: v1 `output/kamolon-choyi-claude.mp4`,
+  v2 Three.js `output/kamolon-choyi-claude-v2.mp4`.
 
 ## Kararlar
-- GPU render: Google Colab notebook; ajan notebook'u repoya hazırlar,
-  Aura T4 seçip Run all yapar, sekme açık kalır. Drive mount yok;
-  çıktı Colab yerel diskine kare kare checkpoint, resume var, sonda
-  tar + contact sheet + özet indirme hücresi.
-- Tam render: 1000 kare, 25 fps; tek T4 tahmini ~3.25 saat
-  (11.7 sn/kare). Master crf 17-18, `output/` altına commit,
-  GitHub indirme bağlantısı; önizleme kopyası yok.
-- Seslendirme Aura'nın kaydı (37.8 sn), hızlandırma yok, bölüm=cümle
-  senkronu; SFX senkron, müzik ducked, hedef -14 LUFS.
-- Ücretsiz araç şartı; logo aynen, uydurma yazı/logo yok.
-- Test karesi/Gate onayı olmadan uzun render başlatılmaz.
+- GPU render: sadece Google Colab notebook; Drive mount yok, yerel disk
+  kare kare checkpoint + `[SKIP]` resume + sonda tar/contact sheet/mp4 indirme.
+- Gate 2 v2 onayı olmadan tam 1000 karelik render başlatılmaz.
+- Tam render onaylanırsa: 1000 kare, 25 fps, master crf 17-18 (`output/kamolon-choyi-cycles.mp4`),
+  önizleme kopyası yok; seslendirme Aura'nın kaydı (37.8 sn, 1.00×), SFX + ducked müzik, -14 LUFS,
+  512px logo aynen + `OSH BIRLASHTIRADI`.
+- Ücretsiz araç şartı; uydurma yazı/logo yok.
 
 ## Sıradaki adım
-1. Aura Gate 2 onayı (veya düzeltme isteği: portakal/nane).
-2. Onaylanırsa Neon 1000 karelik Colab notebook sürümünü hazırlar
-   (checkpoint + resume + indirme hücresi), Aura koşar.
-3. Kareler inince montaj: seslendirme + SFX + müzik, master commit,
-   handover güncelle.
+1. Aura Gate 2 v2 notebook'unu Colab T4'te çalıştırır (~12 dk), contact sheet + 2 sn mp4 incelenir.
+2. Gate 2 v2 onaylanırsa 1000 karelik tam render Colab notebook'u hazırlanıp push'lanır.
+3. Kareler inince montaj: seslendirme + SFX + müzik (-14 LUFS), master commit, handover güncelle.
 
 ## Açık sorunlar / bekleyenler
 - Final miksinde ses seviyesi -14 LUFS'a getirilecek.
-- Colab oturumu koparsa resume ile devam; sekme kapatılmamalı.
+- Colab oturumu koparsa sekme kapatmadan resume ile devam.
 
 ## Varlıklar
-- Reçete + stil: `README.md`; storyboard: `STORYBOARD.md`;
-  plan: `plan.md`; Gate 2 notebook: `colab_gate2_render.ipynb`.
+- Reçete + stil: `README.md`; storyboard: `STORYBOARD.md`; plan: `plan.md`.
+- Gate 2 v2 notebook: `colab_gate2_render.ipynb`.
+- Sahne/doku/inceleme: `blender/kamolon_cycles_scene.py`, `blender/kamolon_textures.py`,
+  `blender/make_gate2_review.py`.
 - Ses/logo/çaydanlık referansı repoda `.b64` + `ASSETS.md` çözme.
 
 ## Colab plugini (2026-12-31)
