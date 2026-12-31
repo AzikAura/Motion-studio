@@ -11,6 +11,16 @@ Kurallar, varsayılanlar ve token bütçesi: repo kökündeki `AGENTS.md`
 **Yasak:** Başlangıçta bütün skilleri okumak/taramak. Aşağıdaki tablodan
 işe uyan en fazla 2-3 skilli seç, sadece onların SKILL.md'sini aç.
 
+**Yönlendirme protokolü (Aura kararı 2026-12-31):**
+1. Aura skill adı söylemez; işin türünü oku, tablodan gereken
+   en fazla 2-3 skill'i kendin seç ve çalıştır. Seçimi plan
+   özetinde tek satırla bildir, onay bekleme.
+2. Marka bağlamı sadece promptta açıkça yazarsa: @haqiqat.loyihasi
+   (bilim/koinot) veya @azik_aura / AI Barista (barista) ise
+   `haqiqat-content-system` de açılır. Yazılmamışsa hiçbir marka
+   varsayımı yok; o skill açılmaz.
+3. Kamolon/müşteri işi kendi brief'iyle yürür, marka skill'i karışmaz.
+
 ## Yönlendirme tablosu (skill → ne zaman)
 
 | Skill | Kullan |

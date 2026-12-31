@@ -3,6 +3,23 @@
 Telefondan Antigravity Remote Agents ile 9:16 motion video üretmek içindir.
 Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
 
+## Skill yönlendirme (profesyonel düzen, Aura kararı 2026-12-31)
+
+- Aura skill adı söylemek zorunda değildir. Her içerik işinde ajan,
+  işin türüne göre gereken skill'leri kendisi belirler ve çalıştırır:
+  önce `motion-director` tablosu, iş başına en fazla 2-3 skill.
+  Seçtiği skill'leri plan/storyboard özetinde tek satırla bildirir.
+- Marka bağlamı sadece Aura açıkça yazarsa devreye girer:
+  - "@haqiqat.loyihasi için" → bilim/koinot kimliği +
+    `haqiqat-content-system` kuralları.
+  - "@azik_aura için" / "AI Barista" → AI Barista kimliği +
+    `haqiqat-content-system` kuralları.
+  - Marka yazılmamışsa hiçbir marka varsayımı yapılmaz: haqiqat,
+    azik_aura, Kamolon veya müşteri kimliği, logosu, sloganı, kitle
+    verisi içeriğe taşınmaz. Kamolon/müşteri işi kendi brief'iyle yürür.
+- Belirsizlik markayı değiştirecekse (ör. hangi hesaba yayınlanacak)
+  üretimden önce tek soru sorulur; skill seçimi için soru sorulmaz.
+
 ## Token bütçesi (zorunlu, kaliteyi düşürmeden)
 
 - Önce `motion-director` skillindeki yönlendirme tablosuna bak; iş başına
