@@ -22,7 +22,7 @@ ilgili satırları oku).
 
 ## Birincil motor ve ağır skill'ler (Aura kararı 2026-12-31)
 
-- Varsayılan üretim motoru **bang-motion**; hyperframes/remotion sadece
+- Varsayılan üretim motoru **hyperframes**; bang-motion/remotion sadece
   özel durumda önerilir, gerekçe kartta tek satır. Seçim tartışması yok.
 - Ağır 5'li (huashu-art-motion, video-shotcraft, motionmaxxing, teardown,
   img2threejs) on-demand: kartta seçilirse maliyet satırına ilk kullanımda

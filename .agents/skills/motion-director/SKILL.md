@@ -34,7 +34,7 @@ fotogerçekçi mod + blender-photoreal-product. Modu brief belirler.
 |---|---|
 | reels-factory | Ham konuşma/seslendirme+metin/ürün briefi -> reels hattı (transkript/hook/kurgu/kinetik altyazı/ses/kapak/QA/master). 3B renderde factory değil fotogerçekçi mod |
 | kurgucu | Planlama/öneri katmanı: yeni brief'te önce öneri kartı (varyant+harmoni+maliyet), onay sonrası bu tabloyla üretim. Kucuk duzeltmede atlanir |
-| bang-motion | BİRİNCİL MOTOR (varsayılan): ana üretim: kinetik tipografi, seslendirme senkronu, tek HTML |
+| bang-motion | Özel durum (gerekçe tek satır): kinetik tipografi, seslendirme senkronu, tek HTML |
 | motion-art-direction | Sahne/stil yönü, görsel dil kararı |
 | animation-principles | Timing/easing/choreography ilkeleri |
 | motion-design | LottieFiles hareket ilkeleri |
@@ -55,7 +55,7 @@ fotogerçekçi mod + blender-photoreal-product. Modu brief belirler.
 | video-shotcraft | Ürün tanıtımı çekim tarifleri (16:9→9:16 uyarla) (on-demand: önce `bash scripts/install-heavy.sh video-shotcraft`) |
 | cinetic | Sinematik ürün lansman filmi |
 | cinetic-studio | Cinetic stüdyo iş akışı |
-| hyperframes | HTML/CSS/JS → MP4 (özel durum: gerekçe tek satır; varsayılan bang-motion) |
+| hyperframes | BİRİNCİL MOTOR (varsayılan): HTML/CSS/JS → MP4, şablon registry, Figma import |
 | hyperframes-cli | HyperFrames render komutları |
 | hyperframes-registry | HyperFrames bileşen kataloğu |
 | remotion-to-hyperframes | Remotion işini HyperFrames'e taşıma |
