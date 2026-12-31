@@ -74,7 +74,7 @@ işe uyan en fazla 2-3 skilli seç, sadece onların SKILL.md'sini aç.
 | pro-3d-animator | 3B storyboard/kamera/ses yonetmenligi |
 | make-the-film | Senaryo->film akisi, goruntu-ses senkron kurgu |
 | studio-script | 30-60sn reel senaryosu |
-| haqiqat-content-system | @haqiqat.loyihasi icerigi: konu/hook (Ozbekce banka)/senaryo/CTA/kapak kurallari, hesap verisi; bu hesabin her reel'inde once bunu oku |
+| haqiqat-content-system | SADECE promptta @haqiqat.loyihasi / @azik_aura / AI Barista acikca gecerse: konu/hook/senaryo/CTA kurallari. Diger hicbir video isinde acma |
 | ffmpeg-skill | Kurgu/renk tek komut (kes, birlestir, LUT, LUFS) |
 | colab-operator | Agir/fotogercekci render (Blender Cycles) Google Colab GPU'da; resmi plugin ile ajan notebooku kendisi baslatir/izler/indirir, bitince colab stop. Drive mount yok (AGENTS.md) |
 | scroll-3d-video | 3B web sahnesi -> deterministik timeline -> kare yakalama -> 9:16 video |

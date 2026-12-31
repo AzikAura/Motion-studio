@@ -1,6 +1,6 @@
 ---
 name: haqiqat-content-system
-description: Orchestrator for Aura's @haqiqat.loyihasi Instagram content system (Uzbek AI-barista + drink-science Reels). Use for topic/idea generation, hook writing and scoring, reel scripting, CTA/caption/cover, trend and competitor analysis, content calendar, and performance review for this account. In Motion Studio it routes production to motion-director and the pack's script/editing skills; strategy, analytics and publishing stay with Muse. Account context, Uzbek hook bank, script templates and the experiment log live in this skill's references/ and assets/.
+description: ONLY for Aura's two Instagram accounts @haqiqat.loyihasi (Uzbek science/space) and @azik_aura (AI Barista), and only when the prompt explicitly names one of those accounts or the AI Barista series. Topic/hook/script/CTA/cover rules and account data for those reels. NEVER use for Kamolon, client, or any other video work.
 ---
 
 # Haqiqat Content System — @haqiqat.loyihasi

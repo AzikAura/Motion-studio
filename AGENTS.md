@@ -74,10 +74,11 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
   Müzik altta kısık; geçişlerde whoosh/pop, sayılarda ding, finalde riser.
 - Türkçe/Özbekçe karakterleri birebir koru; logo/marka yazısı uydurma.
 - KAMOLON OSH: "5 xil osh — bir laganda", "OSH BIRLASHTIRADI".
-- @haqiqat.loyihasi içeriği üretiliyorsa önce
-  `.agents/skills/haqiqat-content-system/SKILL.md` + ilgili reference'ı oku:
-  kişisel AI-barista markası (Kamolon sadece bazen etiket/collab), Özbekçe
-  hook/senaryo/CTA, ilk 3 sn hook, AI etiketi, sonda gerçek kanıt.
+- Sadece promptta açıkça @haqiqat.loyihasi, @azik_aura veya AI Barista
+  serisi geçiyorsa `.agents/skills/haqiqat-content-system/SKILL.md` +
+  ilgili reference'ı oku (haqiqat=bilim/koinot, azik_aura=AI Barista,
+  Kamolon sadece bazen etiket/collab). Kamolon, müşteri veya başka
+  hiçbir video işinde bu skill'i açma; genel reel/hook isteği tetiklemez.
 - Eksik görsel/karakteri önce yerleşik görsel alt ajanıyla (Nano Banana)
   kendin üret, `assets/` altına koy; logo yine Aura'dan gelir.
 - Ağır/fotogerçekçi render (Blender Cycles): yerelde CPU ile
