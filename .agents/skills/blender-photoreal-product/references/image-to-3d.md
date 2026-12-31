@@ -23,7 +23,7 @@ re-material it in Blender. Researched 2026-12-31.
 
 1. Input: clean product photo, whole object visible, plain background
    if possible (remove background first). For Kamolon teapot:
-   `projects/kamolon-choyi/referans-caydanlik-aura.jpg`.
+   `projects/kamolon-choyi/referans-caydanlik.jpg (decode referans-caydanlik.jpg.b64 per ASSETS.md)`.
 2. Run Hunyuan3D 2.0 shape-only, export GLB/OBJ. Transparent glass is
    hard for image-to-3D: expect a solid silhouette — that is fine, we
    only need correct proportions (body, spout, handle, lid).
