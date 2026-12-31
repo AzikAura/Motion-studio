@@ -6,10 +6,11 @@ Instagram connector ile yeniden oku; buradaki baseline karşılaştırma içindi
 ## Kimlik
 
 - **Kullanıcı adı:** @haqiqat.loyihasi (değişmez; "haqiqat" marka sermayesi)
-- **Önerilen isim alanı:** Aura | AI Barista • Ichimliklar Haqiqati
-- **Konum:** Aura'nın kişisel AI-barista markası. Özbekçe bilim/koinot
-  sayfasından içecek bilimine köprü. Kamolon kimlik değil: Aura Kamolon'un
-  barında çalışıyor, Kamolon sadece ilgili içerikte bazen etiket/collab.
+- **Bölünme (Aura kararı 2026-12-31):** @haqiqat.loyihasi kendi konusunda
+  kalır (Özbekçe bilim/teknoloji/koinot, bio/isim değişmez); AI Barista
+  kişisel markası @azik_aura'dadır (bio: 🤖 AI Barista). Haqiqat keşif
+  motoru + azik_aura'ya trafik kaynağı; ayda 2 collab/story köprüsü.
+  Kamolon kimlik değil: sadece ilgili içerikte bazen etiket/collab.
 - **İçerik dili:** Özbekçe. AI-temalı, genelde AI ile üretilir; sonda
   gerçek içecek/Aura kanıtı.
 - **Takipçi:** 41.764 (2026-12-31), 61 gönderi, creator hesabı.
@@ -47,13 +48,12 @@ Instagram connector ile yeniden oku; buradaki baseline karşılaştırma içindi
 - Hedef metrikler: share rate, saves, skip rate <%50, takipçi-dışı Views
   payı, net takipçi pozitife dönüş, Profile Visits.
 
-## Geçiş planı (ilk ~60 gün)
+## İki hesap planı (Ocak 2027, detay: iki-hesap-30-gun-plani)
 
-- Karışım: **%50 içecek bilimi, %30 bar/perde arkası/tarif, %20 saf
-  bilim/koinot.** Bilim kitlesi sayfanın elinden alındığını hissetmemeli.
-- Tempo: haftada ~3 reel (ayda 10-12), vardiya içinde batch üretim;
-  tek izin günü harcanmaz.
-- Aylık utility formatı: içecek takvimi (gökyüzü takviminin içecek hali).
+- haqiqat: haftada 2 bilim reel'i (Salı+Cuma 07:30 testi), aylık gökyüzü
+  takvimi utility formatı. Üretim Muse/Neon, Aura ses/onay.
+- azik_aura: haftada 3 AI Barista reel'i (Pzt+Çar+Cmt), vardiya içi çekim.
+- 30 gün sonra karar kapısı: net takipçi, share/skip/save, collab Follows.
 - Saf tanıtım içerikleri önce trial reel ile test edilir.
 - Formül: **AI/3D hook + açıklama/tarif + sonda gerçek içecek/Aura kanıtı.**
 - Gerçekçi AI içerikte AI-info etiketi açılır. Menüde olmayan deney
