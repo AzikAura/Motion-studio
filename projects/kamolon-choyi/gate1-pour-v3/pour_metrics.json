@@ -1,0 +1,26 @@
+{
+  "mode": "render",
+  "gpu_backend": "OPTIX",
+  "gpu_devices": [
+    "Tesla T4"
+  ],
+  "res": "1080x1920",
+  "samples": 96,
+  "adaptive": 0.02,
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "exposure": -0.1,
+  "caustics_reflective": true,
+  "caustics_refractive": true,
+  "flip_res": 80,
+  "flip_hero_frame": 16,
+  "flip_verts": 20778,
+  "flip_leaks": 0,
+  "flip_bake_sec": 766.64,
+  "render_sec": 223.48,
+  "bytes": 2138269,
+  "vertical_coverage_pct": 69.1,
+  "fstop": 9.0,
+  "lens_mm": 68.0,
+  "output": "/content/pour_v3/syrup_pour_test.png"
+}
