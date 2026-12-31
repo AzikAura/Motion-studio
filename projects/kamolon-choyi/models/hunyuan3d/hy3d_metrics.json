@@ -1,0 +1,75 @@
+{
+  "model_id": "tencent/Hunyuan3D-2",
+  "subfolder": "hunyuan3d-dit-v2-0",
+  "license": "Tencent Hunyuan 3D 2.0 Community License",
+  "cutout_diff_pct": 0.13,
+  "total_sec": 652.5,
+  "candidates": [
+    {
+      "tag": "s42_ref",
+      "seed": 42,
+      "input": "refined",
+      "model_id": "tencent/Hunyuan3D-2",
+      "subfolder": "hunyuan3d-dit-v2-0",
+      "steps": 50,
+      "octree_resolution": 380,
+      "glb": "teapot_raw_s42_ref.glb",
+      "bytes": 13001324,
+      "vertices": 361122,
+      "faces": 722256,
+      "is_watertight": false,
+      "components": 10,
+      "euler_number": 7,
+      "extents": [
+        1.9975,
+        1.5722,
+        1.3497
+      ],
+      "sec": 71.88
+    },
+    {
+      "tag": "s1024_ref",
+      "seed": 1024,
+      "input": "refined",
+      "model_id": "tencent/Hunyuan3D-2",
+      "subfolder": "hunyuan3d-dit-v2-0",
+      "steps": 50,
+      "octree_resolution": 380,
+      "glb": "teapot_raw_s1024_ref.glb",
+      "bytes": 14123096,
+      "vertices": 392289,
+      "faces": 784570,
+      "is_watertight": true,
+      "components": 3,
+      "euler_number": 4,
+      "extents": [
+        1.9928,
+        1.6183,
+        1.3759
+      ],
+      "sec": 74.77
+    },
+    {
+      "tag": "s7777_ref",
+      "seed": 7777,
+      "input": "refined",
+      "model_id": "tencent/Hunyuan3D-2",
+      "subfolder": "hunyuan3d-dit-v2-0",
+      "steps": 50,
+      "octree_resolution": 380,
+      "glb": "teapot_raw_s7777_ref.glb",
+      "bytes": 13201544,
+      "vertices": 366683,
+      "faces": 733380,
+      "is_watertight": false,
+      "components": 12,
+      "euler_number": 9,
+      "extents": [
+        2.0016,
+        1.5557,
+        1.3469
+      ],
+      "sec": 76.3
+    }
+  ]
+}

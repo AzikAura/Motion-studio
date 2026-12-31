@@ -1,48 +1,53 @@
 # Handover — Kamolon Choyi (mevsim çayları 3B serisi, ilk bölüm)
 
-Son güncelleme: 2026-12-31 · Durum: Gate 2 v3 tamamlandı (`63/63`, `gate2-v3-review/`), Colab VM kapatıldı (`0` aktif oturum), **Aura Gate 2 v3 onayı bekliyor** (1000 karelik tam render başlatılmadı)
+Son güncelleme: 2026-12-31 · Durum: Fotogerçekçi mod v4 — Adım 1 (CC0 kütüphane) ve Adım 2 (Hunyuan3D 2.0 shape-only + Blender temizlik + Clay silüet kapısı, `clay-v4/`) tamamlandı, Colab VM kapatıldı (`0` aktif oturum), **Aura clay silüet onayı bekliyor** (Adım 3 materyal/lookdev/hero/tam render başlatılmadı)
 
 ## Durum
-- **Gate 2 v3 — 14 Bölüm + 2 sn `ch8` Hareket/Flicker Testi (2026-12-31, Colab T4 `gate2-v3`):**
-  - Onaylı Gate 1 v3 (`cb8e32f`) fizik/FLIP/AgX/caustics standardıyla `63/63` kare (`1080×1920`, 8-bit RGB PNG, `25 fps`) render edildi, `make_gate2_review.py` (`issues=[]`, `motion_mp4_ok=True`) doğrulandı ve **`colab stop -s gate2-v3` ile kapatıldı (`No active sessions found on server.`)**.
-  - Çıktılar (`projects/kamolon-choyi/gate2-v3-review/`): `gate2_contact_sheet.png` (`2.7M`), `ch9b_with_logo.png` (`1.5M`), `motion2s_s8_test.mp4` (`2.0M`, h264 `1080×1920`, `25 fps`, `50` kare, `2.00s`), `gate2_flicker_strip.png` (`1003K`), `gate2_summary.json`.
-  - Sahne/doku: `blender/kamolon_cycles_scene_v3.py`, `blender/kamolon_textures.py`, `blender/make_gate2_review.py` (`5a5ce06`).
-  - **Fizik & Bake Özeti:**
-    - Rigid Body (mesh collision): 4 mat portakal dilimi + 5 nane dalı, `violations=0`, `worst_wall_margin_mm=3.48`.
-    - 5 izole Mantaflow FLIP domain (`leaks=0`, `empty_bands=0`): `ch4a` (`res=72`, `18,208`v, `59.1s`), `ch4b` (`res=64`, `13,844`v, `332.4s`), `ch4c` (`res=64`, `14,736`v, `337.5s`), `ch4d` (`res=64`, `15,524`v, `342.1s`), `ch7` (`res=72`, `21,894`v, `72.7s`).
-  - **Render & Performans (`OPTIX` / `Tesla T4`, `64` sample, adaptive `0.025`, AgX Medium High Contrast `-0.10`, caustics refl+refr):**
-    - Genel ortalama (63 kare, `f=56` ilk `192.33s` OptiX compile dahil): **`25.55 sn/kare`** → 1000 kare **`7.10 saat`**.
-    - Kararlı ortalama (62 kare, `f=56` hariç; aralık `19.15–34.65s`): **`22.86 sn/kare`** → 1000 kare **`6.35 saat`** (13 bölüm ort. `24.08s` → `6.69s`; `ch8` 50 kare ort. `22.53s`).
-    - PNG boyutu: ort. `2.12 MB` (`1.91–2.18 MB`), 125 karelik tahmini tar paketi `252.7 MB`.
-  - **Flicker Testi (`f750..799`, 49 çift):**
-    - `matte_bg_mean_luma_diff = 1.152/255`, `matte_bg_p95_luma_diff = 1.654/255` (üstteki `BUG'` önünde yükselen buhar bulutu + kamera orbit etkisi; `f776..779` şeridinde sert OIDN kaynaması yok).
-    - `hero_steam_mean_luma_diff = 5.297/255`, `hero_steam_p95_luma_diff = 26.245/255` (bilinçli orbit + buhar hareketi).
-  - **Tek-geçiş Görsel QA Notları (Aura'ya dürüstçe bildirildi):**
-    - Güçlü yanlar: 14 bölümde farklı açılar (`46–78mm`), zengin koyu stüdyo + ceviz masa, kesintisiz FLIP dökümler, temiz cam kırılması, net 512px `KAMOLON OSH` logosu (`ch9b`).
-    - Küçük tipografi/kompozisyon notları (tam render öncesi istenirse rötuşlanabilir): `ch1` (`ISITMA`) alt kenarı çaydanlık/buhar çubuğu arkasında; `ch3` (`3g`) tokmak sapıyla ortadan örtülü; `ch4a/b/d` (`30ml`) jigger kenarıyla kısmen temas/kesilme (`ch4d` sağ kenarı kesik); `ch7` (`QAYNOQ`) sağ ucu ibrik ucuna dokunuyor; `ch8` altın kapak havada eğik süzülüyor; `make_gate2_review.py` alt etiketlerinde birkaç hücre sınırı dar (`f150/222/482/848`).
-- **Gate 1 v3 (ONAYLANDI, `cb8e32f`):** `projects/kamolon-choyi/gate1-pour-v3/syrup_pour_test.png` (`96` sample, `OPTIX`, `res=80`, `20,778`v, `leaks=0`, `violations=0`, `69.1%` doluluk). Aura `"Onaylıyorum"` verdi.
-- **Arşiv:** Gate 2 v2 (`671a753`, `gate2-v2-review/`) reddedildi. Eski sürümler: v1 `output/kamolon-choyi-claude.mp4`, v2 Three.js `output/kamolon-choyi-claude-v2.mp4`.
+- **Fotogerçekçi v4 — Adım 1: CC0 Asset Kütüphanesi (2026-12-31):**
+  - Komut: `python3 .agents/skills/blender-photoreal-product/scripts/fetch_cc0_assets.py --dest assets/cc0 --res 2k`
+  - Çıktı: **`assets/cc0/` (`154` dosya, `260 MB` / `249M` disk; git dışı)**, manifest: `assets/cc0/manifest.json`.
+  - Kaynak / Lisans: **Poly Haven (`https://polyhaven.com`) — CC0 (`https://polyhaven.com/license`)**, ticari kullanım serbest.
+  - Doğrulanan temel assetler: `comfy_cafe_2k.hdr`, `kitchen_wood/`, `american_walnut_veneer/`, `wine_bottles_01/`, `tea_set_01/`.
+- **Kalite Hedef Referansları (`projects/kamolon-choyi/referans/`, 7 dosya çözüldü, git dışı):**
+  - `01-buhar-isitma` … `07-final-buhar` (ilham seviyesi; kompozisyon birebir kopyalanmaz). **Hero kare hedefi: `04-jigger-kirmizi`.**
+- **Fotogerçekçi v4 — Adım 2: Hunyuan3D 2.0 Shape-Only Baz Mesh + Blender Clay Kapısı (2026-12-31):**
+  - Girdi: `referans-caydanlik.jpg` (SHA256 `36749747...622f`; 3. parti siteye yüklenmedi, sadece Colab VM'de çalıştırıldı).
+  - Model / Lisans: **`tencent/Hunyuan3D-2` (`hunyuan3d-dit-v2-0`, shape-only, Paint/doku aşaması yok)** — **Tencent Hunyuan 3D 2.0 Community License** (Özbekistan'da ticari kullanım izinli; <1M MAU).
+  - Colab T4 (`hy3d-teapot`): 3 aday (`s42_ref`, `s1024_ref`, `s7777_ref`; `steps=50`, `octree=380`, `FlashVDM`). Seçilen: **`s7777_ref`** (`76.3 sn`, `366,683`v, `733,380`f, `13 MB`, emzik/kulp hizası ~180° simetrik, açık kulp halkası). **`colab stop -s hy3d-teapot` doğrulandı (`No active sessions found on server.`).**
+  - Blender 4.2.22 LTS temizlik (`blender/clean_teapot_clay.py`):
+    - Voxel Remesh (`0.00075 m`, `euler=0`, `0` non-manifold, `1` parça) → Decimate (`~40k`) → `MildSmooth`.
+    - Boyutlar: **`0.1813 × 0.1245 × 0.1437 m`** (gövde çapı `~12.4 cm`, boyun `~7.2 cm`).
+    - Parça ayrımı (`Kamolon_Teapot`): `Teapot_Body` (açık ağız + düz `bisect_plane` açık emzik + **`2.8 mm` Solidify iç duvar**, `60,470`v, `0` non-manifold, `0` boundary), `Teapot_Handle` (katı halka kulp `+X`, `4,243`v, `0` non-manifold, `0` boundary), `Teapot_Lid` (`z=0.108 m` düz alt + `4.5 mm` iç oturtma dudağı, `6,760`v, `EdgeSplit` keskin faset).
+  - Çıktılar: `models/kamolon_teapot_clean.blend`, `models/kamolon_teapot_clean.glb`, `models/hunyuan3d/teapot_raw_s7777_ref.glb`, `models/hunyuan3d/hy3d_metrics.json`, `clay-v4/clay_vs_ref.png`, `clay-v4/clay_multiview.png`, `clay-v4/teapot_mesh_audit.json`.
+  - **Dürüst Clay Silüet Notları (Aura'ya bildirildi):**
+    - Güçlü: geniş gövde, kısa geniş boyun, kalın kısa açık emzik solda, açık halka kulp sağda (180°), kapak ayrımı + iç oturtma dudağı + `2.8 mm` iç duvar net.
+    - Küçük farklar: omuz ortasında çay çizgisinden gelen hafif yatay kıvrım/iz; topuz kesimli kristal faset yerine yuvarlak (Adım 3'te istenirse kesimli kristal topuz eklenebilir); emzik ağzı kenarı ve kulp-boyun birleşiminde mikro voxel çentikleri; boyun fotoğraftan ~4–5 mm daha uzun, kulp orta kavis biraz daha ince.
+- **Önceki Varyantlar (silinmedi, karşılaştırma için korunuyor):**
+  - Gate 2 v3 (`59d14e5`, `gate2-v3-review/`): `63/63` kare (`22.86 sn/kare` kararlı), **fotogerçekçi modda reddedildi/arşivlendi**.
+  - Gate 1 v3 (`cb8e32f`, `gate1-pour-v3/`): tek şurup dökme testi.
+  - Gate 2 v2 (`671a753`, `gate2-v2-review/`): reddedildi.
+  - Eski videolar: v1 `output/kamolon-choyi-claude.mp4`, v2 Three.js `output/kamolon-choyi-claude-v2.mp4`.
 - Kaggle kuyruğu terk edildi (2026-12-31): render yolu sadece Colab.
 
 ## Kararlar
-- GPU render: `colab` CLI (`colab-operator`) ile otomatik; token sadece VM keyring'inde (`600`). Her iş bitiminde MUTLAKA `colab stop`. Drive mount yok; yerel disk checkpoint + `[SKIP]` resume.
-- **Onay kapısı:** Gate 2 v3 (`gate2-v3-review/gate2_contact_sheet.png` + `motion2s_s8_test.mp4`) Aura tarafından açıkça onaylanmadan 1000 karelik tam render başlatılmaz.
-- Tam render onaylanırsa: 1000 kare, 25 fps, master crf 17-18 (`output/kamolon-choyi-cycles.mp4`), önizleme kopyası yok; seslendirme Aura'nın kaydı (37.8 sn, 1.00×), SFX + ducked müzik, -14 LUFS, 512px logo aynen + `OSH BIRLASHTIRADI`.
+- **Fotogerçekçi mod (`AGENTS.md` + `blender-photoreal-product`):** normal motion kuralları bu işi ezemez; dev tipografi/ölçü yazısı/düz fon/sert ufuk YASAK; ücretli servis/asset yok; referans fotoğraflar 3. parti siteye yüklenmez.
+- GPU render: `colab` CLI (`colab-operator`); her iş bitiminde MUTLAKA `colab stop`. Drive mount yok.
+- **Onay kapısı:** `clay-v4/clay_vs_ref.png` Aura tarafından onaylanmadan Adım 3 (kit cam/sıvı/yoğuşma + CC0 PBR tezgah + `comfy_cafe` HDRI + çilek püresi hero `1080×1920`, `192–256` sample, `realistic` kör inceleme `>=16/20`) veya bölüm/Gate/tam render başlatılmaz.
 - Ücretsiz araç şartı; uydurma yazı/logo yok.
 
 ## Sıradaki adım
-1. Aura Gate 2 v3 onayı (`gate2-v3-review/`) — isterse yukarıdaki küçük tipografi / `ch8` kapak / `softbox` rötuşlarını önce uygula.
-2. Onaylanırsa Colab T4'te 1000 kare tam render (tek `scene_baked.blend` + checkpoint/resume, tahmini ~`6.35 saat` kararlı render + ~19 dk bake) → ses/müzik montaj (-14 LUFS) → `output/kamolon-choyi-cycles.mp4` commit + GitHub indirme linki + `handover.md` güncelle.
+1. Aura **`clay-v4/clay_vs_ref.png`** clay silüet onayı (veya farklı seed / topuz·omuz rötuş talebi).
+2. Onaylanırsa **Adım 3:** `kamolon_teapot_clean.blend` üzerine kit cam/sıvı/yoğuşma/altın/kristal materyalleri + `assets/cc0` PBR tezgah, `comfy_cafe_2k.hdr`, şişe/set modelleri + softbox/backlit buhar rigi ile `04-jigger-kirmizi` hedefli çilek püresi pour hero karesi (`1080×1920`, `192–256` sample, Colab T4) → `realistic` kör inceleme (`>=16/20` olmadan onay isteme) → en büyük 3 kusur düzelt → aynı kamera tekrar render → Aura onayı.
 
 ## Açık sorunlar / bekleyenler
-- Tipografi yerleşim rötuş kararı (`ch1`, `ch3`, `ch4a/b/d`, `ch7`) ve `ch8` süzülen kapak tercihi Aura onayına bağlı.
+- Adım 3'te kristal topuzun fasetli cam geometriyle değiştirilip değiştirilmeyeceği ve hafif omuz izinin yumuşatılması Aura kararına bağlı.
 - Final miksinde ses seviyesi -14 LUFS'a getirilecek.
-- `1000` karelik tam render tek `T4` ile ~`6.35 saat` sürer; oturum bölünürse `scene_baked.blend` ve batch checkpoint/resume (`[SKIP]`) kullanılmalı.
 
 ## Varlıklar
-- Reçete + stil: `README.md`; storyboard: `STORYBOARD.md`; plan: `plan.md`.
-- Gate 2 v3 inceleme: `gate2-v3-review/`; Gate 1 v3: `gate1-pour-v3/`.
-- Sahne/doku/inceleme: `blender/kamolon_cycles_scene_v3.py`, `blender/kamolon_textures.py`, `blender/make_gate2_review.py` (eski: `kamolon_cycles_scene.py`, `kamolon_pour_test.py`).
+- Reçete + stil: `README.md`; storyboard: `STORYBOARD.md`; plan: `plan.md`; kalite hedefleri: `referans/README.md`.
+- Fotogerçekçi v4 modeller/clay: `models/kamolon_teapot_clean.blend`, `models/hunyuan3d/teapot_raw_s7777_ref.glb`, `clay-v4/`.
+- Eski Gate/sahne: `gate2-v3-review/`, `gate1-pour-v3/`, `blender/kamolon_cycles_scene_v3.py`, `blender/hero_photoreal_test.py`.
+- CC0 kütüphane: `assets/cc0/` (`manifest.json`, git dışı, Poly Haven CC0).
 - Ses/logo/çaydanlık referansı repoda `.b64` + `ASSETS.md` çözme.
 
 ## Colab plugini (2026-12-31)

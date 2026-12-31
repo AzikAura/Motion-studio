@@ -1,0 +1,66 @@
+{
+  "input_glb": "projects/kamolon-choyi/models/hunyuan3d/teapot_raw_s7777_ref.glb",
+  "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "voxel_m": 0.00075,
+  "solidify_thickness_m": 0.0028,
+  "lid_seam_z_m": 0.108,
+  "lid_r_cut_m": 0.046,
+  "pure_body_radius_m": 0.0622,
+  "bbox_lo_m": [
+    -0.0923,
+    -0.0622,
+    0.0
+  ],
+  "bbox_hi_m": [
+    0.089,
+    0.0622,
+    0.1437
+  ],
+  "dimensions_m": [
+    0.1813,
+    0.1245,
+    0.1437
+  ],
+  "post_remesh": {
+    "verts": 155954,
+    "edges": 311908,
+    "faces": 155954,
+    "euler": 0,
+    "components": 1,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0
+  },
+  "parts": {
+    "Teapot_Body": {
+      "verts": 60470,
+      "edges": 179215,
+      "faces": 118747,
+      "euler": 2,
+      "components": 2,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0
+    },
+    "Teapot_Handle": {
+      "verts": 4243,
+      "edges": 12637,
+      "faces": 8396,
+      "euler": 2,
+      "components": 1,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0
+    },
+    "Teapot_Lid": {
+      "verts": 6760,
+      "edges": 18236,
+      "faces": 11476,
+      "euler": 0,
+      "components": 5,
+      "non_manifold_edges": 1200,
+      "boundary_edges": 1200
+    }
+  }
+}
