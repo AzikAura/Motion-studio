@@ -18,6 +18,7 @@ dev yazı, tek QA). 3B renderli/fotogerçekçi video = AGENTS.md
 fotogerçekçi mod + blender-photoreal-product. Modu brief belirler.
 
 **Yönlendirme protokolü (Aura kararı 2026-12-31):**
+0. Yeni brief'te önce `kurgucu` öneri kartı; onaylanan varyantın skill listesi kilitlenir.
 1. Aura skill adı söylemez; işin türünü oku, tablodan gereken
    kadar skill'i kendin seç ve aşamalı çalıştır. Seçimi plan
    özetinde tek satırla bildir, onay bekleme.
@@ -31,6 +32,7 @@ fotogerçekçi mod + blender-photoreal-product. Modu brief belirler.
 
 | Skill | Kullan |
 |---|---|
+| kurgucu | Planlama/öneri katmanı: yeni brief'te önce öneri kartı (varyant+harmoni+maliyet), onay sonrası bu tabloyla üretim. Kucuk duzeltmede atlanir |
 | bang-motion | Ana üretim: kinetik tipografi, seslendirme senkronu, tek HTML |
 | motion-art-direction | Sahne/stil yönü, görsel dil kararı |
 | animation-principles | Timing/easing/choreography ilkeleri |

@@ -31,6 +31,11 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
   - Marka yazılmamışsa hiçbir marka varsayımı yapılmaz: haqiqat,
     azik_aura, Kamolon veya müşteri kimliği, logosu, sloganı, kitle
     verisi içeriğe taşınmaz. Kamolon/müşteri işi kendi brief'iyle yürür.
+- KURGUCU: yeni video brief'inde plan aşamasında veya Aura
+  "kurgucu / öneri ver / hangi skill'ler lazım / harmonla" derse önce
+  `.agents/skills/kurgucu/SKILL.md` çalışır: 2-3 varyant öneri kartı
+  (stil harmonisi, açılacak/elenen skill'ler, token maliyeti, risk),
+  Aura onaylamadan üretim yok. Küçük düzeltmede kart atlanır.
 - Aura "figma blender stili" derse `.agents/skills/figma-blender-style/`
   dilini uygula (Figma layout + Blender tek hero + motion ritmi;
   ilham, kopya yok) ve figma + blender skill'lerini kendin seç.
