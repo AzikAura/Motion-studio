@@ -40,6 +40,13 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
   dilini uygula (Figma layout + Blender tek hero + motion ritmi;
   ilham, kopya yok) ve figma + blender skill'lerini kendin seç.
   Photoreal ürün işinde bu stil poster yasağını ezmez.
+- BİRİNCİL MOTOR bang-motion (Aura kararı 2026-12-31): varsayılan
+  üretim motoru bang-motion; hyperframes/remotion sadece özel durumda
+  (React bileşen yeniden kullanımı, HyperFrames'a özgü şablon vb.),
+  gerekçe plan özetinde/kartta tek satır. Seçim tartışması yapılmaz.
+- Ağır 5'li skill (huashu-art-motion, video-shotcraft, motionmaxxing,
+  teardown, img2threejs) bootstrap'ta kurulmaz; lazım olunca önce
+  `bash scripts/install-heavy.sh <skill>` çalıştır, sonra aç.
 - Belirsizlik markayı değiştirecekse (ör. hangi hesaba yayınlanacak)
   üretimden önce tek soru sorulur; skill seçimi için soru sorulmaz.
 

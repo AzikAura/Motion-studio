@@ -38,15 +38,15 @@ skill'lerin dosyası açılmaz. Envanter 2026-12-31: Motion Studio
 | motion-design-craft | Kurgu zevki, pacing | D | yukarı |
 | animation-principles | Timing/easing | D | motion-design ile birini seç |
 | motion-design | Lottie hareket ilkeleri | O | yukarı |
-| motionmaxxing | AI slop kırma kalite geçişi | Y | Sadece final kalite geçişinde |
-| huashu-art-motion | 35 sanat stili | Y | Tek stil seç, dosyayı tarama |
+| motionmaxxing | AI slop kırma kalite geçişi | Y | on-demand (install-heavy) | Sadece final kalite geçişinde |
+| huashu-art-motion | 35 sanat stili | Y | on-demand (install-heavy) | Tek stil seç, dosyayı tarama |
 | cinetic / cinetic-studio | Sinematik lansman filmi | Y/O | video-shotcraft ile birini seç |
-| video-shotcraft | Ürün çekim tarifleri | Y | yukarı |
+| video-shotcraft | Ürün çekim tarifleri | Y | on-demand (install-heavy) | yukarı |
 | style-sampling | Referanstan palet/stil | D | rea-video ile birini seç |
 | rea-video / reverse-any-video | Referans sökme/yeniden kurma | O/D | Kopya sınırı: ilham |
 | explainer-video | Açıklayıcı yapı | D | talking-head ile duruma göre |
 | agent-wrapped / slideshow | Wrapped/slayt formatı | O/D | Format işi ise |
-| teardown | 3D patlatılmış görünüm | Y | Özel iş |
+| teardown | 3D patlatılmış görünüm | Y | on-demand (install-heavy) | Özel iş |
 
 ## Sahne / kurgu / görsel
 
@@ -59,7 +59,7 @@ skill'lerin dosyası açılmaz. Envanter 2026-12-31: Motion Studio
 | rembg-background-cutouts | Cutout/masking | D | |
 | media-use | Malzeme işleme | O | ffmpeg-essentials ile birini seç |
 | figma | Figma tasarımını videoya taşı | D | figma-blender-style ile birlikte |
-| img2threejs | Foto→3D model | Y | Hunyuan3D/Colab alternatifi |
+| img2threejs | Foto→3D model | Y | on-demand (install-heavy) | Hunyuan3D/Colab alternatifi |
 | unrender | Foto→Blender sahne | Y | photoreal hat içinde |
 | pro-3d-animator | 3B storyboard/kamera | Y | blender-camera ile birini seç |
 | gsap-* (5 skill) | GSAP animasyon kodu | D-O | Sadece gereken alt skill |

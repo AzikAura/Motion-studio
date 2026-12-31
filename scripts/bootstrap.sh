@@ -2,7 +2,9 @@
 # Motion Studio bootstrap — Antigravity Remote Agents (bulut) icin.
 # Her yeni bulut sohbetinde .agents/environment.json bunu calistirir.
 # Upstream skillleri proje icine (.agents/skills) upstream repolardan kurar
-# (2026-12-31: toplam 80 skill; custom olanlar repoda commitli).
+# (2026-12-31: bootstrap 75 skill kurar; agir 5'li on-demand
+# scripts/install-heavy.sh ile ilk kullanimda kurulur, toplam 80;
+# custom olanlar repoda commitli).
 # Custom skilller (motion-director, kurgucu, reels-factory,
 # figma-blender-style, voice-sync, gemini-tts, scroll-3d-video,
 # haqiqat-content-system, blender-photoreal-product)
@@ -10,9 +12,8 @@
 # origin/main'den tazeler. kaggle-gpu-render DEVRE DISI (2026-12-31,
 # Aura karari): bootstrap kurmaz/guncellemez, GPU render yolu Colab'dir
 # (AGENTS.md). Klasor repoda arsiv olarak durur, kullanilmaz.
-# (bang-motion, 6 iArt, 6 Remotion, 5 GSAP, motion-design, video-shotcraft,
-#  10 HyperFrames, 8 kurgu/ses, motionmaxxing, 2 cinetic, rea-video,
-#  teardown, huashu-art-motion, img2threejs, caveman (lite, token),
+# (bang-motion (birincil motor), 6 iArt, 6 Remotion, 5 GSAP, motion-design,
+#  10 HyperFrames, 8 kurgu/ses, 2 cinetic, rea-video, caveman (lite, token),
 #  planning-with-files, 8 Blender (EL4CTEO: core/hardsurface/PBR/lighting/
 #  rendering/simulation/camera/compositing),
 #  unrender (foto->Blender Cycles), pro-3d-animator (3B yonetmenlik/ses),
@@ -20,6 +21,9 @@
 #  Hepsi MIT/Apache, ucretsiz; Redshift/ucretli arac yok.
 #  video-talkcraft lisans nedeniyle yok.
 #  Ayrica RTK binary (.tools/rtk): uzun komut ciktisini kisaltir.
+#  Agir 5'li (huashu-art-motion, video-shotcraft, motionmaxxing, teardown,
+#  img2threejs, ~190 MB referans medya) bootstrap'ta YOK: ilk kullanimda
+#  bash scripts/install-heavy.sh <skill> ile kurulur (Aura karari 2026-12-31).
 #  Real-ESRGAN, Rhubarb, mg-styles-15, three.quarks, WebGL Fluid skill degil;
 #  scripts/install-tools.sh ile ihtiyac aninda kurulur.)
 # INCREMENTAL: klasoru zaten var olan skill atlanir; mevcut sohbette tekrar
@@ -88,8 +92,6 @@ install_group greensock/gsap-skills \
 
 install_group LottieFiles/motion-design-skill motion-design
 
-install_group Vincentwei1021/video-shotcraft video-shotcraft
-
 install_group heygen-com/hyperframes \
   hyperframes hyperframes-cli hyperframes-registry media-use \
   style-sampling slideshow reverse-any-video remotion-to-hyperframes \
@@ -100,17 +102,9 @@ install_group iamaanahmad/agents-video-editing-skills \
   vertical-shorts video-qa motion-design-craft \
   tonejs-programmatic-audio ffmpeg-essentials
 
-install_group Tejashmakwana/motionmaxxing motionmaxxing
-
 install_group Leonxlnx/cinetic cinetic cinetic-studio
 
 install_group JuneYaooo/rea-video rea-video
-
-install_group elvarofficial/teardown teardown
-
-install_group alchaincyf/huashu-art-motion huashu-art-motion
-
-install_group img2threejs/img2threejs img2threejs
 
 install_group JuliusBrussee/caveman caveman
 
