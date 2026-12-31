@@ -75,7 +75,7 @@ işe uyan en fazla 2-3 skilli seç, sadece onların SKILL.md'sini aç.
 | make-the-film | Senaryo->film akisi, goruntu-ses senkron kurgu |
 | studio-script | 30-60sn reel senaryosu |
 | ffmpeg-skill | Kurgu/renk tek komut (kes, birlestir, LUT, LUFS) |
-| Colab notebook (skill degil) | Agir/fotogercekci render (Blender Cycles) Google Colab GPU'da; ajan notebooku repoya hazirlar, Aura T4 secip Run all yapar. Drive mount yok, cikti yerel disk + indirme hucresi (AGENTS.md) |
+| colab-operator | Agir/fotogercekci render (Blender Cycles) Google Colab GPU'da; resmi plugin ile ajan notebooku kendisi baslatir/izler/indirir, bitince colab stop. Drive mount yok (AGENTS.md) |
 | scroll-3d-video | 3B web sahnesi -> deterministik timeline -> kare yakalama -> 9:16 video |
 | threejs-fundamentals/materials/lighting/animation | Three.js sahne/materyal/isik/animasyon (scroll-3d-video ile) |
 | caveman | Rapor/storyboard kısaltma (sadece LITE mod) |
@@ -123,7 +123,10 @@ kare kare yakala, ffmpeg ile 1080x1920 30fps master. Cam transmission
 headless'ta opak cikar; seffaf materyal kullan, once tek kare test et.
 
 ## GPU render: Colab (Kaggle devre disi, Aura 2026-12-31)
-Agir Cycles render tek yolu Google Colab notebook'udur; akis
+Agir Cycles render tek yolu Google Colab'dir; resmi colab-operator
+plugini bootstrap ile otomatik kurulur, ajan notebooku kendisi
+baslatir/izler/indirir ve bitince colab stop yapar. Ilk OAuth
+onayini Aura bir kez verir; token repo/sohbete yazilmaz. Akis
 AGENTS.md "GPU render yolu" bolumunde. Kaggle kuyrugu terk edildi:
 kaggle-gpu-render skillini secme/okuma/calistirma, Kaggle'i
 alternatif olarak onerme. Aura acikca geri almadikca bu kural gecerli.

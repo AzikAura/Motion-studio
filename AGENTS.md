@@ -88,16 +88,28 @@ kuyruk izleme/bekleme, Kaggle'ı alternatif olarak önerme.
 `kaggle-gpu-render` skilli repoda durur ama DEVRE DIŞIDIR; seçme,
 okuma, çalıştırma.
 
-Ağır render akışı:
+Ağır render akışı (resmi Colab plugini, Aura kararı 2026-12-31):
+Bootstrap, Google'ın resmi `google-colab-cli` pluginini otomatik kurar
+(`colab-operator` skilli + `colab` CLI; `agy` varsa
+`agy plugin install https://github.com/googlecolab/google-colab-cli`).
+3D/ağır render gerektiğinde ajan notebook'u kendisi başlatır:
 1. Ajan sahne kodunu ve Colab notebook'unu repoya hazırlar/commit'ler
    (örnek: `projects/kamolon-choyi/colab_gate2_render.ipynb`).
-2. Aura notebook'u açar, GPU seçer (T4), Run all yapar; sekme render
-   bitene kadar açık kalır. Ajan Aura'nın hesabında işlem yapmaz.
+2. `colab-operator` skillini oku; `colab new -s <ad> --gpu T4` ile
+   oturum aç, `colab exec -s <ad> -f <notebook.ipynb>` ile çalıştır,
+   `colab status/log` ile izle, çıktıyı `colab download` ile indir,
+   iş bitince MUTLAKA `colab stop -s <ad>` (birim yanmasın).
+   Aura'nın elle Run all yapması gerekmez.
+3. İlk kullanımda OAuth onayı gerekir: ajan onay ekranını/URL'yi
+   Aura'ya bildirir, onayı Aura bir kez verir. Token asla repo'ya,
+   sohbete veya loga yazılmaz. Onay yoksa/CLI çalışmazsa yedek yol:
+   Aura notebook'u açar, T4 seçer, Run all yapar.
 3. Notebook'ta Drive mount YOK (bağlanma aşamasında takılıyor):
    çıktı Colab yerel diskine (`/content/...`) kare kare checkpoint
    ile yazılır, koparsa biten kareler atlanıp resume edilir.
-4. Sonda indirme hücresi: kareler tar/zip + contact sheet + özet
-   dosyaları `files.download` ile indirilebilir olur.
+4. Sonda indirme: kareler tar/zip + contact sheet + özet dosyaları
+   ajan tarafından `colab download` ile alınır (yedek yolda
+   `files.download` hücresi de kalır).
 5. Uzun renderdan önce test karesi/Gate onayı Aura'dan alınır;
    onay olmadan tam render başlatılmaz.
 

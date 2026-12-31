@@ -139,6 +139,32 @@ install_group CloudAI-X/threejs-skills \
   threejs-lighting threejs-textures threejs-animation \
   threejs-postprocessing threejs-shaders
 
+# Resmi Google Colab plugini: ajan render notebookunu kendisi
+# baslatir/izler/indirir (AGENTS.md GPU render yolu). Skill upstream'den,
+# CLI uv ile; agy varsa plugin de kurulur. Basarisiz olursa bootstrap
+# yine tamamlanir, ajan elle Run all yoluna doner.
+install_group googlecolab/google-colab-cli colab-operator
+if command -v colab >/dev/null 2>&1; then
+  echo "atlandi (zaten kurulu): colab CLI" >> "$LOG"
+else
+  if ! command -v uv >/dev/null 2>&1; then
+    curl -LsSf https://astral.sh/uv/install.sh | sh >> "$LOG" 2>&1 || true
+    export PATH="$HOME/.local/bin:$PATH"
+  fi
+  if command -v uv >/dev/null 2>&1; then
+    uv tool install -q google-colab-cli >> "$LOG" 2>&1 \
+      && echo "colab CLI kuruldu" >> "$LOG" \
+      || echo "UYARI: colab CLI kurulamadi; elle Run all yolu gecerli." >> "$LOG"
+  else
+    echo "UYARI: uv yok; colab CLI atlandi." >> "$LOG"
+  fi
+fi
+if command -v agy >/dev/null 2>&1; then
+  agy plugin install https://github.com/googlecolab/google-colab-cli >> "$LOG" 2>&1 \
+    && echo "agy colab plugini kuruldu" >> "$LOG" \
+    || echo "UYARI: agy plugin kurulumu basarisiz (CLI yolu yeterli)." >> "$LOG"
+fi
+
 # RTK (rtk-ai/rtk, Apache-2.0 cekirdek = rtk-oss): uzun komut ciktisini
 # (ffmpeg/npm/git/test loglari) model gormeden kisaltir; hata satirlari
 # korunur. Indirme basarisiz olursa bootstrap yine de tamamlanir.

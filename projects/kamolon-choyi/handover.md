@@ -50,3 +50,10 @@ Son güncelleme: 2026-12-31 · Durum: Gate 2 tamam, Aura onayı bekliyor
 - Reçete + stil: `README.md`; storyboard: `STORYBOARD.md`;
   plan: `plan.md`; Gate 2 notebook: `colab_gate2_render.ipynb`.
 - Ses/logo/çaydanlık referansı repoda `.b64` + `ASSETS.md` çözme.
+
+## Colab plugini (2026-12-31)
+- Resmi google-colab-cli plugini sisteme eklendi: bootstrap her yeni
+  sohbette colab-operator skilli + colab CLI kurar (agy varsa plugin).
+  Ajan render notebook'unu kendisi başlatır/izler/indirir, bitince
+  colab stop. İlk OAuth onayını Aura bir kez verir; token repo/sohbete
+  yazılmaz. Onay yoksa yedek: Aura elle T4 + Run all.
