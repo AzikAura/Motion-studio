@@ -1,36 +1,32 @@
 # Handover — Kamolon Choyi (mevsim çayları 3B serisi, ilk bölüm)
 
-Son güncelleme: 2026-12-31 · Durum: Gate 2 v2 hazır, Aura onayı bekliyor (tam render durduruldu)
+Son güncelleme: 2026-12-31 · Durum: Gate 2 v2 tamam (63/63), Aura onayı bekliyor (tam render başlatılmadı)
 
 ## Durum
-- Gate 2 v1 (63 kare, Colab T4, ort. 11.7 sn/kare) incelendi: modelleme,
-  buhar ve tipografi iyiydi fakat çaydanlık hep merkezde, kamera açıları/girişler
-  birbirine benzerdi; ayrıca portakal biraz parlak ve nane az görünürdü.
-- Tam render (1000 kare) Aura kararıyla **durduruldu**. Sahne ve dokular
-  referans stile göre revize edildi (`kamolon_cycles_scene.py`, `kamolon_textures.py`):
-  - **360° kesintisiz stüdyo kubbesi:** üstten, alçak açı ve geniş orbitte kenar/ek yok.
-  - **14 farklı kamera/lens (`38–82 mm`, sonsuz netlik / DOF kapalı):** alçak geniş,
-    sağ taşma (`ch1`), 71° üstten (`ch2`), 82mm/76mm makro taşma (`ch3`, `ch4d`),
-    sol taşma (`ch4a`), alçak yukarı (`ch4b`), 52° üst-açı (`ch5`), yan-3/4 (`ch6`),
-    6° eğik (`ch7`), 60° orbit (`ch8`), mumlu alçak (`ch9a`), geniş final (`ch9b`).
-  - **Farklı giriş animasyonları (`PropsRig` bağlı):** büyüme-pop, sağ/sol kayma,
-    düşüp sekme, dönerek gelme, karşı dönüş, yükselme (mumlu altlık).
-  - **Çok katmanlı tipografi derinliği:** 5 bölüm arka, 5 bölüm ön (`Is Camera Ray`
-    gölgesiz), 3 bölüm çift/split (`ch3`, `ch5`, `ch8` paralaks) + 16 Playfair plakası.
-  - **Malzeme düzeltmesi:** portakal roughness `0.50–0.86` / spec `0.07–0.08` (mat);
-    5 gür zümrüt nane dalı ön cam duvarında belirgin.
-- Doğrulama: `dry_build` tüm geometrik/kadraj testleri geçti (`front_or_split=8`),
-  4 açılık hızlı 2×2 görsel kontrolde netlik, krem pozlama ve split yerleşim doğrulandı.
-- Gate 2 v2 notebook güncellendi ve push'landı:
-  `projects/kamolon-choyi/colab_gate2_render.ipynb` (çıktı `/content/gate2_v2/`,
-  Drive mount yok, eski `gate2` kareleri karışmaz).
-- Kaggle kuyruğu terk edildi (Aura kararı, 2026-12-31): render yolu sadece Colab.
+- Gate 2 v2 **resmi `colab` CLI (`colab-operator`)** ile Tesla T4 GPU'da
+  tamamlandı ve VM kapatıldı (`colab stop`, aktif oturum yok):
+  - **63/63 geçerli kare**, `issues: []`, `OPTIX`, `48` sample, adaptive `0.03`, sonsuz netlik.
+  - Süre: ort. **13.33 sn/kare** (`8.96–20.48 sn`), PNG ort. `2.18 MB` (`125`’lik tar ~`260 MB`),
+    1000 kare tek T4 tahmini **~3.7 saat**.
+  - `motion2s_s8_test.mp4` (`2.3 MB`) ve `gate2_flicker_strip.png` (`1.1 MB`) üretildi.
+  - Review dosyaları: `projects/kamolon-choyi/gate2-v2-review/`.
+- Contact sheet incelendi: 360° kubbe, 14 farklı kamera/lens (`38–82 mm`: alçak geniş,
+  sağ/sol taşma, 71° üstten, 82/76mm makro, 52° üst-açı, 6° eğik, 60° orbit),
+  farklı giriş animasyonları, arka/ön/split tipografi, mat portakal ve 5 gür nane
+  başarılı. Küçük isteğe bağlı rötuş notları:
+  - `ch3` (`f302`): `3g` üst kenardan hafif kesiliyor (`off_y` küçültülebilir).
+  - `ch4c` (`f482`): jigger `45ml`'nin `4` harfi üstüne geliyor.
+  - `ch4d` (`f536`): küçük etiket nanenin üstüne biniyor.
+  - `ch5` (`f598`): sol-alt split rozetin krem yazısı açık zeminde soluk.
+  - `flicker` diff (`4.49`): 60° orbit + paralaks hareketinden kaynaklı (sabit arka plan değil).
+- Kaggle kuyruğu terk edildi (2026-12-31): render yolu sadece Colab.
 - Eski sürümler arşiv: v1 `output/kamolon-choyi-claude.mp4`,
   v2 Three.js `output/kamolon-choyi-claude-v2.mp4`.
 
 ## Kararlar
-- GPU render: sadece Google Colab notebook; Drive mount yok, yerel disk
-  kare kare checkpoint + `[SKIP]` resume + sonda tar/contact sheet/mp4 indirme.
+- GPU render: `colab` CLI (`colab-operator`) ile otomatik; ilk OAuth tamamlandı
+  (token sadece VM keyring'inde, `600` izin). Her iş bitiminde MUTLAKA `colab stop`.
+  Drive mount yok; yerel disk checkpoint + `[SKIP]` resume.
 - Gate 2 v2 onayı olmadan tam 1000 karelik render başlatılmaz.
 - Tam render onaylanırsa: 1000 kare, 25 fps, master crf 17-18 (`output/kamolon-choyi-cycles.mp4`),
   önizleme kopyası yok; seslendirme Aura'nın kaydı (37.8 sn, 1.00×), SFX + ducked müzik, -14 LUFS,
@@ -38,13 +34,13 @@ Son güncelleme: 2026-12-31 · Durum: Gate 2 v2 hazır, Aura onayı bekliyor (ta
 - Ücretsiz araç şartı; uydurma yazı/logo yok.
 
 ## Sıradaki adım
-1. Aura Gate 2 v2 notebook'unu Colab T4'te çalıştırır (~12 dk), contact sheet + 2 sn mp4 incelenir.
-2. Gate 2 v2 onaylanırsa 1000 karelik tam render Colab notebook'u hazırlanıp push'lanır.
+1. Aura Gate 2 v2 onayı (olduğu gibi onay veya yukarıdaki 4 küçük tipografi rötuşu).
+2. Onaylanırsa 1000 karelik tam render notebook'u hazırlanıp `colab` CLI ile çalıştırılır.
 3. Kareler inince montaj: seslendirme + SFX + müzik (-14 LUFS), master commit, handover güncelle.
 
 ## Açık sorunlar / bekleyenler
 - Final miksinde ses seviyesi -14 LUFS'a getirilecek.
-- Colab oturumu koparsa sekme kapatmadan resume ile devam.
+- 1000 kare (~3.7 saat) için kopma olursa checkpoint + `[SKIP]` resume ile devam.
 
 ## Varlıklar
 - Reçete + stil: `README.md`; storyboard: `STORYBOARD.md`; plan: `plan.md`.

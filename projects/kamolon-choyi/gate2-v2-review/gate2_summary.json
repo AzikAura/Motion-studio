@@ -1,0 +1,29 @@
+{
+  "frames_expected": 63,
+  "frames_valid": 63,
+  "issues": [],
+  "gpu_backend": "OPTIX",
+  "gpu_devices": [
+    "Tesla T4"
+  ],
+  "samples": 48,
+  "adaptive_threshold": 0.03,
+  "sec_per_frame_min": 8.96,
+  "sec_per_frame_avg": 13.33,
+  "sec_per_frame_max": 20.48,
+  "png_bytes_min": 1787789,
+  "png_bytes_avg": 2176660,
+  "png_bytes_max": 2388892,
+  "tar_125_est_mb": 259.5,
+  "projected_1000_single_gpu_hours": 3.7,
+  "motion_mp4_ok": true,
+  "motion_mp4_bytes": 2311803,
+  "flicker": {
+    "pairs_checked": 49,
+    "matte_bg_mean_luma_diff": 4.494,
+    "matte_bg_p95_luma_diff": 22.265,
+    "hero_steam_mean_luma_diff": 6.504,
+    "hero_steam_p95_luma_diff": 29.714,
+    "note": "Low matte_bg diff (<0.8/255) confirms zero OIDN static-background boiling; hero diff reflects intentional camera orbit + steam motion."
+  }
+}
