@@ -1,6 +1,6 @@
 ---
 name: motion-director
-description: Directs 9:16 motion graphics and Reels production for Aura in Antigravity Remote Agents. Use whenever the user asks for a motion video, kinetic typography, promo, explainer, talking-head edit, or animated social video in Turkish or Uzbek. Contains the routing table for the whole skill pack; read this first and open at most 2-3 routed skills per job.
+description: Directs 9:16 motion graphics and Reels production for Aura in Antigravity Remote Agents. Use whenever the user asks for a motion video, kinetic typography, promo, explainer, talking-head edit, or animated social video in Turkish or Uzbek. Contains the routing table for the whole skill pack; read this first and open at most 2-3 routed skills per job (photoreal Blender jobs: 2-3 per stage, see blender-photoreal-product).
 ---
 
 # Motion Director — tek giriş noktası
@@ -72,6 +72,8 @@ işe uyan en fazla 2-3 skilli seç, sadece onların SKILL.md'sini aç.
 | remotion-render | Remotion render/export |
 | remotion-studio | Remotion Studio önizleme |
 | remotion-video | iArt Remotion video tarifleri |
+| blender-photoreal-product | FOTOGERCEKCI urun/icecek render: Aura fotogercekci derse veya renderi poster diye reddederse ONCE bunu oku; tipografi/duz fon yasak, hero kare kapisi, kapali dongu QA. Asamali skill yukleme (2-3/asama) |
+| realistic | Kapali dongu gorsel QA: ayni acilardan tekrar test, kor inceleme, en gorunur kusurlari duzeltme (fotogercekci islerde blender-photoreal-product ile) |
 | blender-core | Blender headless calisma, sahne kurma (bpy) |
 | blender-hardsurface-modeling | Sert yuzey modelleme (caydanlik, makine) |
 | blender-pbr-materials | Gercekci PBR doku/materyal (cam, sivi, meyve) |
@@ -109,16 +111,24 @@ uzun çıktılı komutları onunla çalıştır (AGENTS.md token bütçesi).
    sahneler/görevler tablosu, kabul kriteri, sıra; bağımsız görevleri
    paralel işaretle. Plan + storyboard özetini göster, onay bekle.
    Plansız üretime başlama.
-4. Tablodan 2-3 skill seç, sadece onları oku.
+4. Tablodan 2-3 skill seç, sadece onları oku. Fotogerçekçi Blender
+   işinde istisna: blender-photoreal-product aşamalı yükleme yönetir.
 5. Render → önce commit → tek QA geçişi (AGENTS.md'deki sıra).
+   Fotogerçekçi işte önce hero kare kapısı + rubric QA (AGENTS.md).
 6. İş bitiminde `handover.md` güncelle (şablon: `templates/handover.md`)
    ve commit'le; yeni görev yeni sohbette başlar.
 
 ## 3B icecek videosu notu (mevsim caylari serisi)
 
-Referans stil: kaydirma hissi veren sinematik 3B sahne gecisleri, dev
-tipografi + tek odak nesne, adim adim olcu yazisi (orn. 50g, 30ml),
-zengin renkler; stil dili ilham, baska markanin adi/sahnesi kopyalanmaz.
+IKI MOD VAR, karistirma:
+- FOTOGERCEKCI mod (Aura fotogercekci derse / poster renderi reddederse):
+  blender-photoreal-product skilli yonetir. Dev tipografi, olcu yazisi,
+  duz renk fon YASAK. Gercek kafe seti, urun kadrajin %75-85'i, PBR,
+  softbox rig, hero kare onayi olmadan Gate/tam render yok.
+- STILIZE mod (sadece Aura acikca bu dili isterse): kaydirma hissi veren
+  sinematik 3B sahne gecisleri, dev tipografi + tek odak nesne, adim adim
+  olcu yazisi (orn. 50g, 30ml), zengin renkler; stil dili ilham, baska
+  markanin adi/sahnesi kopyalanmaz.
 Ucretsiz arac sarti: Blender/Cycles + Three.js; Redshift/ucretli yok.
 unrender'daki Codex oturumu adimini atla; ayni asamalar bu ajan icinde
 sirayla uygulanir. Blender yoksa ucretsiz resmi tarball ile kur.

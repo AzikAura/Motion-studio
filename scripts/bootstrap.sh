@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Motion Studio bootstrap — Antigravity Remote Agents (bulut) icin.
 # Her yeni bulut sohbetinde .agents/environment.json bunu calistirir.
-# 68 upstream skilli proje icine (.agents/skills) upstream repolardan kurar.
+# 69 upstream skilli proje icine (.agents/skills) upstream repolardan kurar.
 # Custom skilller (motion-director, voice-sync, gemini-tts, scroll-3d-video,
-# haqiqat-content-system: @haqiqat.loyihasi konu/hook/senaryo/CTA kurallari)
+# haqiqat-content-system: @haqiqat.loyihasi konu/hook/senaryo/CTA kurallari,
+# blender-photoreal-product: fotogercekci urun/icecek pipeline + QA rubric)
 # repoda commitli gelir, bootstrap kurmaz; update.sh onlari da
 # origin/main'den tazeler. kaggle-gpu-render DEVRE DISI (2026-12-31,
 # Aura karari): bootstrap kurmaz/guncellemez, GPU render yolu Colab'dir
@@ -113,6 +114,10 @@ install_group img2threejs/img2threejs img2threejs
 install_group JuliusBrussee/caveman caveman
 
 install_group OthmanAdi/planning-with-files planning-with-files
+
+# Kapali dongu gorsel QA / kor inceleme (MIT, pinli denetim 2026-12-31:
+# ag cagrisi yok, sadece yerel ffmpeg; skills/realistic alt klasoru kurulur)
+install_group Haoming9527/realistic realistic
 
 # Gercekci 3B: Blender headless (bpy, PBR doku, Cycles/EEVEE, sivi/cam sim)
 install_group EL4CTEO/blender-skills \

@@ -39,8 +39,12 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
 - Storyboard en fazla ~30 satır, rapor en fazla ~15 satır; plan
   tablolarını tekrarlama.
 - QA: tek contact-sheet görseli yeter; kare kare görsel inceleme yapma.
+  İSTİSNA fotogerçekçi Blender işi: kapalı döngü lookdev zorunlu
+  (aşağıdaki fotogerçekçi mod), tek QA kuralı orada geçerli değil.
 - Tek render, tek QA geçişi; tekrar tekrar üretme. (Encode: tek
   master, aşağıdaki kural; önizleme kopyası çıkarma.)
+  Fotogerçekçi lookdev istisnası yukarıda; token tasarrufu orada
+  düşük çözünürlük/crop test + aşamalı skill yüklemeyle olur.
 - Repodaki önceki işlerin asset/kodunu yeniden kullan, sıfırdan üretme.
 - Bağımsız komutları tek çağrıda topla.
 - Bir adım iki kez başarısız olursa döngüye girme; dur ve raporla.
@@ -102,6 +106,27 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
   boğuşma; tek GPU yolu Google Colab notebook'udur (aşağıdaki
   "GPU render yolu" bölümü). Kaggle kullanılmaz.
 
+## Fotogerçekçi mod (Aura kararı 2026-12-31)
+
+Aura "fotogerçekçi / foto gerçekçi / gerçekçi ürün render" derse veya
+bir renderı poster/illüstrasyon diye reddederse bu mod devreye girer ve
+genel motion varsayılanlarını o iş için ezer:
+
+- Önce `.agents/skills/blender-photoreal-product/SKILL.md` oku; aşamalı
+  skill yükle (2-3 skill sınırı iş başına değil aşama başına).
+- Dev tipografi, ölçü yazısı, düz renk fon, sert ufuk çizgisi YASAK
+  (Aura o işte açıkça istemedikçe). Ürün hero karede kadrajın
+  %75-85'i, gerçek kafe/stüdyo seti, PBR materyal, softbox/strip/bounce
+  ışık rig'i, camda transmission+IOR+yoğunlaşma, akış kaynak ağzından
+  kesintisiz ve viskoziteye uygun kalınlıkta, buhar hacimsel/katmanlı.
+- CC0 asset (Poly Haven, ambientCG) düz prosedürel renge tercih edilir;
+  kaynak+lisans handover'a yazılır. Ücretli asset/araç yasak.
+- Kapalı döngü QA zorunlu: tek en zor hero kare -> rubric ile kör
+  inceleme -> en büyük 3 kusur -> aynı kamera tekrar render. Hero kare
+  Aura onayı olmadan bölüm/Gate/tam render başlatılmaz. Kodun çalışması,
+  obje sayısı veya FLIP varlığı başarı değildir; görüntü başarılır.
+- Eski varyantlar silinmez/üstüne yazılmaz; karşılaştırma için kalır.
+
 ## GPU render yolu: Google Colab (Kaggle yasak)
 
 Aura kararı (2026-12-31): Kaggle tamamen terk edildi; kuyruk saatlerce
@@ -151,6 +176,8 @@ Bootstrap, Google'ın resmi `google-colab-cli` pluginini otomatik kurar
      boyutunu ve doğrudan GitHub indirme bağlantısını ver
      (dosyanın raw/blob URL'si); Aura videoyu oradan indirir.
 3. Tek QA geçişi: contact-sheet + ffprobe + ses seviyesi; sonucu söyle.
+   Fotogerçekçi işte QA, blender-photoreal-product rubric'iyle hero
+   kare kapısından geçer; tek geçiş kuralı lookdev'e uygulanmaz.
    İş bitiminde proje `handover.md` dosyasını güncelle ve commit'le.
 4. API anahtarı isteyen adımı atla/ücretsiz yolla değiştir; sohbette
    anahtar isteme.
