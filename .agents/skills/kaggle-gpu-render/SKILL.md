@@ -1,9 +1,16 @@
 ---
 name: kaggle-gpu-render
-description: Ağır render işini (Blender Cycles fotogerçekçi kare/video, uzun 3B render) Kaggle'ın ücretsiz GPU'sunda (haftada ~30 saat, 2x T4) API ile koşturur; sahneyi kernel olarak gönderir, çıktıyı indirir. Use when local/Antigravity CPU render would take too long or photorealistic Cycles quality is required. Anahtar ortamda yoksa dur ve Aura'dan iste, uydurma.
+description: DEVRE DIŞI (Aura, 2026-12-31) — KULLANMA. Kaggle render yolu terk edildi, GPU render artık Google Colab notebook ile yapılır (AGENTS.md). Bu skill sadece arşiv için durur; seçme, çalıştırma, Kaggle'ı önerme.
 ---
 
-# Kaggle GPU Render (ücretsiz GPU)
+# Kaggle GPU Render — DEVRE DIŞI (2026-12-31)
+
+> **KULLANMA.** Aura Kaggle'ı tamamen terk etti (kuyruk saatlerce
+> bekletiyordu). GPU render tek yolu Google Colab notebook'udur;
+> akış için repo kökündeki `AGENTS.md` "GPU render yolu" bölümüne bak.
+> Bu dosya sadece arşivdir. Aura açıkça geri almadıkça Kaggle'a
+> kernel gönderme, kuyruk izleme, Kaggle'ı alternatif önerme.
+
 
 Kural (Aura, 2026-12-30): ağır/fotogerçekçi render Kaggle ücretsiz
 GPU'sunda koşar. Ücretli GPU yok; kota dolarsa dur, raporla.

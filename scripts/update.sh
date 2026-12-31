@@ -6,6 +6,9 @@
 #   1. git fetch + fast-forward pull (olmazsa sadece kural/script
 #      dosyalarini origin/main surumuyle degistirir; is dosyalarina dokunmaz)
 #   2. incremental bootstrap (sadece eksik skilller kurulur)
+# Not: kaggle-gpu-render devre disi (2026-12-31); checkout listesinde
+# kalmasi eski sohbetlere devre disi notunun ulasmasi icindir, GPU
+# render yolu Colab'dir (AGENTS.md).
 # Cikti tek satir ozet; detay .bootstrap.log'da.
 set -u
 cd "$(dirname "$0")/.." || exit 1

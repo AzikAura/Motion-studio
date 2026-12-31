@@ -2,9 +2,11 @@
 # Motion Studio bootstrap — Antigravity Remote Agents (bulut) icin.
 # Her yeni bulut sohbetinde .agents/environment.json bunu calistirir.
 # 68 upstream skilli proje icine (.agents/skills) upstream repolardan kurar.
-# Custom skilller (motion-director, voice-sync, gemini-tts, scroll-3d-video,
-# kaggle-gpu-render) repoda commitli
-# gelir, bootstrap kurmaz; update.sh onlari da origin/main'den tazeler.
+# Custom skilller (motion-director, voice-sync, gemini-tts, scroll-3d-video)
+# repoda commitli gelir, bootstrap kurmaz; update.sh onlari da
+# origin/main'den tazeler. kaggle-gpu-render DEVRE DISI (2026-12-31,
+# Aura karari): bootstrap kurmaz/guncellemez, GPU render yolu Colab'dir
+# (AGENTS.md). Klasor repoda arsiv olarak durur, kullanilmaz.
 # (bang-motion, 6 iArt, 6 Remotion, 5 GSAP, motion-design, video-shotcraft,
 #  10 HyperFrames, 8 kurgu/ses, motionmaxxing, 2 cinetic, rea-video,
 #  teardown, huashu-art-motion, img2threejs, caveman (lite, token),

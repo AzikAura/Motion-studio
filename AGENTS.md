@@ -77,9 +77,29 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
 - Eksik görsel/karakteri önce yerleşik görsel alt ajanıyla (Nano Banana)
   kendin üret, `assets/` altına koy; logo yine Aura'dan gelir.
 - Ağır/fotogerçekçi render (Blender Cycles): yerelde CPU ile
-  boğuşma, `kaggle-gpu-render` ile Kaggle ücretsiz GPU'ya gönder
-  (haftada ~30 saat; anahtar ortamda `KAGGLE_API_TOKEN`, yoksa dur
-  ve Aura'ya tek adım söyle, sohbette anahtar isteme).
+  boğuşma; tek GPU yolu Google Colab notebook'udur (aşağıdaki
+  "GPU render yolu" bölümü). Kaggle kullanılmaz.
+
+## GPU render yolu: Google Colab (Kaggle yasak)
+
+Aura kararı (2026-12-31): Kaggle tamamen terk edildi; kuyruk saatlerce
+bekletiyordu. Aura açıkça geri almadıkça Kaggle'a kernel gönderme,
+kuyruk izleme/bekleme, Kaggle'ı alternatif olarak önerme.
+`kaggle-gpu-render` skilli repoda durur ama DEVRE DIŞIDIR; seçme,
+okuma, çalıştırma.
+
+Ağır render akışı:
+1. Ajan sahne kodunu ve Colab notebook'unu repoya hazırlar/commit'ler
+   (örnek: `projects/kamolon-choyi/colab_gate2_render.ipynb`).
+2. Aura notebook'u açar, GPU seçer (T4), Run all yapar; sekme render
+   bitene kadar açık kalır. Ajan Aura'nın hesabında işlem yapmaz.
+3. Notebook'ta Drive mount YOK (bağlanma aşamasında takılıyor):
+   çıktı Colab yerel diskine (`/content/...`) kare kare checkpoint
+   ile yazılır, koparsa biten kareler atlanıp resume edilir.
+4. Sonda indirme hücresi: kareler tar/zip + contact sheet + özet
+   dosyaları `files.download` ile indirilebilir olur.
+5. Uzun renderdan önce test karesi/Gate onayı Aura'dan alınır;
+   onay olmadan tam render başlatılmaz.
 
 ## Çalışma sırası
 
