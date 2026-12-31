@@ -33,8 +33,9 @@ existing is not success. The image is the deliverable.
 
 ## Staged skill loading
 
-The 2-3 skill limit applies per stage, not per whole job. Load only the
-stage you are in; state stages in the plan summary.
+No skill-count limit (Aura, 2026-12-31): use as many skills as the job
+needs, but load staged by production step, never all at once, and never
+two conflicting skills in the same stage. State stages in the plan.
 
 | Stage | Load | Output gate |
 |---|---|---|
@@ -63,7 +64,7 @@ stage you are in; state stages in the plan summary.
    Background must have depth gradient, never one flat color.
 5. **Materials.** Use `scripts/photoreal_kit.py` presets as the floor, then
    tune per reference. Prefer CC0 PBR/HDRI assets (see
-   `references/assets-cc0.md`) over procedural flat color. Record asset
+   `references/assets-cc0.md + references/library-index.md`) over procedural flat color. Record asset
    source + license in the project handover.
 6. **Lighting rig.** Use kit rigs: `cafe_window`, `studio_softbox`,
    `backlit_steam`. Check glass edge highlights, metal strip reflections,
@@ -101,3 +102,18 @@ stage you are in; state stages in the plan summary.
 If the frame still reads as illustration/poster, say so plainly, name the
 top flaws from the rubric, and iterate. Never present a retouch list as
 photorealism, never ask Aura to approve a full render from a failed hero.
+
+
+## CC0 library (mandatory for photoreal jobs)
+
+Before modeling, fetch the pinned library (8 HDRI, 12 PBR texture sets,
+28 models; CC0, ~190 MB at 2K) and use it: real PBR counter/wall,
+HDRI reflections, scanned set models. Procedural flat color is fallback
+only when the library cannot be fetched, and must be reported as such.
+
+```bash
+python3 .agents/skills/blender-photoreal-product/scripts/fetch_cc0_assets.py --dest assets/cc0 --res 2k
+```
+
+Kit loaders: `pk.pbr_material`, `pk.hdri_world`, `pk.append_model`.
+Catalog: references/library-index.md. Binaries stay out of git.

@@ -1,6 +1,6 @@
 ---
 name: motion-director
-description: Directs 9:16 motion graphics and Reels production for Aura in Antigravity Remote Agents. Use whenever the user asks for a motion video, kinetic typography, promo, explainer, talking-head edit, or animated social video in Turkish or Uzbek. Contains the routing table for the whole skill pack; read this first and open at most 2-3 routed skills per job (photoreal Blender jobs: 2-3 per stage, see blender-photoreal-product).
+description: Directs 9:16 motion graphics and Reels production for Aura in Antigravity Remote Agents. Use whenever the user asks for a motion video, kinetic typography, promo, explainer, talking-head edit, or animated social video in Turkish or Uzbek. Contains the routing table for the whole skill pack; read this first; open as many routed skills as the job needs, staged by production step, never all at once.
 ---
 
 # Motion Director — tek giriş noktası
@@ -8,12 +8,18 @@ description: Directs 9:16 motion graphics and Reels production for Aura in Antig
 Kurallar, varsayılanlar ve token bütçesi: repo kökündeki `AGENTS.md`
 (tek kaynak; burada tekrarlanmaz). Bu dosya sadece yönlendirmedir.
 
-**Yasak:** Başlangıçta bütün skilleri okumak/taramak. Aşağıdaki tablodan
-işe uyan en fazla 2-3 skilli seç, sadece onların SKILL.md'sini aç.
+**Yasak:** Başlangıçta bütün skilleri okumak/taramak. Skill sayısında
+sert sınır yok (Aura kararı 2026-12-31): ne kadar gerekiyorsa o kadar
+kullanılır ama aşamalı açılır; sadece o adımda gerekenin SKILL.md'si
+okunur, çelişen skilller aynı aşamada açılmaz.
+
+**İki mod:** Normal motion videosu = eski kurallar (kinetik tipografi,
+dev yazı, tek QA). 3B renderli/fotogerçekçi video = AGENTS.md
+fotogerçekçi mod + blender-photoreal-product. Modu brief belirler.
 
 **Yönlendirme protokolü (Aura kararı 2026-12-31):**
 1. Aura skill adı söylemez; işin türünü oku, tablodan gereken
-   en fazla 2-3 skill'i kendin seç ve çalıştır. Seçimi plan
+   kadar skill'i kendin seç ve aşamalı çalıştır. Seçimi plan
    özetinde tek satırla bildir, onay bekleme.
 2. Marka bağlamı sadece promptta açıkça yazarsa: @haqiqat.loyihasi
    (bilim/koinot) veya @azik_aura / AI Barista (barista) ise
@@ -72,7 +78,7 @@ işe uyan en fazla 2-3 skilli seç, sadece onların SKILL.md'sini aç.
 | remotion-render | Remotion render/export |
 | remotion-studio | Remotion Studio önizleme |
 | remotion-video | iArt Remotion video tarifleri |
-| blender-photoreal-product | FOTOGERCEKCI urun/icecek render: Aura fotogercekci derse veya renderi poster diye reddederse ONCE bunu oku; tipografi/duz fon yasak, hero kare kapisi, kapali dongu QA. Asamali skill yukleme (2-3/asama) |
+| blender-photoreal-product | FOTOGERCEKCI urun/icecek render: Aura fotogercekci derse veya renderi poster diye reddederse ONCE bunu oku; tipografi/duz fon yasak, hero kare kapisi, kapali dongu QA. Asamali skill yukleme, sayi siniri yok |
 | realistic | Kapali dongu gorsel QA: ayni acilardan tekrar test, kor inceleme, en gorunur kusurlari duzeltme (fotogercekci islerde blender-photoreal-product ile) |
 | blender-core | Blender headless calisma, sahne kurma (bpy) |
 | blender-hardsurface-modeling | Sert yuzey modelleme (caydanlik, makine) |
@@ -111,8 +117,8 @@ uzun çıktılı komutları onunla çalıştır (AGENTS.md token bütçesi).
    sahneler/görevler tablosu, kabul kriteri, sıra; bağımsız görevleri
    paralel işaretle. Plan + storyboard özetini göster, onay bekle.
    Plansız üretime başlama.
-4. Tablodan 2-3 skill seç, sadece onları oku. Fotogerçekçi Blender
-   işinde istisna: blender-photoreal-product aşamalı yükleme yönetir.
+4. Tablodan gereken kadar skill seç, aşamalı oku. 3B render işinde
+   blender-photoreal-product aşamalı yükleme yönetir.
 5. Render → önce commit → tek QA geçişi (AGENTS.md'deki sıra).
    Fotogerçekçi işte önce hero kare kapısı + rubric QA (AGENTS.md).
 6. İş bitiminde `handover.md` güncelle (şablon: `templates/handover.md`)

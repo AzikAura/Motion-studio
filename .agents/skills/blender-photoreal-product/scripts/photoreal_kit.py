@@ -321,3 +321,140 @@ def cycles_hero(samples=192, res_x=1080, res_y=1920, adaptive=0.02):
         bg.inputs[0].default_value = (0.05, 0.035, 0.025, 1)
         bg.inputs[1].default_value = 0.35
     return sc
+
+
+def pbr_material(name, folder, slug, scale=1.0, roughness_mult=1.0):
+    """Real PBR texture set from the CC0 library (fetch_cc0_assets.py).
+
+    Expects <folder>/<slug>_diffuse_2k.jpg, _rough_, _nor_gl_ maps.
+    UV coordinates with mapping scale; object needs UVs (cube/plane default).
+    """
+    import os
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    tex = nt.nodes.new("ShaderNodeTexCoord")
+    mapping = nt.nodes.new("ShaderNodeMapping")
+    mapping.inputs["Scale"].default_value = (scale, scale, scale)
+    nt.links.new(tex.outputs["UV"], mapping.inputs["Vector"])
+
+    def img_node(suffix, colorspace):
+        path = os.path.join(folder, f"{slug}_{suffix}_2k.jpg")
+        node = nt.nodes.new("ShaderNodeTexImage")
+        node.image = bpy.data.images.load(path)
+        node.image.colorspace_settings.name = colorspace
+        node.extension = 'REPEAT'
+        nt.links.new(mapping.outputs["Vector"], node.inputs["Vector"])
+        return node
+
+    diffuse = img_node("diffuse", 'sRGB')
+    nt.links.new(diffuse.outputs["Color"], b.inputs["Base Color"])
+    rough = img_node("rough", 'Non-Color')
+    if roughness_mult != 1.0:
+        mul = nt.nodes.new("ShaderNodeMath")
+        mul.operation = 'MULTIPLY'
+        mul.inputs[1].default_value = roughness_mult
+        nt.links.new(rough.outputs["Color"], mul.inputs[0])
+        nt.links.new(mul.outputs[0], b.inputs["Roughness"])
+    else:
+        nt.links.new(rough.outputs["Color"], b.inputs["Roughness"])
+    normal_tex = img_node("nor_gl", 'Non-Color')
+    nmap = nt.nodes.new("ShaderNodeNormalMap")
+    nmap.inputs["Strength"].default_value = 0.85
+    nt.links.new(normal_tex.outputs["Color"], nmap.inputs["Color"])
+    nt.links.new(nmap.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def hdri_world(path, strength=0.35, rotation_z=0.0):
+    """HDRI environment for reflections/fill. Key light still comes from rig."""
+    sc = bpy.context.scene
+    if sc.world is None:
+        sc.world = bpy.data.worlds.new("world")
+    sc.world.use_nodes = True
+    nt = sc.world.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputWorld")
+    bg = nt.nodes.new("ShaderNodeBackground")
+    bg.inputs["Strength"].default_value = strength
+    env = nt.nodes.new("ShaderNodeTexEnvironment")
+    env.image = bpy.data.images.load(path)
+    mapping = nt.nodes.new("ShaderNodeMapping")
+    mapping.inputs["Rotation"].default_value = (0, 0, rotation_z)
+    tex = nt.nodes.new("ShaderNodeTexCoord")
+    nt.links.new(tex.outputs["Generated"], mapping.inputs["Vector"])
+    nt.links.new(mapping.outputs["Vector"], env.inputs["Vector"])
+    nt.links.new(env.outputs["Color"], bg.inputs["Color"])
+    nt.links.new(bg.outputs[0], out.inputs["Surface"])
+    return sc.world
+
+
+def append_model(blend_path, object_names=None, loc=(0, 0, 0), scale=1.0,
+                 rot_z=0.0):
+    """Append CC0 model objects from a library .blend into the scene.
+
+    Returns list of appended objects, moved/scaled as a group around loc.
+    Materials come with the model; if a texture path is missing, Blender
+    shows magenta - then relink from the same library folder or assign a
+    kit PBR material. Check the render, never assume.
+    """
+    import os
+    before = set(bpy.data.objects)
+    with bpy.data.libraries.load(blend_path, link=False) as (src, dst):
+        names = object_names or list(src.objects)
+        dst.objects = [n for n in names if n in src.objects]
+    new = [o for o in bpy.data.objects if o not in before]
+    for ob in new:
+        if ob.name not in bpy.context.collection.objects:
+            try:
+                bpy.context.collection.objects.link(ob)
+            except Exception:
+                pass
+    if new:
+        # group transform around the appended set's own origin
+        import math as _math
+        cos_z, sin_z = _math.cos(rot_z), _math.sin(rot_z)
+        for ob in new:
+            x, y, z = ob.location
+            ob.location = (loc[0] + scale * (x * cos_z - y * sin_z),
+                           loc[1] + scale * (x * sin_z + y * cos_z),
+                           loc[2] + scale * z)
+            ob.scale = tuple(s * scale for s in ob.scale)
+            ob.rotation_euler.z += rot_z
+    return new
+
+
+def relink_missing_textures(search_dirs):
+    """Find missing image textures by basename in library folders.
+
+    Appended Poly Haven models reference texture paths from the author's
+    machine; without relink they render magenta. Returns relinked count.
+    """
+    import os
+    index = {}
+    for d in search_dirs:
+        for root, _dirs, files in os.walk(d):
+            for f in files:
+                index.setdefault(f.lower(), os.path.join(root, f))
+    fixed = 0
+    for img in bpy.data.images:
+        path = bpy.path.abspath(img.filepath) if img.filepath else ""
+        if path and os.path.exists(path):
+            continue
+        base = os.path.basename(img.filepath or img.name).lower()
+        # author names differ; match by map type + asset slug fragments
+        cand = index.get(base)
+        if cand is None:
+            for key, val in index.items():
+                if base.split('.')[0] in key or key.split('.')[0] in base:
+                    cand = val
+                    break
+        if cand:
+            img.filepath = cand
+            try:
+                img.reload()
+            except Exception:
+                pass
+            fixed += 1
+    return fixed

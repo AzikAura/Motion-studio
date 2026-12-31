@@ -24,6 +24,7 @@ import photoreal_kit as pk  # noqa: E402
 random.seed(11)
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
+LIB = os.path.join(ROOT, "assets", "cc0")  # fetch_cc0_assets.py output
 
 
 def lathe(name, profile, material, seg=72, loc=(0, 0, 0)):
@@ -133,7 +134,36 @@ def build():
                           sss=0.4, sss_color=(0.75, 0.08, 0.07),
                           noise_rough=0.08, noise_scale=35.0, bump=0.35)
 
-    pk.cafe_set()
+    # Real CC0 PBR set (library), procedural only as fallback.
+    if os.path.isdir(LIB):
+        counter_mat = pk.pbr_material(
+            "counter_kitchen_wood", os.path.join(LIB, "kitchen_wood"),
+            "kitchen_wood", scale=3.0, roughness_mult=0.85)
+        pk.cafe_set(counter_mat=counter_mat)
+        wall = bpy.data.objects.get("cafe_wall")
+        if wall:
+            wall.data.materials.clear()
+            wall.data.materials.append(pk.pbr_material(
+                "wall_clay_plaster", os.path.join(LIB, "clay_plaster"),
+                "clay_plaster", scale=2.0))
+        # Real scanned models for set dressing (defocused background).
+        pk.append_model(
+            os.path.join(LIB, "wine_bottles_01", "wine_bottles_01_2k.blend"),
+            loc=(-0.55, 1.24, 0.44), scale=0.85)
+        pk.append_model(
+            os.path.join(LIB, "wine_bottles_01", "wine_bottles_01_2k.blend"),
+            loc=(0.35, 1.24, 0.76), scale=0.8, rot_z=0.4)
+        pk.append_model(
+            os.path.join(LIB, "lemon", "lemon_2k.blend"),
+            loc=(0.24, -0.16, 0.0), scale=1.0, rot_z=0.7)
+        pk.append_model(
+            os.path.join(LIB, "tea_set_01", "tea_set_01_2k.blend"),
+            object_names=["tea_set_01_cup_small_01",
+                          "tea_set_01_saucer_circular_03"],
+            loc=(-0.27, -0.14, 0.0), scale=0.9, rot_z=-0.5)
+        pk.relink_missing_textures([LIB])
+    else:
+        pk.cafe_set()
 
     # Teapot body with real wall thickness (outer -> rim -> inner profile).
     body_profile = [
@@ -352,6 +382,9 @@ def main():
     build()
     pk.cycles_hero(samples=args.samples, res_x=res_x, res_y=res_y,
                    adaptive=0.03 if args.samples < 128 else 0.015)
+    hdri = os.path.join(LIB, "comfy_cafe_2k.hdr")
+    if os.path.exists(hdri):
+        pk.hdri_world(hdri, strength=0.4, rotation_z=0.6)
     sc = bpy.context.scene
     sc.render.filepath = args.out
     sc.render.image_settings.file_format = 'PNG'

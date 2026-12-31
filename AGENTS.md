@@ -7,8 +7,17 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
 
 - Aura skill adı söylemek zorunda değildir. Her içerik işinde ajan,
   işin türüne göre gereken skill'leri kendisi belirler ve çalıştırır:
-  önce `motion-director` tablosu, iş başına en fazla 2-3 skill.
+  önce `motion-director` tablosu. Skill sayısında sert sınır YOK
+  (Aura kararı 2026-12-31): ne kadar skill gerekiyorsa o kadar kullanılır.
+  Disiplin sayı değil aşama: sadece o aşamada gereken skill açılır,
+  hepsi baştan okunmaz/taranmaz, çelişen skill aynı aşamada açılmaz.
   Seçtiği skill'leri plan/storyboard özetinde tek satırla bildirir.
+- İki üretim modu, karıştırma:
+  - NORMAL MOTION (motion designer videosu): eski kurallar geçerli
+    (kinetik tipografi, dev yazı, hızlı kurgu, tek QA geçişi).
+  - 3B RENDER (Aura "3 boyutlu renderli video / fotogerçekçi" derse):
+    aşağıdaki fotogerçekçi mod kuralları geçerli; normal motion
+    varsayılanları o işi ezemez.
 - Marka bağlamı sadece Aura açıkça yazarsa devreye girer:
   - "@haqiqat.loyihasi için" → bilim/koinot kimliği +
     `haqiqat-content-system` kuralları.
@@ -22,8 +31,9 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
 
 ## Token bütçesi (zorunlu, kaliteyi düşürmeden)
 
-- Önce `motion-director` skillindeki yönlendirme tablosuna bak; iş başına
-  en fazla 2-3 upstream SKILL.md aç (tablonun işaret ettikleri).
+- Önce `motion-director` skillindeki yönlendirme tablosuna bak; gereken
+  kadar skill aç ama aşamalı aç: o adımda lazım olanı oku, bitince
+  sonrakine geç. Sayı sınırı yok; gereksiz skill açmak token israfı.
 - Bütün skilleri tarama/listeleme, başlangıçta hepsini okuma yasak.
 - Dosyanın tamamını basma; `grep`/`head`/`sed -n` ile gereken kısmı al.
 - Komut çıktısı disiplini: çıktıyı `| tail -20` / `| head` ile kıs,
@@ -113,7 +123,7 @@ bir renderı poster/illüstrasyon diye reddederse bu mod devreye girer ve
 genel motion varsayılanlarını o iş için ezer:
 
 - Önce `.agents/skills/blender-photoreal-product/SKILL.md` oku; aşamalı
-  skill yükle (2-3 skill sınırı iş başına değil aşama başına).
+  skill yükle (sayı sınırı yok; aşama aşama, gereken kadar).
 - Dev tipografi, ölçü yazısı, düz renk fon, sert ufuk çizgisi YASAK
   (Aura o işte açıkça istemedikçe). Ürün hero karede kadrajın
   %75-85'i, gerçek kafe/stüdyo seti, PBR materyal, softbox/strip/bounce
