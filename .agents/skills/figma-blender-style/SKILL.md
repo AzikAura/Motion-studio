@@ -5,8 +5,23 @@ description: Figma layout + Blender 3D hero + motion design language, learned as
 
 # Figma + Blender Stili
 
-Detay: `references/style-guide.md` (üretim reçetesi),
+Detay: `references/workflow-harmony.md` (Figma↔Blender üretim hattı,
+önce oku), `references/style-guide.md` (stil reçetesi),
 `references/source-analysis.md` (incelenen videolar ve dersler).
+
+## Üretim sırası (harmoni)
+
+1. **Figma'da ilk ekran hero'suz bitir:** zemin, logo/menü, başlık,
+   CTA, hero boşluğu (%40-60) işaretli, renk tokenları (bg/accent/text).
+2. **Köprü:** aksan hex → Blender malzeme rengi; hero kutusu oranı →
+   kamera kadrajı; cihaz ekranı PNG → texture; ışık yönü layout'tan.
+3. **Blender'da tek hero:** modifier'la soyut form / CC0 model /
+   image-to-3D; cam-sıvı-metalik malzeme, softbox+rim, 4-6 sn loop,
+   şeffaf render, kutunun 2 katı çözünürlük.
+4. **Kompozit/motion:** zemin → hero → başlık → CTA; metin kelime
+   kelime, hero hareketiyle senkron; kesmeler vuruşta.
+5. **Revizyon:** layout onayı → hero tek kare → loop → final. Renk
+   değişince token + malzeme aynı turda güncellenir.
 
 ## Öz
 
