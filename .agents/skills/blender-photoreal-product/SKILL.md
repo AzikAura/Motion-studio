@@ -117,3 +117,11 @@ python3 .agents/skills/blender-photoreal-product/scripts/fetch_cc0_assets.py --d
 
 Kit loaders: `pk.pbr_material`, `pk.hdri_world`, `pk.append_model`.
 Catalog: references/library-index.md. Binaries stay out of git.
+
+
+## Hero product modeling
+
+Do not guess product proportions in code. With a reference photo, use
+the image-to-3D base-mesh pipeline (references/image-to-3d.md):
+Hunyuan3D 2.0 shape-only on Colab, Blender cleanup, kit materials,
+clay silhouette gate vs the reference before lookdev.
