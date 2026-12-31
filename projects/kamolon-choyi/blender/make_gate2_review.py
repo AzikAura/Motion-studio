@@ -19,20 +19,20 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 CHAPTER_META = [
-    (56,  "00 Açılış · Alçak 38mm · Arka · f56"),
-    (150, "01 Steam · Sağ Taşma · Ön · f150"),
-    (222, "02 50g · Üstten 71° · Ön · f222"),
-    (302, "03 3g Nane · Makro 82mm · Çift · f302"),
-    (372, "04a 30ml · Sol Taşma · Arka · f372"),
-    (428, "04b 30ml · Alçak Yukarı · Ön · f428"),
-    (482, "04c 45ml · Orbit 60mm · Arka · f482"),
-    (536, "04d 30ml · Makro 76mm · Ön · f536"),
-    (598, "05 TA'M · Üst-Açı 52° · Çift · f598"),
-    (666, "06 5g · Yan-3/4 · Ön · f666"),
-    (720, "07 QAYNOQ · Eğik+6° · Arka · f720"),
-    (778, "08 BUG' · 60° Orbit · Çift · f778"),
-    (848, "09a Mumlu · Alçak 45mm · Arka · f848"),
-    (955, "09b Final + Logo · Geniş · f955"),
+    (56,  "00 Açılış · Alçak 48mm · Arka · f56"),
+    (150, "01 Steam · Sağ Taşma 62mm · Ön · f150"),
+    (222, "02 50g · Üstten 68° 46mm · RB · f222"),
+    (302, "03 3g Nane · Makro 78mm · RB · f302"),
+    (372, "04a 30ml · FLIP Limon 64mm · f372"),
+    (428, "04b 30ml · FLIP Şeker 56mm · f428"),
+    (482, "04c 45ml · FLIP Portakal 66mm · f482"),
+    (536, "04d 30ml · FLIP Çilek 76mm · f536"),
+    (598, "05 TA'M · Üst-Açı 52mm · Çift · f598"),
+    (666, "06 5g · Yan-3/4 54mm · Ön · f666"),
+    (720, "07 QAYNOQ · FLIP Su +6° 58mm · f720"),
+    (778, "08 BUG' · 60° Orbit 56mm · Çift · f778"),
+    (848, "09a Mumlu · Alçak 48mm · Arka · f848"),
+    (955, "09b Final + Logo · 50mm · f955"),
 ]
 MOTION_FRAMES = list(range(750, 800))
 ALL_EXPECTED = sorted({f for f, _ in CHAPTER_META} | set(MOTION_FRAMES))
@@ -124,7 +124,7 @@ def build_contact_sheet(frames_dir: Path, ch9b_logo_png: Path, out_png: Path, fo
     draw = ImageDraw.Draw(sheet)
     hfont = load_font(fonts_dir, "DMSans-VF.ttf", 28, weight=700)
     lfont = load_font(fonts_dir, "DMSans-VF.ttf", 19, weight=700)
-    draw.text((pad, 20), "Kamolon Choyi — Gate 2 (14 Bölüm Testi · 1080×1920 8-bit PNG · Cycles OPTIX)", font=hfont, fill=(246, 226, 188))
+    draw.text((pad, 20), "Kamolon Choyi — Gate 2 v3 (14 Bölüm · Fizik + FLIP + AgX + Caustics · Cycles OPTIX)", font=hfont, fill=(246, 226, 188))
 
     for idx, (fnum, label) in enumerate(CHAPTER_META):
         r, c = divmod(idx, cols)
