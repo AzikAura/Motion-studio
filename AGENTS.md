@@ -18,6 +18,11 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
   - 3B RENDER (Aura "3 boyutlu renderli video / fotogerçekçi" derse):
     aşağıdaki fotogerçekçi mod kuralları geçerli; normal motion
     varsayılanları o işi ezemez.
+- REELS FACTORY: Aura ham konuşma videosu / seslendirme+metin /
+  ürün briefi verip reels isterse `.agents/skills/reels-factory/SKILL.md`
+  hattı çalışır (transkript -> hook -> kurgu -> kinetik altyazı ->
+  ses -> kapak -> QA -> master). 3B render işinde factory değil
+  fotogerçekçi mod geçerli.
 - Marka bağlamı sadece Aura açıkça yazarsa devreye girer:
   - "@haqiqat.loyihasi için" → bilim/koinot kimliği +
     `haqiqat-content-system` kuralları.
