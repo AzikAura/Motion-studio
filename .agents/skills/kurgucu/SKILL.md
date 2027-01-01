@@ -62,6 +62,21 @@ Her varyantta: konsept tek cümle, sahne akışı (≤6 satır), stil
 harmonisi oranı, açılacak skill'ler + neden, **elenen skill'ler + neden**
 (token gerekçesi), maliyet sınıfı (düşük/orta/yüksek + ne yakar: skill
 açma, render, görsel üretim, iterasyon), riskler, QA kapıları.
+
+**Sahne-stil haritası zorunlu** (Aura isteği 2027-01-01): genel video
+brief'inde ajan konuya göre hangi tekniğin videonun neresinde
+kullanılacağını önerir; tek stil bütün videoya dayatılmaz. Her varyantta
+sahne sahne: süre aralığı → teknik/stil → neden bu sahnede bu teknik.
+Teknik menüsü: gerçek çekim/ham video, fotogerçekçi 3B render, stilize
+3B, kinetik tipografi, motion grafik/infografik/sayaç, figma-blender
+vitrin, cutout/karakter, ekran kaydı/UI, AI görsel, harita/şema.
+Konuya göre seçim mantığı kartta görünür olur, örn: hook'ta dikkat için
+3B/kinetik, açıklamada infografik/şema, kanıt/ürün anında gerçek çekim
+veya fotogerçekçi 3B, duygu anında yakın plan gerçek görüntü, CTA'da
+motion/logo kapanışı. Senaryo/kurgu bu haritayla birlikte yazılır;
+haritasız kart eksiktir. Mod kuralı korunur: harita motion işine
+fotogerçekçi protokol sokmaz, 3B render işine poster dili sokmaz;
+karışım ancak sahne bazında ve kartta gerekçeyle olur.
 Kart sonunda tek soru: hangi varyant? Aura onaylamadan üretim yok;
 onay = varyant seçimi. Aura varyantları karıştırırsa kart güncellenir,
 yeniden onay alınır (tek tur).

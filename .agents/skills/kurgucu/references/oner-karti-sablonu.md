@@ -9,6 +9,8 @@ Brief: <marka/format/süre/girdi/hedef tek satır>
 
 1) GÜVENLİ — <konsept tek cümle>
    Akış: hook(0-3sn) → ... → CTA/kapanış
+   Sahne-stil haritası: 0-3sn <teknik> (neden) → 3-10sn <teknik> (neden)
+     → ... → kapanış <teknik> (neden)
    Stil: <ana stil %70 + destek %30>
    Skill'ler: a, b, c (neden: ...)
    Elenen: x (neden: aynı işi b yapıyor / maliyet Y, kazanç düşük)
@@ -27,6 +29,12 @@ Hangisiyle ilerleyelim? Karıştırabilirsin de.
 ```
 
 ## Doldurma kuralları
+
+- Sahne-stil haritası her varyantta zorunlu: hangi teknik (gerçek çekim,
+  fotogerçekçi 3B, stilize 3B, kinetik tipografi, motion grafik/
+  infografik, figma-blender, cutout, ekran kaydı, AI görsel, şema)
+  videonun hangi saniyesinde, neden orada. Konuya göre gerekçe yazılır;
+  tek stil bütün videoya dayatılmaz, karışım sahne bazında olur.
 
 - Varyantlar gerçekten farklı olmalı; aynı planın üç adı olmaz.
   Fark en az birinde: stil harmonisi, üretim hattı (factory/photoreal/
