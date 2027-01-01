@@ -100,6 +100,8 @@ fotogerçekçi mod + blender-photoreal-product. Modu brief belirler.
 | ffmpeg-skill | Kurgu/renk tek komut (kes, birlestir, LUT, LUFS) |
 | colab-operator | Agir/fotogercekci render (Blender Cycles) Google Colab GPU'da; resmi plugin ile ajan notebooku kendisi baslatir/izler/indirir, bitince colab stop. Drive mount yok (AGENTS.md) |
 | cinematic-scroll-websites | Sinematik scroll sahne dili (on-demand: once `bash scripts/install-heavy.sh cinematic-scroll-websites`): tek cekim kamera, katman ayrilma, icine dalis; webde scroll motoru, videoda zaman cizgisiyle ayni dil |
+| cinematic-3d-video | Kodla 3B video: Three.js sahne kare kare deterministik render, kare atlama yok (on-demand: once `bash scripts/install-heavy.sh cinematic-3d-video`); sadece kurgucu kartinda kod-render yolu secilirse, fotogercekci kurallari ezmez |
+| particle-system, shader-glsl | Parcacik/shader arka plan ve efekt katmani (on-demand: once `bash scripts/install-heavy.sh webgl-animation`) |
 | scroll-3d-video | 3B web sahnesi -> deterministik timeline -> kare yakalama -> 9:16 video |
 | threejs-fundamentals, threejs-geometry, threejs-materials, threejs-lighting, threejs-textures, threejs-animation, threejs-postprocessing, threejs-shaders | Three.js sahne/geometri/materyal/isik/doku/animasyon/post/shader; sadece gereken alt skill acilir (scroll-3d-video ile) |
 | caveman | Rapor/storyboard kısaltma (sadece LITE mod) |

@@ -66,6 +66,15 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
   tutarlılık için aynı ışık/renk/ürün kimliği kilitlenir, kare kare
   üretimde ürün biçimi kayarsa hero kare kapısı uygulanır. Kurgucu
   sahne-stil haritasında bu dil bir teknik olarak önerilebilir.
+- Kodla 3B video render (Aura onayı 2027-01-02): cinematic-3d-video
+  (MIT, on-demand) Three.js sahnesini kare kare deterministik render
+  eder; kare atlama olmaz. Tetikleyicisi geniştir ama bu repoda sadece
+  kurgucu kartında kod-render yolu seçilirse açılır; fotogerçekçi mod
+  kuralları (7 adım, hero kapısı) yine geçerli, skill onları ezemez.
+  particle-system + shader-glsl (iArt WebGL, MIT, on-demand:
+  `bash scripts/install-heavy.sh webgl-animation`) arka plan/parçacık/
+  shader efekt katmanıdır; iArt threejs-animation adı çakıştığı için
+  alınmaz, CloudAI-X threejs-animation geçerlidir.
 - Belirsizlik markayı değiştirecekse (ör. hangi hesaba yayınlanacak)
   üretimden önce tek soru sorulur; skill seçimi için soru sorulmaz.
 
