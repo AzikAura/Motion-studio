@@ -2,7 +2,9 @@
 # Motion Studio agir skill'ler — on-demand kurulum (Aura karari 2026-12-31).
 # Bu 5 skill referans medya agirlikli (~190 MB); bootstrap kurmaz.
 # Ilk kullanimda ajan calistirir:
-#   bash scripts/install-heavy.sh huashu-art-motion|video-shotcraft|motionmaxxing|teardown|img2threejs|all
+#   bash scripts/install-heavy.sh huashu-art-motion|video-shotcraft|motionmaxxing|teardown|img2threejs|cinematic-scroll-websites|all
+# cinematic-scroll-websites (MIT, kucuk): scroll-film sahne dili; video
+# isinde tek cekim/katman ayrilma/kamera dalisi referansi olarak kullanilir.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p .tmp
@@ -24,12 +26,14 @@ case "${1:-}" in
   motionmaxxing)     install_one Tejashmakwana/motionmaxxing motionmaxxing ;;
   teardown)          install_one elvarofficial/teardown teardown ;;
   img2threejs)       install_one img2threejs/img2threejs img2threejs ;;
+  cinematic-scroll-websites) install_one Motionsites-AI/cinematic-scroll cinematic-scroll-websites ;;
   all)
     install_one alchaincyf/huashu-art-motion huashu-art-motion
     install_one Vincentwei1021/video-shotcraft video-shotcraft
     install_one Tejashmakwana/motionmaxxing motionmaxxing
     install_one elvarofficial/teardown teardown
     install_one img2threejs/img2threejs img2threejs
+    install_one Motionsites-AI/cinematic-scroll cinematic-scroll-websites
     ;;
-  *) echo "Kullanim: bash scripts/install-heavy.sh huashu-art-motion|video-shotcraft|motionmaxxing|teardown|img2threejs|all"; exit 1 ;;
+  *) echo "Kullanim: bash scripts/install-heavy.sh huashu-art-motion|video-shotcraft|motionmaxxing|teardown|img2threejs|cinematic-scroll-websites|all"; exit 1 ;;
 esac

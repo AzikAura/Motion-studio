@@ -55,6 +55,17 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
 - Ağır 5'li skill (huashu-art-motion, video-shotcraft, motionmaxxing,
   teardown, img2threejs) bootstrap'ta kurulmaz; lazım olunca önce
   `bash scripts/install-heavy.sh <skill>` çalıştır, sonra aç.
+- Cinematic scroll dili (Aura isteği 2027-01-02): tek kesintisiz kamera
+  hareketi, ürünün katmanlarına ayrılıp kapanması, kameranın ürünün
+  içine dalıp öbür sahneden çıkması, sahnenin sahne içinde açılması.
+  Kaynak: cinematic-scroll-websites skill'i (MIT, on-demand:
+  `bash scripts/install-heavy.sh cinematic-scroll-websites`). Web
+  sitesi işinde scroll motoruyla, VİDEO işinde sahne dili olarak
+  kullanılır: scroll yerine zaman çizgisi sürer, 9:16 kadraj, yazılar
+  senkron anlarda girer. Gerçekçi görünüm AI film karelerinden gelir;
+  tutarlılık için aynı ışık/renk/ürün kimliği kilitlenir, kare kare
+  üretimde ürün biçimi kayarsa hero kare kapısı uygulanır. Kurgucu
+  sahne-stil haritasında bu dil bir teknik olarak önerilebilir.
 - Belirsizlik markayı değiştirecekse (ör. hangi hesaba yayınlanacak)
   üretimden önce tek soru sorulur; skill seçimi için soru sorulmaz.
 

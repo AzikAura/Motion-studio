@@ -99,6 +99,7 @@ fotogerçekçi mod + blender-photoreal-product. Modu brief belirler.
 | haqiqat-content-system | SADECE promptta @haqiqat.loyihasi / @azik_aura / AI Barista acikca gecerse: konu/hook/senaryo/CTA kurallari. Diger hicbir video isinde acma |
 | ffmpeg-skill | Kurgu/renk tek komut (kes, birlestir, LUT, LUFS) |
 | colab-operator | Agir/fotogercekci render (Blender Cycles) Google Colab GPU'da; resmi plugin ile ajan notebooku kendisi baslatir/izler/indirir, bitince colab stop. Drive mount yok (AGENTS.md) |
+| cinematic-scroll-websites | Sinematik scroll sahne dili (on-demand: once `bash scripts/install-heavy.sh cinematic-scroll-websites`): tek cekim kamera, katman ayrilma, icine dalis; webde scroll motoru, videoda zaman cizgisiyle ayni dil |
 | scroll-3d-video | 3B web sahnesi -> deterministik timeline -> kare yakalama -> 9:16 video |
 | threejs-fundamentals, threejs-geometry, threejs-materials, threejs-lighting, threejs-textures, threejs-animation, threejs-postprocessing, threejs-shaders | Three.js sahne/geometri/materyal/isik/doku/animasyon/post/shader; sadece gereken alt skill acilir (scroll-3d-video ile) |
 | caveman | Rapor/storyboard kısaltma (sadece LITE mod) |
