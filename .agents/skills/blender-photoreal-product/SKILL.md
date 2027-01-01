@@ -1,13 +1,52 @@
 ---
 name: blender-photoreal-product
-description: Photorealistic Blender product and drink pipeline for Aura. Use whenever Aura asks for photorealistic, foto gercekci, realistic product/drink render, cafe product film, glass/liquid/steam realism, or rejects a render as poster-like or not photorealistic. Overrides generic motion/kinetic-typography defaults for that job.
+description: Photorealistic 3D scene pipeline for Aura, any subject (product, drink, vehicle, room, city, character, space scene). Use whenever Aura asks for photorealistic, foto gercekci, realistic 3D render, or rejects a render as fake, poster-like or not photorealistic. Applies the 7-step realism protocol (Truth, Scale, Texture, Light, Wear, Camera, Check) in Blender or Three.js. Overrides generic motion/kinetic-typography defaults for that job. Subject comes from the brief only; no brand or product (Kamolon included) is assumed.
 ---
 
 # Blender Photoreal Product
 
-Goal: a frame that could pass as a cafe product photograph beside Aura's
-references. Code running, object count, FLIP presence, or a contact sheet
-existing is not success. The image is the deliverable.
+Goal: a frame that could pass as a photograph of the brief's subject beside
+Aura's references. Code running, object count, FLIP presence, or a contact
+sheet existing is not success. The image is the deliverable.
+
+The subject is whatever the brief names: a drink, a car, a room, a city, a
+character, a black hole. Examples below (glass, steam, cafe set) are the
+drink case only; translate each rule to the actual subject, never import a
+previous project's product, brand or set into a new job.
+
+## 7-step realism protocol (mandatory, in order)
+
+"Make it realistic" never works. Run these steps one at a time, look at the
+result before the next step, and record each step's output in the handover.
+Adapted 2027-01-01 from a public 7-step method; wording is ours.
+
+1. **Truth.** Before any code: write how the real subject works and looks,
+   the 5 details people notice first, and the mistakes that make it look
+   fake. Build with those details; the fake-mistake list becomes QA checks.
+   (Drink: meniscus, condensation, steam curling not coning. Car: panel
+   gaps, tire contact patch, glass reflections.)
+2. **Scale.** Make the subject feel its real size: one familiar small
+   object beside it (spoon, hand, doorway, ship), real meters, slow pass-by
+   movement. Wrong scale reads fake instantly.
+3. **Texture.** No flat colors anywhere. Layered variation on every
+   surface: large patches, fine detail, color and roughness/shine changes.
+   PBR maps or layered noise; a single Principled color fails.
+4. **Light.** One main light source (sun, window, lamp, fire, the ring).
+   Everything is lit from there with correct shadows; sides facing away
+   stay dark. Fill/rim only supports the main light, never competes.
+5. **Wear.** Used, not showroom-new: scratches, dirt, stains, burns or
+   condensation where they would really happen, plus one imperfect part.
+   Pristine CG surfaces are the loudest fake signal after flat color.
+6. **Camera.** Film it like a real camera: slow heavy movement, chosen
+   focal length, soft glow/bloom on the brightest parts, film color grade,
+   slight grain, darker corners (vignette), depth of field, motion blur.
+7. **Check.** Blind review of the actual frame: "film critic" pass listing
+   the 3 most fake-looking things, fix the worst first, re-render the same
+   camera. Repeat 3-4 rounds or until the QA rubric passes. Never judge
+   from the prompt, code or object count.
+
+Steps 3, 4 and 7 are enforced by the rules below; steps 1, 2, 5 and 6 must
+appear explicitly in the plan, or the plan is incomplete.
 
 ## Non-negotiable mode rules
 
@@ -52,9 +91,10 @@ two conflicting skills in the same stage. State stages in the plan.
    material cues (glass tint, metal finish, liquid color/viscosity), steam
    behavior, framing percentage. References are inspiration for level, not
    compositions to copy unless Aura says copy.
-2. **Component list.** List every part with real dimensions before modeling
-   (body, wall, lid, knob, handle, spout, jigger cones, stream, splash,
-   fruit, mint, counter, shelves, bottles, practicals). Missing part =
+2. **Component list.** List every part of THIS subject with real dimensions
+   before modeling, plus the scale-reference object (step 2) and wear marks
+   (step 5). Example only, drink case: body, wall, lid, knob, handle,
+   spout, stream, splash, fruit, counter, practicals. Missing part =
    missing realism.
 3. **Blockout/clay.** Render one clay frame at final camera. Check product
    percentage, silhouette, floating parts, interpenetration, text/object
@@ -75,7 +115,8 @@ two conflicting skills in the same stage. State stages in the plan.
    splash/ripple/meniscus at impact, stay inside the vessel. Ingredients
    obey the vessel interior. Steam is volumetric or layered noise with
    backlight, never a white cone.
-8. **Hero frame gate.** Render ONE hardest frame (pour + glass + steam)
+8. **Hero frame gate.** Render ONE hardest frame (the subject's hardest
+   interaction: pour + glass + steam, reflections + motion, face + hands)
    at final framing. Score it with `references/qa-rubric.md`. Blind review:
    judge the image without the prompt; list the top 3 visible flaws; fix;
    re-render the SAME camera. Repeat until rubric pass or Aura decides.

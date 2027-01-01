@@ -139,6 +139,18 @@ genel motion varsayılanlarını o iş için ezer:
 
 - Önce `.agents/skills/blender-photoreal-product/SKILL.md` oku; aşamalı
   skill yükle (sayı sınırı yok; aşama aşama, gereken kadar).
+- Konu brief'ten gelir; skill hiçbir ürünü/markayı varsaymaz (Kamolon
+  çayı dahil). Aynı protokol her sahneye uygulanır: içecek, araba, oda,
+  şehir, karakter, uzay. Önceki projenin ürünü/seti yeni işe taşınmaz.
+- 7 adım gerçekçilik protokolü zorunlu ve sırayla (detay skill'de):
+  1 Truth (koddan önce gerçek detay + sahte gösteren hatalar listesi),
+  2 Scale (ölçek nesnesi + gerçek metre), 3 Texture (düz renk yasak,
+  katmanlı doku), 4 Light (tek ana ışık, ters taraf karanlık),
+  5 Wear (yıpranma/buğulanma/kir, bir kusurlu parça), 6 Camera (ağır
+  hareket, glow, film tonu, grain, vignette), 7 Check (kör inceleme,
+  en sahte 3 şey, en kötüsünü düzelt, 3-4 tur). Adımlar tek tek uygulanır,
+  her adımın sonucu görülmeden sonrakine geçilmez; planda 1, 2, 5, 6
+  açıkça yazmıyorsa plan eksiktir.
 - Dev tipografi, ölçü yazısı, düz renk fon, sert ufuk çizgisi YASAK
   (Aura o işte açıkça istemedikçe). Ürün hero karede kadrajın
   %75-85'i, gerçek kafe/stüdyo seti, PBR materyal, softbox/strip/bounce
