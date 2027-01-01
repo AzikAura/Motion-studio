@@ -131,11 +131,15 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
   boğuşma; tek GPU yolu Google Colab notebook'udur (aşağıdaki
   "GPU render yolu" bölümü). Kaggle kullanılmaz.
 
-## Fotogerçekçi mod (Aura kararı 2026-12-31)
+## Fotogerçekçi mod (Aura kararı 2026-12-31, genelleştirildi 2027-01-01)
 
-Aura "fotogerçekçi / foto gerçekçi / gerçekçi ürün render" derse veya
-bir renderı poster/illüstrasyon diye reddederse bu mod devreye girer ve
-genel motion varsayılanlarını o iş için ezer:
+Aura 3B video render isterse konu ne olursa olsun (ürün, içecek, araba,
+oda, şehir, doğa, uzay, karakter, kısa film/film sahnesi) bu mod
+varsayılan olarak devreye girer ve genel motion varsayılanlarını o iş
+için ezer. "Fotogerçekçi" kelimesini söylemesi şart değildir; 3B render
+isteği gerçekçi render isteğidir. Sadece Aura açıkça "stilize / çizgi /
+poster / figma blender stili" derse o stil uygulanır. Bir renderı
+poster/illüstrasyon/sahte diye reddetmesi de bu modu kilitler.
 
 - Önce `.agents/skills/blender-photoreal-product/SKILL.md` oku; aşamalı
   skill yükle (sayı sınırı yok; aşama aşama, gereken kadar).
@@ -163,6 +167,18 @@ genel motion varsayılanlarını o iş için ezer:
   Aura onayı olmadan bölüm/Gate/tam render başlatılmaz. Kodun çalışması,
   obje sayısı veya FLIP varlığı başarı değildir; görüntü başarılır.
 - Eski varyantlar silinmez/üstüne yazılmaz; karşılaştırma için kalır.
+- Film/sahne işi (konu bir ürün değil de sahne/film ise): önce shot list
+  (her çekim: süre, kamera açısı/hareketi, aksiyon, ışık kaynağı), sonra
+  her mekan/çekim için bir hero kare kapısı; en zor çekim önce test edilir.
+  Süreklilik kilitlenir: karakter görünümü/kıyafeti, prop'lar, ışık yönü,
+  gün saati, hava/atmosfer çekimler arası değişmez. Ortam derinliği şart:
+  ön/orta/arka plan katmanları, atmosfer (sis, toz, buhar), pratik ışıklar;
+  boş fon/void yasak. Fizik gerçek: yerçekimi, temas gölgesi, ağırlık hissi,
+  sıvı/kumaş/saç davranışı. Kamera dili film gibi: ağır/yavaş hareket,
+  odak değişimi, alan derinliği; ani oyun kamerası hareketi yasak.
+  Tek renk grade tüm çekimlere uygulanır; ses tasarımı sahneyle birlikte
+  planlanır (ambiyans, aksiyon sesleri, müzik altta). Detay:
+  blender-photoreal-product skill'i "Film / scene work" bölümü.
 
 ## GPU render yolu: Google Colab (Kaggle yasak)
 

@@ -81,7 +81,7 @@ fotogerçekçi mod + blender-photoreal-product. Modu brief belirler.
 | remotion-render | Remotion render/export |
 | remotion-studio | Remotion Studio önizleme |
 | remotion-video | iArt Remotion video tarifleri |
-| blender-photoreal-product | FOTOGERCEKCI urun/icecek render: Aura fotogercekci derse veya renderi poster diye reddederse ONCE bunu oku; tipografi/duz fon yasak, hero kare kapisi, kapali dongu QA. Asamali skill yukleme, sayi siniri yok |
+| blender-photoreal-product | HER 3B RENDER (konu ne olursa olsun: urun, icecek, araba, oda, sehir, doga, karakter, kisa film): gercekci varsayilan, "fotogercekci" demesi sart degil; ONCE bunu oku, 7 adim protokol + film/sahne kurallari, tipografi/duz fon yasak, hero kare kapisi, kapali dongu QA. Sadece acikca stilize/cizgi/poster isterse bu mod disi. Asamali skill yukleme, sayi siniri yok |
 | realistic | Kapali dongu gorsel QA: ayni acilardan tekrar test, kor inceleme, en gorunur kusurlari duzeltme (fotogercekci islerde blender-photoreal-product ile) |
 | blender-core | Blender headless calisma, sahne kurma (bpy) |
 | blender-hardsurface-modeling | Sert yuzey modelleme (caydanlik, makine) |

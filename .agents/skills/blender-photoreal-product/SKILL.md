@@ -1,6 +1,6 @@
 ---
 name: blender-photoreal-product
-description: Photorealistic 3D scene pipeline for Aura, any subject (product, drink, vehicle, room, city, character, space scene). Use whenever Aura asks for photorealistic, foto gercekci, realistic 3D render, or rejects a render as fake, poster-like or not photorealistic. Applies the 7-step realism protocol (Truth, Scale, Texture, Light, Wear, Camera, Check) in Blender or Three.js. Overrides generic motion/kinetic-typography defaults for that job. Subject comes from the brief only; no brand or product (Kamolon included) is assumed.
+description: Photorealistic 3D render pipeline for Aura, any subject (product, drink, vehicle, room, city, nature, character, space scene, short film). Use whenever Aura asks for a 3D render video of any topic — realistic is the default, the word photorealistic is not required — or rejects a render as fake, poster-like or not photorealistic. Only an explicit stylized/cartoon/poster request leaves this mode. Applies the 7-step realism protocol (Truth, Scale, Texture, Light, Wear, Camera, Check) in Blender or Three.js. Overrides generic motion/kinetic-typography defaults for that job. Subject comes from the brief only; no brand or product (Kamolon included) is assumed.
 ---
 
 # Blender Photoreal Product
@@ -137,6 +137,33 @@ two conflicting skills in the same stage. State stages in the plan.
 - Motion blur on animated pours; clamp indirect only if fireflies persist.
 - Local CPU is for low-res lookdev only. Final hero/Gate/full render on
   Colab T4 via colab-operator. Kaggle is forbidden (AGENTS.md).
+
+## Film / scene work (subject is a scene, not a product)
+
+Same 7 steps, applied per shot, plus directing rules:
+
+- **Shot list first.** Every shot: duration, camera angle/movement, action,
+  main light source, what changes. No shot list, no production.
+- **Hero frame per location/shot type**, hardest shot tested first; the
+  gate rule applies to each new location, not just the first frame.
+- **Continuity lock.** Character look/costume, props, light direction,
+  time of day, weather/atmosphere stay identical across shots. Write them
+  in the handover; a drifting detail breaks the film illusion.
+- **Environment depth.** Foreground/midground/background layers, practical
+  lights, atmosphere (fog, dust, steam, haze). Empty void fails, same as
+  flat backdrop in product work.
+- **Real physics and weight.** Gravity, contact shadows, feet/wheels
+  planted, liquid/cloth/hair behavior, camera inertia. Floating or
+  weightless motion reads as a game, not a film.
+- **Camera language.** Slow heavy moves, focus pulls, depth of field,
+  motivated cuts. No sudden game-camera pans or orbit-for-orbit's-sake.
+- **One grade, planned sound.** Single color grade across all shots;
+  ambience + action sounds + music planned with the shot list, not added
+  after render.
+- Characters: reference-based proportions, skin/cloth PBR variation, no
+  plastic mannequin look; if a believable human is beyond the route, say
+  so before rendering and propose the strongest alternative framing
+  (silhouette, over-shoulder, hands, distance) instead of shipping fake.
 
 ## Failure language
 
