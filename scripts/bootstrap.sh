@@ -12,7 +12,7 @@
 # origin/main'den tazeler. kaggle-gpu-render DEVRE DISI (2026-12-31,
 # Aura karari): bootstrap kurmaz/guncellemez, GPU render yolu Colab'dir
 # (AGENTS.md). Klasor repoda arsiv olarak durur, kullanilmaz.
-# (bang-motion (birincil motor), 6 iArt, 6 Remotion, 5 GSAP, motion-design,
+# (hyperframes birincil motor; bang-motion ozel durum, 6 iArt, 6 Remotion, 5 GSAP, motion-design,
 #  10 HyperFrames, 8 kurgu/ses, 2 cinetic, rea-video, caveman (lite, token),
 #  planning-with-files, 8 Blender (EL4CTEO: core/hardsurface/PBR/lighting/
 #  rendering/simulation/camera/compositing),

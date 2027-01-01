@@ -55,7 +55,7 @@ appear explicitly in the plan, or the plan is incomplete.
   unless Aura explicitly asks for that exact element in this job.
 - Product fills roughly 75-85% of frame height in hero shots. Camera is a
   product camera (about 50-85 mm), not a wide scene camera.
-- Real environment: cafe or studio set with depth, practical lights/bokeh,
+- Real environment matching the subject (cafe, street, room, studio...) with depth, practical lights/bokeh,
   counter surface, contact shadow. Empty color void fails.
 - Real scale in meters, wall thickness, bevels, component list. No primitive
   collage: every visible part has a reason, thickness, edge treatment.
@@ -106,7 +106,7 @@ two conflicting skills in the same stage. State stages in the plan.
    tune per reference. Prefer CC0 PBR/HDRI assets (see
    `references/assets-cc0.md + references/library-index.md`) over procedural flat color. Record asset
    source + license in the project handover.
-6. **Lighting rig.** Use kit rigs: `cafe_window`, `studio_softbox`,
+6. **Lighting rig.** Use kit rigs: `cafe_window` (window-light example), `studio_softbox`,
    `backlit_steam`. Check glass edge highlights, metal strip reflections,
    contact shadow, caustic hint, exposure histogram (no large clipped
    whites except practicals, no crushed product shadows).

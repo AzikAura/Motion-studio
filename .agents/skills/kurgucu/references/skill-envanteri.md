@@ -23,11 +23,11 @@ skill'lerin dosyası açılmaz. Envanter 2026-12-31: Motion Studio
 | Skill | İş | Maliyet | Çakışır / not |
 |---|---|---|---|
 | reels-factory | Ham girdi→reels tek hat | D (hat) | İç aşamalar ayrıca yakar |
-| bang-motion | Kinetik tipografi ana üretim | Y | hyperframes/remotion ile birini seç |
-| hyperframes (+cli/registry) | HTML/CSS→MP4 | O-Y | bang-motion alternatifi |
+| bang-motion | Kinetik tipografi (özel durum) | Y | Sadece kinetik/ses senkronu; 9:16/30fps AGENTS üstün |
+| hyperframes (+cli/registry) | HTML/CSS→MP4 BİRİNCİL MOTOR | O-Y | Varsayılan üretim motoru |
 | remotion-* (7 skill) | React video | O | Sadece gereken alt skill açılır |
 | scroll-3d-video + threejs-* | WebGL 3B sahne→video | O | Blender alternatifi, stilize iş |
-| blender-photoreal-product | Fotogerçekçi ürün/içecek | O (hat) | Render Colab'da Y maliyet |
+| blender-photoreal-product | Her konu 3B gerçekçi render/film | O (hat) | 7 adım protokol; render Colab'da Y maliyet |
 | figma-blender-style | Figma layout+Blender hero dili | D | Stil; photoreal yasağını ezmez |
 
 ## Stil / sanat yönü

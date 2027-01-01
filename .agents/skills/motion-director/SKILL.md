@@ -34,7 +34,7 @@ fotogerçekçi mod + blender-photoreal-product. Modu brief belirler.
 |---|---|
 | reels-factory | Ham konuşma/seslendirme+metin/ürün briefi -> reels hattı (transkript/hook/kurgu/kinetik altyazı/ses/kapak/QA/master). 3B renderde factory değil fotogerçekçi mod |
 | kurgucu | Planlama/öneri katmanı: yeni brief'te önce öneri kartı (varyant+harmoni+maliyet), onay sonrası bu tabloyla üretim. Kucuk duzeltmede atlanir |
-| bang-motion | Özel durum (gerekçe tek satır): kinetik tipografi, seslendirme senkronu, tek HTML |
+| bang-motion | Özel durum (gerekçe tek satır): kinetik tipografi, seslendirme senkronu, tek HTML. AGENTS formati ustun: 9:16/30fps (skill varsayilani 16:9/60fps gecersiz) |
 | motion-art-direction | Sahne/stil yönü, görsel dil kararı |
 | animation-principles | Timing/easing/choreography ilkeleri |
 | motion-design | LottieFiles hareket ilkeleri |
@@ -92,7 +92,7 @@ fotogerçekçi mod + blender-photoreal-product. Modu brief belirler.
 | blender-camera-framing | Sinematik kamera kadraj/hareket |
 | blender-compositing | Compositing + renk duzenleme (grade) |
 | unrender | Referans foto -> Blender Python + Cycles fotogercekci |
-| pro-3d-animator | 3B storyboard/kamera/ses yonetmenligi |
+| pro-3d-animator | SADECE stilize 3B (clay/low-poly/puffy) istenirse; fotogercekci/normal motion isinde ACMA (AGENTS cakisma kurali) |
 | make-the-film | Senaryo->film akisi, goruntu-ses senkron kurgu |
 | studio-script | 30-60sn reel senaryosu |
 | figma-blender-style | Aura "figma blender stili" derse veya premium vitrin/soyut 3D hero isi: Figma layout + Blender hero + motion dili (ilham, kopya yok) |

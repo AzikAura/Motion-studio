@@ -58,6 +58,42 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
 - Belirsizlik markayı değiştirecekse (ör. hangi hesaba yayınlanacak)
   üretimden önce tek soru sorulur; skill seçimi için soru sorulmaz.
 
+## Stratejik düzen: sıra kilidi ve çakışma kuralları (2027-01-01 denetimi)
+
+Sıra kilidi, atlanamaz: yeni video brief'i → önce `kurgucu` öneri kartı
+(sahne-stil haritası dahil) → Aura onayı → `motion-director` yönlendirmesi
+→ üretim hattı (reels-factory / fotogerçekçi / hyperframes). Skill
+description'ları tek başına bu sırayı ezemez; kart onayı olmadan üretime
+geçen ajan kural ihlali yapar. Küçük düzeltme kartı atlar (kurgucu kuralı).
+
+Aynı işi yapan skill kümelerinde tek birincil vardır; ikincisi sadece
+yazılı şartta açılır, ikisi birden açılmaz:
+- Motor: hyperframes birincil. bang-motion sadece kinetik tipografi/
+  ses senkronu özel durumunda ve AGENTS formatı üstün (9:16, 30 fps;
+  bang-motion'un 16:9/60fps varsayılanı geçersiz). remotion-* sadece
+  React bileşeni şartsa. cinetic/cinetic-studio/motionmaxxing/
+  explainer-video motor değil stil referansıdır.
+- 3B: fotogerçekçi işte blender-photoreal-product yönetici, realistic
+  kör QA aşaması, unrender foto→kod tekniği, blender-* aşama araçları.
+  pro-3d-animator sadece stilize 3B (clay/low-poly/puffy) istendiğinde;
+  "her 3B/animasyon" tetikleyicisi bu repoda geçersizdir. scroll-3d +
+  threejs-* web sahnesi içindir, fotogerçekçi render yerine geçmez.
+- Altyazı: captions-subtitles birincil; remotion-captions sadece
+  Remotion işinde. ffmpeg: ffmpeg-skill birincil, ffmpeg-essentials
+  tarif sözlüğü. Referans: reverse-any-video yeniden kurma, rea-video
+  analiz raporu, style-sampling stil devamı. Senaryo: marka varsa
+  haqiqat, yoksa studio-script; make-the-film film akışında.
+- Motion ilkeleri: motion-design-craft birincil; animation-principles
+  sadece sert/yüzer hareket şikayetinde, motion-art-direction sadece
+  stil kararı anında. Dördü birden açılmaz.
+- Ağır 5'li taze sohbette kurulu değildir: açmadan önce
+  `bash scripts/install-heavy.sh <skill>`; klasör yoksa hata sanma.
+- Fotogerçekçi işte CC0 kütüphanesi fetch edilmeden lookdev başlamaz;
+  assets/cc0 boşsa önce fetch scripti çalışır, sessizce prosedürel
+  düz renge düşülmez.
+- Upstream skill dosyaları repoda kalıcı değildir (bootstrap yeniden
+  kurar); kalıcı kural sadece AGENTS.md + custom skill'lere yazılır.
+
 ## Token bütçesi (zorunlu, kaliteyi düşürmeden)
 
 - Skill seçimi/aşamalı açma kuralı yukarıda (Skill yönlendirme);
