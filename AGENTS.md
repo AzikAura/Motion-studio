@@ -12,12 +12,20 @@ Aura Türkçe veya Özbekçe yazar; aynı dilde, kısa cevap ver.
   Disiplin sayı değil aşama: sadece o aşamada gereken skill açılır,
   hepsi baştan okunmaz/taranmaz, çelişen skill aynı aşamada açılmaz.
   Seçtiği skill'leri plan/storyboard özetinde tek satırla bildirir.
-- İki üretim modu, karıştırma:
-  - NORMAL MOTION (motion designer videosu): eski kurallar geçerli
-    (kinetik tipografi, dev yazı, hızlı kurgu, tek QA geçişi).
-  - 3B RENDER (Aura "3 boyutlu renderli video / fotogerçekçi" derse):
-    aşağıdaki fotogerçekçi mod kuralları geçerli; normal motion
-    varsayılanları o işi ezemez.
+- İki üretim modu, karıştırma. Modu Aura'nın kelimesi belirler:
+  - NORMAL MOTION: Aura "motion designer / animasyonlu video / kinetik
+    tipografi / reels kurgusu" derse eski kurallar geçerli (kinetik
+    tipografi, dev yazı, hızlı kurgu, tek QA geçişi). Fotogerçekçi
+    protokol bu moda GİRMEZ; 3B görünümlü öğe (3D kart, dönen ürün
+    görseli) tek başına modu değiştirmez.
+  - 3B RENDER: Aura "3B / 3 boyutlu render video, render sahnesi, film
+    gibi 3B, fotogerçekçi" derse konu ne olursa olsun aşağıdaki
+    fotogerçekçi mod + 7 adım protokol geçerli; normal motion
+    varsayılanları o işi ezemez, dev tipografi/poster dili girmez.
+  - İkisi birden istenirse (ör. 3B sahne + kinetik yazı katmanı) ana
+    gövde hangi modsa o modun kuralları geçerli, diğeri sadece katman
+    olur; belirsizse üretimden önce tek soru sorulur. "Figma blender
+    stili" ve açıkça istenen stilize/çizgi işler kendi stilinde kalır.
 - REELS FACTORY: Aura ham konuşma videosu / seslendirme+metin /
   ürün briefi verip reels isterse `.agents/skills/reels-factory/SKILL.md`
   hattı çalışır (transkript -> hook -> kurgu -> kinetik altyazı ->
